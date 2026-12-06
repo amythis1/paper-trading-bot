@@ -47,20 +47,20 @@ The cloud version tests **5 strategies on 4 coins (BTC, ETH, SOL, XRP)** at the 
 
 ## Run it in the cloud, all the time (free, with GitHub)
 
-GitHub can run the bot for you every 30 minutes on its own computers, even when yours is off. Each run catches up on every minute it missed, so the results are the same as checking every minute. The results are saved in your GitHub repository, and `logs/SUMMARY.md` shows the latest numbers.
+GitHub can run the bot for you every 15 minutes on its own computers, even when yours is off. Each run catches up on every minute it missed, so the results are the same as checking every minute. The results are saved in your GitHub repository, and `logs/SUMMARY.md` shows the latest numbers.
 
 If Claude has access to your GitHub, Claude can set this up for you. To do it yourself:
 
 1. Sign up or sign in at [github.com](https://github.com).
-2. Click the **+** at the top right, then **New repository**. Name it `paper-trading-bot`, choose **Private**, tick **Add a README file**, and click **Create repository**.
+2. Click the **+** at the top right, then **New repository**. Name it `paper-trading-bot`, choose **Public**, tick **Add a README file**, and click **Create repository**.
 3. Click **Add file > Upload files**, drag in `paper_bot.py`, `strategies.py`, `report.py` and `.gitignore`, and click **Commit changes**.
 4. Click **Add file > Create new file**. In the name box type `.github/workflows/paper-bot.yml` (the slashes create folders). Paste in the contents of that file from this folder, and click **Commit changes**.
-5. Click the **Actions** tab, then **Paper-trading bot** on the left, then **Run workflow > Run workflow**. That first run starts the fake wallet. After that it runs by itself every 30 minutes.
+5. Click the **Actions** tab, then **Paper-trading bot** on the left, then **Run workflow > Run workflow**. That first run starts the fake wallets. Each run stays on for about 5.5 hours, then starts the next one by itself, so it keeps going.
 6. To see results, open the `logs` folder in your repository and click `SUMMARY.md`.
 
-To stop it: **Actions** tab > **Paper-trading bot** > the **...** button > **Disable workflow**.
+To stop it: **Actions** tab > **Paper-trading bot** > the **...** button > **Disable workflow**, then open the run that is in progress and click **Cancel workflow**.
 
-Notes: a private repository gets 2,000 free GitHub Actions minutes a month, and this uses about 1,500. GitHub's computers are in the US, where Binance blocks access, so the bot automatically uses Coinbase or Kraken there. GitHub sometimes runs scheduled jobs a few minutes late, which doesn't change the results.
+Notes: keep the repository **public**. Public repositories get unlimited free GitHub Actions minutes, while this runs around the clock and would use up a private repository's 2,000 free minutes in about two days. There is nothing secret in it, only fake trades. GitHub's computers are in the US, where Binance blocks access, so the bot automatically uses Coinbase or Kraken there. Each round catches up on every minute since the last one, so small delays don't change the results.
 
 ## Where the results go
 

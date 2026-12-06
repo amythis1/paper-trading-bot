@@ -1,12 +1,16 @@
 name: Paper-trading bot
 
+# How this keeps running: each run stays on for about 5.5 hours, runs the bot
+# every 15 minutes and saves the logs, then starts the next run by itself.
+# The schedule below is only a backup that restarts the chain if it ever stops.
 on:
   schedule:
-    - cron: "7,37 * * * *"   # every 30 minutes, off the busy top of the hour (GitHub may run it late)
-  workflow_dispatch:          # adds a "Run workflow" button for a manual run
+    - cron: "7 */6 * * *"
+  workflow_dispatch:          # adds a "Run workflow" button for a manual start
 
 permissions:
   contents: write             # lets the job save the logs back into this repo
+  actions: write              # lets the job start the next run
 
 concurrency:
   group: paper-bot
@@ -15,19 +19,30 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run one paper-trading round (fake money only)
-        run: python paper_bot.py --cloud
-      - name: Save logs
+      - name: Paper trade every 15 minutes for about 5.5 hours (fake money only)
         run: |
           git config user.name "paper-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add logs
-          git diff --cached --quiet || git commit -m "Paper bot update $(date -u +'%Y-%m-%d %H:%M') UTC"
-          git pull --rebase
-          git push
+          end=$((SECONDS + 19800))
+          while true; do
+            git pull --rebase -q || true
+            python paper_bot.py --cloud || echo "This round failed, trying again in 15 minutes."
+            git add logs
+            if ! git diff --cached --quiet; then
+              git commit -q -m "Paper bot update $(date -u +'%Y-%m-%d %H:%M') UTC"
+              git pull --rebase -q && git push -q || echo "Could not save logs this round."
+            fi
+            [ $SECONDS -ge $end ] && break
+            sleep 900
+          done
+      - name: Start the next run
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run paper-bot.yml --ref main
