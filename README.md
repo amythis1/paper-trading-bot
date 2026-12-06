@@ -1,0 +1,77 @@
+# Paper-trading bot (fake money only)
+
+**This is a practice tool, not financial advice.** It uses pretend money. It has no code that can place a real order, and it never asks for exchange API keys or logins. If anyone (or any tool) ever asks you for exchange keys to "make it real", stop and think twice.
+
+## What it does
+
+1. Every minute it reads the latest Bitcoin price (BTC/USDT) from a free public source. It tries Binance first, then Binance's data mirror, Coinbase, and Kraken, so it still works if one is blocked where you live.
+2. It runs one simple strategy, a **moving-average crossover**:
+   - The *fast* average is the average price of the last 9 minutes. The *slow* average is the last 21 minutes.
+   - When the fast average climbs **above** the slow one, prices are turning up, so the bot **buys** with all its fake cash.
+   - When the fast average drops **below** the slow one, it **sells** everything back to cash.
+3. It starts with a fake **$1,000** and charges a **0.1% fee** on every buy and sell, like a real exchange would.
+4. It writes every trade and your running profit or loss to CSV files (open them in Excel or Google Sheets), and prints a summary when you stop it.
+
+## How to run it
+
+You need Python 3.8 or newer. Nothing else to install.
+
+- **Windows:** install Python from python.org (tick "Add Python to PATH"). Open the folder with `paper_bot.py`, type `cmd` in the address bar, press Enter, then run `python paper_bot.py`.
+- **Mac / Linux:** open Terminal in this folder and run `python3 paper_bot.py`.
+
+Two ways to use it:
+
+| Command | What happens |
+|---|---|
+| `python3 paper_bot.py --backtest` | Replays the last ~1,000 minutes (about 16 hours) of real prices in a few seconds. **Start here** to see how it behaves. |
+| `python3 paper_bot.py` | Trades live, one check per minute. Leave it running. Press **Ctrl+C** to stop and see the summary. |
+
+Handy options (add them to either command):
+
+- `--balance 500` start with $500 of fake money
+- `--fast 5 --slow 20` try different average lengths
+- `--fee 0.002` try a 0.2% fee
+- `--help` list everything
+
+## Run it in the cloud, all the time (free, with GitHub)
+
+GitHub can run the bot for you every 30 minutes on its own computers, even when yours is off. Each run catches up on every minute it missed, so the results are the same as checking every minute. The results are saved in your GitHub repository, and `logs/SUMMARY.md` shows the latest numbers.
+
+If Claude has access to your GitHub, Claude can set this up for you. To do it yourself:
+
+1. Sign up or sign in at [github.com](https://github.com).
+2. Click the **+** at the top right, then **New repository**. Name it `paper-trading-bot`, choose **Private**, tick **Add a README file**, and click **Create repository**.
+3. Click **Add file > Upload files**, drag in `paper_bot.py` and `.gitignore`, and click **Commit changes**.
+4. Click **Add file > Create new file**. In the name box type `.github/workflows/paper-bot.yml` (the slashes create folders). Paste in the contents of that file from this folder, and click **Commit changes**.
+5. Click the **Actions** tab, then **Paper-trading bot** on the left, then **Run workflow > Run workflow**. That first run starts the fake wallet. After that it runs by itself every 30 minutes.
+6. To see results, open the `logs` folder in your repository and click `SUMMARY.md`.
+
+To stop it: **Actions** tab > **Paper-trading bot** > the **...** button > **Disable workflow**.
+
+Notes: a private repository gets 2,000 free GitHub Actions minutes a month, and this uses about 1,500. GitHub's computers are in the US, where Binance blocks access, so the bot automatically uses Coinbase or Kraken there. GitHub sometimes runs scheduled jobs a few minutes late, which doesn't change the results.
+
+## Where the results go
+
+A `logs` folder appears next to the script, with two files per run:
+
+- `..._trades_....csv` has one row per buy or sell: price, amount, fee, the profit on that round trip, and your total P&L.
+- `..._equity_....csv` has one row per minute: price, both averages, whether you hold BTC or cash, and your total P&L.
+
+## How to read the summary
+
+- **Profit / loss** is how your fake $1,000 did, after fees.
+- **Win rate** is how many buy-then-sell round trips made money.
+- **Just holding BTC** shows what you would have made by simply buying at the start and doing nothing. If the bot can't beat that, the strategy isn't adding value.
+
+## Honest notes for a beginner
+
+- Crossover strategies on 1-minute charts often **lose money** after fees, because prices wiggle back and forth and trigger lots of small losing trades. That's normal, and it is exactly the lesson paper trading is for.
+- Fees matter a lot: every round trip costs about 0.2%. Small daily profit targets can be eaten entirely by fees.
+- Real trading also has *slippage* (getting a slightly worse price than you saw), which this bot doesn't model, so real results would be a bit worse.
+- Run it for days, not hours, before drawing any conclusions. A good backtest does not predict future results.
+- Rules and taxes on crypto trading depend on your country. Check them before using real money.
+
+## Troubleshooting
+
+- **"Could not get prices from any source"**: check your internet connection. Some sources are blocked in some countries; the bot tries all four automatically.
+- **Mac error about "certificate verify failed"**: open Finder > Applications > your Python folder and double-click `Install Certificates.command`, then try again.
