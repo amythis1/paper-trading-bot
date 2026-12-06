@@ -15,6 +15,7 @@ Needs only Python 3.8+ (no extra installs).
 Examples:
     python3 paper_bot.py                 # trade live, checking once a minute
     python3 paper_bot.py --backtest      # replay the last ~1000 minutes instantly
+    python3 paper_bot.py --compare       # backtest all strategies side by side
     python3 paper_bot.py --cloud         # one catch-up run, for a schedule
     python3 paper_bot.py --help          # all options
 """
@@ -51,33 +52,34 @@ def _get_json(url):
         return json.loads(resp.read().decode("utf-8"))
 
 
-def _binance(host, limit):
-    url = f"https://{host}/api/v3/klines?symbol=BTCUSDT&interval=1m&limit={limit + 1}"
+def _binance(host, limit, coin):
+    url = f"https://{host}/api/v3/klines?symbol={coin}USDT&interval=1m&limit={limit + 1}"
     rows = _get_json(url)
     # row = [open_time_ms, open, high, low, close, volume, close_time_ms, ...]
     candles = [(int(r[0]) // 1000, float(r[4])) for r in rows]
     return candles[:-1]  # the last candle is still forming, drop it
 
 
-def from_binance(limit):
-    return _binance("api.binance.com", limit)
+def from_binance(limit, coin="BTC"):
+    return _binance("api.binance.com", limit, coin)
 
 
-def from_binance_data(limit):
-    return _binance("data-api.binance.vision", limit)
+def from_binance_data(limit, coin="BTC"):
+    return _binance("data-api.binance.vision", limit, coin)
 
 
-def from_coinbase(limit):
+def from_coinbase(limit, coin="BTC"):
     limit = min(limit, 299)
-    url = "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=60"
+    url = f"https://api.exchange.coinbase.com/products/{coin}-USD/candles?granularity=60"
     rows = _get_json(url)
     # row = [time, low, high, open, close, volume], newest first
     candles = sorted((int(r[0]), float(r[4])) for r in rows)
     return candles[:-1][-limit:]
 
 
-def from_kraken(limit):
-    url = "https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=1"
+def from_kraken(limit, coin="BTC"):
+    pair = "XBT" if coin == "BTC" else coin
+    url = f"https://api.kraken.com/0/public/OHLC?pair={pair}USD&interval=1"
     data = _get_json(url)
     if data.get("error"):
         raise RuntimeError(data["error"])
@@ -96,7 +98,7 @@ SOURCES = [
 ]
 
 
-def get_candles(limit, preferred=None):
+def get_candles(limit, preferred=None, coin="BTC"):
     """Return (source_name, candles). Tries each source until one works."""
     order = SOURCES
     if preferred:
@@ -104,13 +106,13 @@ def get_candles(limit, preferred=None):
     errors = []
     for name, fn in order:
         try:
-            candles = fn(limit)
+            candles = fn(limit, coin)
             if len(candles) >= 2:
                 return name, candles
             errors.append(f"{name}: not enough data")
         except Exception as e:  # network error, blocked in your country, etc.
             errors.append(f"{name}: {e}")
-    raise RuntimeError("Could not get prices from any source:\n  " + "\n  ".join(errors))
+    raise RuntimeError(f"Could not get {coin} prices from any source:\n  " + "\n  ".join(errors))
 
 
 # ---------------------------------------------------------------------------
@@ -329,79 +331,201 @@ def run_live(args):
 
 
 # ---------------------------------------------------------------------------
-# Cloud mode: for running on a schedule (e.g. GitHub Actions every 30 minutes).
-# Each run picks up where the last one stopped: it remembers the fake wallet in
-# logs/state.json and processes every 1-minute candle it hasn't seen yet, so the
-# results are the same as if it had checked every single minute.
+# Cloud mode: for running on a schedule (GitHub Actions every 30 minutes).
+# It tests every strategy in strategies.py side by side, each with its own fake
+# wallet. Each run picks up where the last one stopped (logs/state.json) and
+# processes every 1-minute candle it hasn't seen yet, so the results are the
+# same as checking every single minute.
 # ---------------------------------------------------------------------------
+from strategies import STRATEGIES  # noqa: E402
+
 WALLET_FIELDS = ["start", "cash", "btc", "fee_rate", "fees_paid", "trades",
                  "wins", "losses", "entry_cost"]
+CLOUD_TRADE_FIELDS = ["time_utc", "action", "price", "btc_amount", "fee_usd",
+                      "trade_profit_usd", "cash_usd", "btc_held", "equity_usd",
+                      "total_pnl_usd", "total_pnl_pct"]
+CLOUD_EQUITY_FIELDS = ["time_utc", "price", "position", "equity_usd", "total_pnl_usd", "total_pnl_pct"]
+EQUITY_EVERY = 300  # write a P&L row every 5 minutes (and on every trade)
+
+
+def _append_csv(path, fields, row):
+    new = not os.path.exists(path)
+    with open(path, "a", newline="") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(fields)
+        w.writerow(row)
+
+
+def cloud_step(key, wallet, track, closes, t, folder):
+    """Run one strategy on one new candle. track holds peak value and worst drawdown."""
+    price = closes[-1]
+    sig = STRATEGIES[key][1](closes)
+    action = None
+    if sig == "BUY" and wallet.cash > 0:
+        qty, fee, profit = wallet.buy_all(price)
+        action = "BUY"
+    elif sig == "SELL" and wallet.btc > 0:
+        qty, fee, profit = wallet.sell_all(price)
+        action = "SELL"
+    eq = wallet.equity(price)
+    pnl = eq - wallet.start
+    pct = pnl / wallet.start * 100
+    track["peak"] = max(track.get("peak", wallet.start), eq)
+    track["max_dd"] = min(track.get("max_dd", 0.0), (eq / track["peak"] - 1) * 100)
+    if action:
+        _append_csv(os.path.join(folder, f"trades_{key}.csv"), CLOUD_TRADE_FIELDS,
+                    [ts(t), action, f"{price:.2f}", f"{qty:.8f}", f"{fee:.4f}",
+                     "" if profit is None else f"{profit:.4f}", f"{wallet.cash:.4f}",
+                     f"{wallet.btc:.8f}", f"{eq:.4f}", f"{pnl:.4f}", f"{pct:.4f}"])
+    if action or t % EQUITY_EVERY == 0:
+        _append_csv(os.path.join(folder, f"equity_{key}.csv"), CLOUD_EQUITY_FIELDS,
+                    [ts(t), f"{price:.2f}", "BTC" if wallet.btc > 0 else "cash",
+                     f"{eq:.4f}", f"{pnl:.4f}", f"{pct:.4f}"])
+
+
+def ranking_rows(wallets, tracks, price):
+    rows = []
+    for key, w in wallets.items():
+        eq = w.equity(price)
+        closed = w.wins + w.losses
+        rows.append({
+            "key": key, "name": STRATEGIES[key][0], "value": eq,
+            "pnl": eq - w.start, "pct": (eq / w.start - 1) * 100, "trades": w.trades,
+            "win": f"{w.wins / closed * 100:.0f}% of {closed}" if closed else "-",
+            "dd": tracks[key].get("max_dd", 0.0), "fees": w.fees_paid,
+            "holding": "BTC" if w.btc > 0 else "cash"})
+    return sorted(rows, key=lambda r: -r["value"])
+
+
+COINS = ["BTC", "ETH", "SOL", "XRP"]
 
 
 def run_cloud(args):
+    os.makedirs(args.logs, exist_ok=True)
     state_path = os.path.join(args.logs, "state.json")
     state = {}
     if os.path.exists(state_path):
         with open(state_path) as f:
             state = json.load(f)
-    wallet = PaperWallet(args.balance, args.fee)
-    for k in WALLET_FIELDS:
-        if k in state.get("wallet", {}):
-            setattr(wallet, k, state["wallet"][k])
-    source, candles = get_candles(1000, args.source)
-    last_t = state.get("last_t", 0)
-    first_price = state.get("first_price")
-    if not first_price:
-        # first run ever: start fresh from now, don't trade on old candles
-        first_price, last_t = candles[-1][1], candles[-1][0]
-        print(f"First run. Fake wallet {money(wallet.start)}, starting at BTC {money(first_price)}.")
-    log = Logger(args.logs, "cloud", stamp="")
-    closes, new = [], 0
-    for t, c in candles:
-        closes.append(c)
-        if t > last_t:
-            step(wallet, log, closes, t, args, quiet=True)
-            last_t, new = t, new + 1
-    print(f"Processed {new} new one-minute candles from {source}.")
-    state = {"wallet": {k: getattr(wallet, k) for k in WALLET_FIELDS},
-             "last_t": last_t, "first_price": first_price,
-             "started": state.get("started", ts(time.time())), "source": source}
+    if state.get("version") != 3:
+        state = {"version": 3, "started": ts(time.time()), "coins": {}}
+    results, problems = {}, []
+    for coin in COINS:
+        try:
+            source, candles = get_candles(1000, args.source, coin)
+        except RuntimeError as e:
+            problems.append(str(e))
+            continue
+        cs = state["coins"].get(coin)
+        if not cs:
+            cs = {"started": ts(time.time()), "first_price": candles[-1][1],
+                  "last_t": candles[-1][0], "strategies": {}}
+            print(f"{coin}: first run, every strategy gets a fake {money(args.balance)}.")
+        folder = os.path.join(args.logs, coin)
+        os.makedirs(folder, exist_ok=True)
+        wallets, tracks = {}, {}
+        for key in STRATEGIES:
+            saved = cs["strategies"].get(key, {})
+            w = PaperWallet(args.balance, args.fee)
+            for k in WALLET_FIELDS:
+                if k in saved.get("wallet", {}):
+                    setattr(w, k, saved["wallet"][k])
+            wallets[key], tracks[key] = w, saved.get("track", {})
+        last_t, closes, new = cs["last_t"], [], 0
+        for t, c in candles:
+            closes.append(c)
+            if t > last_t:
+                for key in STRATEGIES:
+                    cloud_step(key, wallets[key], tracks[key], closes, t, folder)
+                last_t, new = t, new + 1
+        print(f"{coin}: processed {new} new one-minute candles from {source}.")
+        cs.update(last_t=last_t, source=source, last_price=closes[-1])
+        cs["strategies"] = {k: {"wallet": {f: getattr(w, f) for f in WALLET_FIELDS},
+                                "track": tracks[k]} for k, w in wallets.items()}
+        state["coins"][coin] = cs
+        results[coin] = (ranking_rows(wallets, tracks, closes[-1]), cs)
     with open(state_path, "w") as f:
         json.dump(state, f, indent=2)
+    write_summary(args, state, results, problems)
+    if problems and not results:
+        raise RuntimeError("\n".join(problems))
 
-    price = closes[-1]
-    eq = wallet.equity(price)
-    pnl = eq - wallet.start
-    closed = wallet.wins + wallet.losses
-    hold = (price / first_price - 1) * 100
+
+def _fmt_price(p):
+    return money(p) if p >= 1 else f"${p:,.4f}"
+
+
+def write_summary(args, state, results, problems):
     lines = [
-        "# Paper-trading bot: latest results",
+        "# Paper-trading bot: strategy comparison",
         "",
-        "**Fake money only. Not financial advice.**",
+        f"**Fake money only. Not financial advice.** Every strategy on every coin started with "
+        f"{money(args.balance)} of fake money and pays a {args.fee * 100:.1f}% fee per trade.",
         "",
-        f"| | |", "|---|---|",
-        f"| Running since | {state['started']} UTC |",
-        f"| Last update | {ts(last_t)} UTC |",
-        f"| BTC price | {money(price)} ({source}) |",
-        f"| Holding | {'BTC' if wallet.btc > 0 else 'cash'} |",
-        f"| Starting balance | {money(wallet.start)} |",
-        f"| Value now | {money(eq)} |",
-        f"| Profit / loss | {money(pnl)} ({pnl / wallet.start * 100:+.2f}%) |",
-        f"| Trades | {wallet.trades} (fees paid {money(wallet.fees_paid)}) |",
-        f"| Round trips | {closed} ({wallet.wins} won, {wallet.losses} lost) |",
-        f"| Just holding BTC instead | {hold:+.2f}% |",
+        f"Running since {state['started']} UTC.",
         "",
-        "Every trade: [cloud_trades.csv](cloud_trades.csv). P&L every minute: [cloud_equity.csv](cloud_equity.csv).",
+        "## Best strategy per coin",
+        "",
+        "| Coin | Price now | Best strategy | Its profit / loss | Buy and hold did | Last update (UTC) |",
+        "|---|---|---|---|---|---|",
     ]
+    overall = []
+    for coin, (rows, cs) in results.items():
+        hold = next(r for r in rows if r["key"] == "buy_hold")
+        best = next((r for r in rows if r["key"] != "buy_hold"), None)
+        lines.append(f"| {coin} | {_fmt_price(cs['last_price'])} | {best['name']} | "
+                     f"{money(best['pnl'])} ({best['pct']:+.2f}%) | {hold['pct']:+.2f}% | {ts(cs['last_t'])} |")
+        for r in rows:
+            overall.append(dict(r, coin=coin, vs=r["pct"] - hold["pct"]))
+    lines += ["", "## Overall ranking (all coins, all strategies)", "",
+              "| Rank | Coin | Strategy | Value now | Profit / loss | vs buy and hold | Trades | Win rate | Worst drop |",
+              "|---|---|---|---|---|---|---|---|---|"]
+    for i, r in enumerate(sorted(overall, key=lambda r: -r["value"]), 1):
+        vs = "-" if r["key"] == "buy_hold" else f"{r['vs']:+.2f} pts"
+        lines.append(f"| {i} | {r['coin']} | {r['name']} | {money(r['value'])} | {money(r['pnl'])} "
+                     f"({r['pct']:+.2f}%) | {vs} | {r['trades']} | {r['win']} | {r['dd']:.2f}% |")
+    if problems:
+        lines += ["", "**Price problems this run:** " + "; ".join(p.splitlines()[0] for p in problems)]
+    lines += ["", "**How to read this:** *vs buy and hold* compares a strategy with simply buying that coin "
+              "at the start and holding it. *Win rate* is the share of buy-then-sell round trips that made money. "
+              "*Worst drop* is the biggest fall from a high point, the pain you would have sat through. "
+              "A strategy is only worth it if it beats buy and hold after fees.", "",
+              "## The strategies", ""]
+    lines += [f"- **{STRATEGIES[k][0]}**: {STRATEGIES[k][2]}." for k in STRATEGIES]
+    lines += ["", "Each coin has a folder here with `trades_<strategy>.csv` (every trade) "
+              "and `equity_<strategy>.csv` (value every 5 minutes)."]
     with open(os.path.join(args.logs, "SUMMARY.md"), "w") as f:
         f.write("\n".join(lines) + "\n")
     print("\n".join(lines))
 
 
+def run_compare(args):
+    """Backtest every strategy on the last ~1000 minutes, side by side."""
+    source, candles = get_candles(1000, args.source, args.coin)
+    print(f"Comparing strategies on {args.coin}, {len(candles)} one-minute candles from {source} "
+          f"({ts(candles[0][0])} to {ts(candles[-1][0])} UTC)\n")
+    import tempfile
+    folder = tempfile.mkdtemp()
+    wallets = {k: PaperWallet(args.balance, args.fee) for k in STRATEGIES}
+    tracks = {k: {} for k in STRATEGIES}
+    closes = []
+    for t, c in candles:
+        closes.append(c)
+        for k in STRATEGIES:
+            cloud_step(k, wallets[k], tracks[k], closes, t, folder)
+    print(f"{'Strategy':32} {'Value':>11} {'P&L':>9} {'Trades':>7} {'Worst drop':>11}")
+    for r in ranking_rows(wallets, tracks, closes[-1]):
+        print(f"{r['name']:32} {money(r['value']):>11} {r['pct']:>+8.2f}% {r['trades']:>7} {r['dd']:>10.2f}%")
+    print("\nNot financial advice. Past prices do not predict future results.")
+
+
 def main():
     p = argparse.ArgumentParser(description="Paper-trading bot (fake money only). Not financial advice.")
     p.add_argument("--backtest", action="store_true", help="replay the last ~1000 minutes instead of waiting for live prices")
-    p.add_argument("--cloud", action="store_true", help="one catch-up run that remembers its wallet between runs (for scheduled cloud use)")
+    p.add_argument("--cloud", action="store_true", help="one catch-up run of all strategies that remembers wallets between runs (for scheduled cloud use)")
+    p.add_argument("--compare", action="store_true", help="backtest every strategy side by side on the last ~1000 minutes")
+    p.add_argument("--coin", default="BTC", choices=["BTC", "ETH", "SOL", "XRP"], help="coin for --compare (default BTC)")
     p.add_argument("--balance", type=float, default=DEFAULT_BALANCE, help="fake starting balance in USD (default 1000)")
     p.add_argument("--fee", type=float, default=FEE_RATE, help="fee per trade as a fraction (default 0.001 = 0.1%%)")
     p.add_argument("--fast", type=int, default=FAST, help="fast moving average length in minutes (default 9)")
@@ -414,7 +538,7 @@ def main():
         p.error("--fast must be bigger than 1 and smaller than --slow")
     print("PAPER TRADING ONLY: fake money, no real orders. Not financial advice.\n")
     try:
-        run_cloud(args) if args.cloud else run_backtest(args) if args.backtest else run_live(args)
+        run_cloud(args) if args.cloud else run_compare(args) if args.compare else run_backtest(args) if args.backtest else run_live(args)
     except RuntimeError as e:
         print(e)
         sys.exit(1)

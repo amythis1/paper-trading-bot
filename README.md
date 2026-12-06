@@ -33,6 +33,18 @@ Handy options (add them to either command):
 - `--fee 0.002` try a 0.2% fee
 - `--help` list everything
 
+## Comparing strategies and coins
+
+The cloud version tests **5 strategies on 4 coins (BTC, ETH, SOL, XRP)** at the same time. That makes 20 separate fake wallets of $1,000 each, all paying 0.1% fees:
+
+- **Moving average 9/21 (fast)**: buys when the 9-minute average crosses above the 21-minute one, sells when it crosses back below.
+- **Moving average 50/200 (slow)**: the same idea with 50 and 200 minutes, so fewer, longer trades.
+- **RSI buy the dip**: buys after a sharp drop (RSI under 30) and sells after a sharp rise (RSI over 70).
+- **Breakout**: buys when the price beats its highest point of the last hour, sells when it falls below its lowest point of the last 30 minutes.
+- **Buy and hold**: buys once and never sells. It's the benchmark: a strategy is only worth it if it beats this.
+
+`logs/SUMMARY.md` shows the best strategy for each coin and a ranking of all 20. To try the same comparison on your own computer on the last ~16 hours of prices, run `python3 paper_bot.py --compare` (add `--coin ETH`, `SOL` or `XRP` for other coins).
+
 ## Run it in the cloud, all the time (free, with GitHub)
 
 GitHub can run the bot for you every 30 minutes on its own computers, even when yours is off. Each run catches up on every minute it missed, so the results are the same as checking every minute. The results are saved in your GitHub repository, and `logs/SUMMARY.md` shows the latest numbers.
@@ -41,7 +53,7 @@ If Claude has access to your GitHub, Claude can set this up for you. To do it yo
 
 1. Sign up or sign in at [github.com](https://github.com).
 2. Click the **+** at the top right, then **New repository**. Name it `paper-trading-bot`, choose **Private**, tick **Add a README file**, and click **Create repository**.
-3. Click **Add file > Upload files**, drag in `paper_bot.py` and `.gitignore`, and click **Commit changes**.
+3. Click **Add file > Upload files**, drag in `paper_bot.py`, `strategies.py`, `report.py` and `.gitignore`, and click **Commit changes**.
 4. Click **Add file > Create new file**. In the name box type `.github/workflows/paper-bot.yml` (the slashes create folders). Paste in the contents of that file from this folder, and click **Commit changes**.
 5. Click the **Actions** tab, then **Paper-trading bot** on the left, then **Run workflow > Run workflow**. That first run starts the fake wallet. After that it runs by itself every 30 minutes.
 6. To see results, open the `logs` folder in your repository and click `SUMMARY.md`.
