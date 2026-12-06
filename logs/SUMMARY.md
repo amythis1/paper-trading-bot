@@ -8,35 +8,35 @@ Running since 2026-12-06 06:06 UTC.
 
 | Coin | Price now | Best strategy | Its profit / loss | Buy and hold did | Last update (UTC) |
 |---|---|---|---|---|---|
-| BTC | $46,477.90 | Moving average 50/200 (slow) | $42.93 (+4.29%) | +5.47% | 2026-12-06 18:01 |
-| ETH | $1,440.83 | Moving average 50/200 (slow) | $19.23 (+1.92%) | +3.36% | 2026-12-06 18:01 |
-| SOL | $61.93 | Moving average 50/200 (slow) | $40.08 (+4.01%) | +5.06% | 2026-12-06 18:01 |
-| XRP | $0.7733 | Moving average 50/200 (slow) | $30.14 (+3.01%) | +4.04% | 2026-12-06 18:01 |
+| BTC | $46,413.65 | Moving average 50/200 (slow) | $42.94 (+4.29%) | +5.33% | 2026-12-06 18:16 |
+| ETH | $1,444.32 | Moving average 50/200 (slow) | $19.83 (+1.98%) | +3.61% | 2026-12-06 18:16 |
+| SOL | $61.91 | Moving average 50/200 (slow) | $41.05 (+4.11%) | +5.02% | 2026-12-06 18:16 |
+| XRP | $0.7733 | Moving average 50/200 (slow) | $30.14 (+3.01%) | +4.04% | 2026-12-06 18:16 |
 
 ## Overall ranking (all coins, all strategies)
 
 | Rank | Coin | Strategy | Value now | Profit / loss | vs buy and hold | Trades | Win rate | Worst drop |
 |---|---|---|---|---|---|---|---|---|
-| 1 | BTC | Buy and hold (benchmark) | $1,054.73 | $54.73 (+5.47%) | - | 1 | - | -3.15% |
-| 2 | SOL | Buy and hold (benchmark) | $1,050.57 | $50.57 (+5.06%) | - | 1 | - | -2.93% |
-| 3 | BTC | Moving average 50/200 (slow) | $1,042.93 | $42.93 (+4.29%) | -1.18 pts | 3 | 100% of 1 | -3.31% |
-| 4 | XRP | Buy and hold (benchmark) | $1,040.44 | $40.44 (+4.04%) | - | 1 | - | -2.41% |
-| 5 | SOL | Moving average 50/200 (slow) | $1,040.08 | $40.08 (+4.01%) | -1.05 pts | 3 | 100% of 1 | -2.93% |
-| 6 | ETH | Buy and hold (benchmark) | $1,033.58 | $33.58 (+3.36%) | - | 1 | - | -2.87% |
+| 1 | BTC | Buy and hold (benchmark) | $1,053.27 | $53.27 (+5.33%) | - | 1 | - | -3.15% |
+| 2 | SOL | Buy and hold (benchmark) | $1,050.23 | $50.23 (+5.02%) | - | 1 | - | -2.93% |
+| 3 | BTC | Moving average 50/200 (slow) | $1,042.94 | $42.94 (+4.29%) | -1.03 pts | 4 | 50% of 2 | -3.31% |
+| 4 | SOL | Moving average 50/200 (slow) | $1,041.05 | $41.05 (+4.11%) | -0.92 pts | 4 | 100% of 2 | -2.93% |
+| 5 | XRP | Buy and hold (benchmark) | $1,040.44 | $40.44 (+4.04%) | - | 1 | - | -2.41% |
+| 6 | ETH | Buy and hold (benchmark) | $1,036.08 | $36.08 (+3.61%) | - | 1 | - | -2.87% |
 | 7 | XRP | Moving average 50/200 (slow) | $1,030.14 | $30.14 (+3.01%) | -1.03 pts | 4 | 50% of 2 | -2.41% |
-| 8 | SOL | Breakout | $1,026.61 | $26.61 (+2.66%) | -2.40 pts | 10 | 60% of 5 | -2.51% |
-| 9 | ETH | Moving average 50/200 (slow) | $1,019.23 | $19.23 (+1.92%) | -1.43 pts | 5 | 100% of 2 | -2.87% |
-| 10 | BTC | RSI buy the dip | $1,007.15 | $7.15 (+0.71%) | -4.76 pts | 23 | 64% of 11 | -1.17% |
-| 11 | SOL | RSI buy the dip | $1,005.51 | $5.51 (+0.55%) | -4.51 pts | 19 | 89% of 9 | -1.67% |
-| 12 | ETH | Moving average 9/21 (fast) | $1,004.32 | $4.32 (+0.43%) | -2.93 pts | 34 | 35% of 17 | -3.08% |
-| 13 | SOL | Moving average 9/21 (fast) | $1,000.47 | $0.47 (+0.05%) | -5.01 pts | 36 | 33% of 18 | -2.60% |
-| 14 | XRP | RSI buy the dip | $998.86 | $-1.14 (-0.11%) | -4.16 pts | 21 | 70% of 10 | -1.79% |
-| 15 | BTC | Breakout | $995.99 | $-4.01 (-0.40%) | -5.87 pts | 14 | 29% of 7 | -5.21% |
-| 16 | ETH | RSI buy the dip | $995.66 | $-4.34 (-0.43%) | -3.79 pts | 19 | 56% of 9 | -2.05% |
-| 17 | BTC | Moving average 9/21 (fast) | $992.69 | $-7.31 (-0.73%) | -6.20 pts | 40 | 25% of 20 | -4.49% |
-| 18 | XRP | Breakout | $987.11 | $-12.89 (-1.29%) | -5.33 pts | 14 | 14% of 7 | -4.09% |
-| 19 | ETH | Breakout | $980.66 | $-19.34 (-1.93%) | -5.29 pts | 16 | 38% of 8 | -3.18% |
-| 20 | XRP | Moving average 9/21 (fast) | $967.33 | $-32.67 (-3.27%) | -7.31 pts | 40 | 20% of 20 | -4.43% |
+| 8 | SOL | Breakout | $1,026.61 | $26.61 (+2.66%) | -2.36 pts | 10 | 60% of 5 | -2.51% |
+| 9 | ETH | Moving average 50/200 (slow) | $1,019.83 | $19.83 (+1.98%) | -1.62 pts | 6 | 100% of 3 | -2.87% |
+| 10 | BTC | RSI buy the dip | $1,008.62 | $8.62 (+0.86%) | -4.46 pts | 24 | 58% of 12 | -1.17% |
+| 11 | SOL | RSI buy the dip | $1,006.12 | $6.12 (+0.61%) | -4.41 pts | 20 | 80% of 10 | -1.67% |
+| 12 | ETH | Moving average 9/21 (fast) | $1,003.97 | $3.97 (+0.40%) | -3.21 pts | 35 | 35% of 17 | -3.08% |
+| 13 | XRP | RSI buy the dip | $1,000.31 | $0.31 (+0.03%) | -4.01 pts | 22 | 64% of 11 | -1.79% |
+| 14 | ETH | RSI buy the dip | $997.45 | $-2.55 (-0.26%) | -3.86 pts | 20 | 50% of 10 | -2.05% |
+| 15 | BTC | Breakout | $995.99 | $-4.01 (-0.40%) | -5.73 pts | 14 | 29% of 7 | -5.21% |
+| 16 | SOL | Moving average 9/21 (fast) | $994.61 | $-5.39 (-0.54%) | -5.56 pts | 38 | 32% of 19 | -2.60% |
+| 17 | XRP | Breakout | $987.11 | $-12.89 (-1.29%) | -5.33 pts | 14 | 14% of 7 | -4.09% |
+| 18 | BTC | Moving average 9/21 (fast) | $986.91 | $-13.09 (-1.31%) | -6.64 pts | 42 | 24% of 21 | -5.04% |
+| 19 | ETH | Breakout | $980.66 | $-19.34 (-1.93%) | -5.54 pts | 16 | 38% of 8 | -3.18% |
+| 20 | XRP | Moving average 9/21 (fast) | $965.61 | $-34.39 (-3.44%) | -7.48 pts | 41 | 20% of 20 | -4.66% |
 
 **How to read this:** *vs buy and hold* compares a strategy with simply buying that coin at the start and holding it. *Win rate* is the share of buy-then-sell round trips that made money. *Worst drop* is the biggest fall from a high point, the pain you would have sat through. A strategy is only worth it if it beats buy and hold after fees.
 
