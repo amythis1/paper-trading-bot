@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: "7 */6 * * *"
   workflow_dispatch:          # adds a "Run workflow" button for a manual start
+    inputs:
+      telegram_test:
+        description: "Send a Telegram test message first"
+        type: boolean
+        default: false
 
 permissions:
   contents: write             # lets the job save the logs back into this repo
@@ -25,6 +30,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Telegram test message
+        if: ${{ inputs.telegram_test }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: python telegram_alerts.py
       - name: Paper trade every 15 minutes for about 5.5 hours (fake money only)
         env:
           # Optional Telegram messages. Add these two as repository secrets to turn them on.

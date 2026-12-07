@@ -130,3 +130,17 @@ def maybe_recap(state, results, logs):
         sent = send("\n".join(public), CHANNEL_ID) or sent
     if sent:
         state["last_recap"] = now.strftime("%Y-%m-%d")
+
+
+if __name__ == "__main__":
+    # `python telegram_alerts.py` sends one test message, to check the setup.
+    if not enabled():
+        print("Telegram is not set up: TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID secrets are missing.")
+    else:
+        msg = ("✅ Your paper-trading bot is connected to Telegram.\n"
+               "You'll get a message when strategies trade, and a daily recap. "
+               "Fake money only, not financial advice.")
+        if CHAT_ID:
+            send(msg)
+        if CHANNEL_ID:
+            print("Channel is set too; it will get the daily recap.")
