@@ -139,9 +139,7 @@ def maybe_recap(state, results, logs):
         sent = sent or bool(ok)
     if CHANNEL_ID and not ok:
         public = ([f"📈 Daily Crypto Moves · {day}", ""] + prices +
-                  ["", "Strategy leaderboard ($1,000 start each, 0.1% fees):"] + board +
-                  ["", beat_line, "",
-                   "⚠️ Simulated results, not real trades. Not financial advice."])
+                  ["", "⚠️ Not financial advice."])
         sent = send("\n".join(public), CHANNEL_ID) or sent
     if sent and not forced:
         state["last_recap"] = now.strftime("%Y-%m-%d")

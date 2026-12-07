@@ -149,11 +149,7 @@ def caption(rows, leaderboard, when):
              "What the indicators show (1-hour charts):"]
     for r in rows:
         lines.append(f"{r['icon']} {r['coin']} {fmt_price(r['price'])} ({r['d24']:+.1f}%): {r['signal']}")
-    if leaderboard:
-        lines += ["", "🏆 Strategy leaderboard ($1,000 start each, 0.1% fees):"]
-        lines += [f"{i}. {s}" for i, s in enumerate(leaderboard[:3], 1)]
-    lines += ["", "⚠️ Simulated results, not real trades. Indicators describe the market, "
-              "they are not buy or sell advice. Not financial advice."]
+    lines += ["", "⚠️ Indicators describe the market, they are not buy or sell advice. Not financial advice."]
     text = "\n".join(lines)
     return text if len(text) <= 1024 else text[:1020] + "..."
 
@@ -171,7 +167,8 @@ def send_photo(token, chat_id, png, text):
                                  headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
-            return json.loads(r.read().decode()).get("ok", False)
+            res = json.loads(r.read().decode())
+        return res["result"]["message_id"] if res.get("ok") else False
     except Exception as e:
         print(f"Telegram photo failed: {type(e).__name__}")
         return False
@@ -200,6 +197,19 @@ def send_poll(token, chat_id, when):
         print(f"Channel poll failed: {type(e).__name__}")
 
 
+def save_post_id(mid, when):
+    """Remember the latest daily post (logs/channel_posts.json), so other features can link to it."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs", "channel_posts.json")
+    try:
+        data = json.load(open(path)) if os.path.exists(path) else {}
+        handle = CHANNEL_HANDLE.lstrip("@")
+        data.update(last_daily_post_id=mid, last_daily_post_date=when.strftime("%Y-%m-%d"),
+                    last_daily_post_url=f"https://t.me/{handle}/{mid}")
+        json.dump(data, open(path, "w"), indent=2)
+    except Exception as e:
+        print(f"Could not save post id: {type(e).__name__}")
+
+
 def build(leaderboard, when):
     """Returns (png or None, caption) or None if no prices could be fetched."""
     rows = []
@@ -223,8 +233,10 @@ def post(token, chat_id, leaderboard, when=None):
     if not built:
         return False
     png, text = built
-    if png and send_photo(token, chat_id, png, text):
+    mid = send_photo(token, chat_id, png, text) if png else False
+    if mid:
         print("Channel post sent.")
+        save_post_id(mid, when)
         send_poll(token, chat_id, when)
         return True
     return None  # caller falls back to a plain text message
