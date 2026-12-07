@@ -152,3 +152,17 @@ STRATEGIES.update({
     "dca_daily": ("Daily DCA", dca_daily,
                   "buys a fixed slice every day for 14 days and holds", "ctx"),
 })
+
+
+# ---------------------------------------------------------------------------
+# Real-fee copies (added 7 Dec 2026): the same strategies, but paying Kraken's
+# fee for small accounts (0.80% per trade, the taker fee) instead of 0.1%.
+# They show what would really be left after fees on a $500 account.
+# ---------------------------------------------------------------------------
+KRAKEN_FEE = 0.008
+FEE_OVERRIDE = {}
+for _k in ["ma_50_200", "breakout", "trend_1h", "ma_trail", "breakout_stop", "dca_daily"]:
+    _spec = STRATEGIES[_k]
+    STRATEGIES["kr_" + _k] = (_spec[0] + " (Kraken fees)", _spec[1],
+                              _spec[2] + ", paying Kraken's real 0.8% fee per trade", *_spec[3:])
+    FEE_OVERRIDE["kr_" + _k] = KRAKEN_FEE

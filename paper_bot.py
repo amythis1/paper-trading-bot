@@ -349,7 +349,7 @@ def run_live(args):
 # processes every 1-minute candle it hasn't seen yet, so the results are the
 # same as checking every single minute.
 # ---------------------------------------------------------------------------
-from strategies import STRATEGIES  # noqa: E402
+from strategies import STRATEGIES, FEE_OVERRIDE  # noqa: E402
 
 WALLET_FIELDS = ["start", "cash", "btc", "fee_rate", "fees_paid", "trades",
                  "wins", "losses", "entry_cost"]
@@ -481,7 +481,7 @@ def run_cloud(args):
                     print(f"{coin}: new strategy {key} starts now with a fake {money(args.balance)}.")
             saved.setdefault("track", {}).setdefault("started", cs.get("started", ts(time.time())))
             saved["track"].setdefault("start_price", cs.get("first_price", candles[-1][1]))
-            w = PaperWallet(args.balance, args.fee)
+            w = PaperWallet(args.balance, FEE_OVERRIDE.get(key, args.fee))
             for k in WALLET_FIELDS:
                 if k in saved.get("wallet", {}):
                     setattr(w, k, saved["wallet"][k])

@@ -35,7 +35,7 @@ Handy options (add them to either command):
 
 ## Comparing strategies and coins
 
-The cloud version tests **9 strategies on 4 coins (BTC, ETH, SOL, XRP)** at the same time (the last 4 were added on 7 Dec 2026 and started then). That makes 36 separate fake wallets of $1,000 each, all paying 0.1% fees:
+The cloud version tests **9 strategies on 4 coins (BTC, ETH, SOL, XRP)** at the same time (the last 4 were added on 7 Dec 2026 and started then). That makes 60 separate fake wallets (including the Kraken-fee copies) of $1,000 each, all paying 0.1% fees:
 
 - **Moving average 9/21 (fast)**: buys when the 9-minute average crosses above the 21-minute one, sells when it crosses back below.
 - **Moving average 50/200 (slow)**: the same idea with 50 and 200 minutes, so fewer, longer trades.
@@ -45,7 +45,9 @@ The cloud version tests **9 strategies on 4 coins (BTC, ETH, SOL, XRP)** at the 
 - **MA 9/21 + trend filter + 2% trailing stop**: the fast crossover, but only buys in an uptrend and sells after a 2% drop from its best.
 - **Breakout 24h + stop-loss**: buys a new 24-hour high; exits at -3%, a 5% drop from its best, or below the 12-hour low.
 - **Daily DCA**: buys an equal slice every day for 14 days and holds.
-- **Buy and hold**: buys once and never sells. It's the benchmark: a strategy is only worth it if it beats this.
+- **Buy and hold**: buys once and never sells.
+
+Six of these also run a second copy marked **(Kraken fees)** that pays 0.8% per trade, Kraken's fee for small accounts, to show what would really be left on a real $500 account. It's the benchmark: a strategy is only worth it if it beats this.
 
 `logs/SUMMARY.md` shows the best strategy for each coin and a ranking of all 20. To try the same comparison on your own computer on the last ~16 hours of prices, run `python3 paper_bot.py --compare` (add `--coin ETH`, `SOL` or `XRP` for other coins).
 
