@@ -25,18 +25,21 @@ from strategies import STRATEGIES
 
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+# Optional public channel (e.g. "@dailycryptomoves") that gets the daily recap only.
+CHANNEL_ID = os.environ.get("TELEGRAM_CHANNEL_ID", "").strip()
 FMT = "%Y-%m-%d %H:%M"
 
 
 def enabled():
-    return bool(TOKEN and CHAT_ID)
+    return bool(TOKEN and (CHAT_ID or CHANNEL_ID))
 
 
-def send(text):
+def send(text, chat_id=None):
     """Send one Telegram message. Never raises: an alert must not stop the bot."""
-    if not enabled():
+    chat_id = chat_id or CHAT_ID
+    if not (TOKEN and chat_id):
         return False
-    data = urllib.parse.urlencode({"chat_id": CHAT_ID, "text": text[:4000],
+    data = urllib.parse.urlencode({"chat_id": chat_id, "text": text[:4000],
                                    "disable_web_page_preview": "true"}).encode()
     try:
         req = urllib.request.Request(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data=data)
@@ -55,7 +58,7 @@ def price(p):
 
 def trade_alert(events):
     """events: list of dicts with coin, key, action, price, profit, time."""
-    if not events or os.environ.get("TELEGRAM_ALERTS", "trades").lower() == "off":
+    if not CHAT_ID or not events or os.environ.get("TELEGRAM_ALERTS", "trades").lower() == "off":
         return
     events = [e for e in events if e["key"] != "buy_hold"] or events
     lines = [f"🔔 New paper trades ({len(events)}). Fake money only."]
@@ -95,25 +98,35 @@ def maybe_recap(state, results, logs):
     now = datetime.now(tz)
     if (now.hour, now.minute) < (int(hh), int(mm)) or state.get("last_recap") == now.strftime("%Y-%m-%d"):
         return
-    lines = [f"📊 Daily recap, {now.strftime('%a %d %b %H:%M')} ({tz_name})",
-             f"Paper trading since {state['started']} UTC. Fake money only, not financial advice.", "",
-             "Prices:"]
-    overall = []
+    prices, overall = [], []
     for coin, (rows, cs) in results.items():
         ch, label = _change_24h(logs, coin, cs["last_price"], cs["last_t"])
         move = f" ({ch:+.2f}% {label})" if ch is not None else ""
-        lines.append(f"• {coin} {price(cs['last_price'])}{move}")
+        prices.append(f"• {coin} {price(cs['last_price'])}{move}")
         hold = next(r for r in rows if r["key"] == "buy_hold")
         for r in rows:
             overall.append(dict(r, coin=coin, vs=r["pct"] - hold["pct"]))
     overall.sort(key=lambda r: -r["value"])
-    lines += ["", "Leaderboard (each started with $1,000):"]
-    for i, r in enumerate(overall[:5], 1):
-        lines.append(f"{i}. {r['coin']} · {r['name']}: ${r['value']:,.2f} ({r['pct']:+.2f}%)")
+    board = [f"{i}. {r['coin']} · {r['name']}: ${r['value']:,.2f} ({r['pct']:+.2f}%)"
+             for i, r in enumerate(overall[:5], 1)]
     w = overall[-1]
-    lines.append(f"Last: {w['coin']} · {w['name']}: ${w['value']:,.2f} ({w['pct']:+.2f}%)")
     beat = [r for r in overall if r["key"] != "buy_hold" and r["vs"] > 0]
-    lines += ["", f"Beating buy and hold after fees: {len(beat)} of {len(overall) - len(results)} strategies."]
-    lines.append("Full table: https://github.com/amythis1/paper-trading-bot/blob/main/logs/SUMMARY.md")
-    if send("\n".join(lines)):
+    beat_line = f"Beating buy and hold after fees: {len(beat)} of {len(overall) - len(results)} strategies."
+    link = "Full table: https://github.com/amythis1/paper-trading-bot/blob/main/logs/SUMMARY.md"
+    day = now.strftime("%a %d %b")
+
+    sent = False
+    if CHAT_ID:
+        mine = ([f"📊 Daily recap, {day} {now.strftime('%H:%M')} ({tz_name})",
+                 f"Paper trading since {state['started']} UTC. Fake money only, not financial advice.", "",
+                 "Prices:"] + prices + ["", "Leaderboard (each started with $1,000):"] + board +
+                [f"Last: {w['coin']} · {w['name']}: ${w['value']:,.2f} ({w['pct']:+.2f}%)", "", beat_line, link])
+        sent = send("\n".join(mine)) or sent
+    if CHANNEL_ID:
+        public = ([f"📈 Daily Crypto Moves · {day}", ""] + prices +
+                  ["", "Strategy paper test (simulated trades, $1,000 virtual per strategy, 0.1% fees):"] + board +
+                  ["", beat_line, "",
+                   "⚠️ Simulated results with virtual money, not real trades. Not financial advice."])
+        sent = send("\n".join(public), CHANNEL_ID) or sent
+    if sent:
         state["last_recap"] = now.strftime("%Y-%m-%d")

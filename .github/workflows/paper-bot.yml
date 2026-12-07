@@ -30,6 +30,7 @@ jobs:
           # Optional Telegram messages. Add these two as repository secrets to turn them on.
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}   # optional public channel, gets the daily recap
           # Optional repository variables: "off" to stop trade alerts, recap time and time zone.
           TELEGRAM_ALERTS: ${{ vars.TELEGRAM_ALERTS }}
           RECAP_TIME: ${{ vars.RECAP_TIME }}

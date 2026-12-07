@@ -64,7 +64,7 @@ Notes: keep the repository **public**. Public repositories get unlimited free Gi
 
 ## Telegram alerts (optional)
 
-The cloud bot can message you on Telegram: one message for each 15-minute round that had trades, and a daily recap with prices, 24-hour moves and the leaderboard. The messages only go *to* you; nothing can be ordered through them.
+The cloud bot can message you on Telegram: one message for each 15-minute round that had trades, and a daily recap with prices, 24-hour moves and the leaderboard. It can also post the recap to a public Telegram channel. The messages only go *to* you; nothing can be ordered through them.
 
 1. In Telegram, search for **@BotFather** (blue tick), open it and tap **Start**.
 2. Send `/newbot`. Give it any name (e.g. `My Paper Bot`), then a username that ends in `bot` (e.g. `angelos_paper_bot`).
@@ -73,6 +73,14 @@ The cloud bot can message you on Telegram: one message for each 15-minute round 
 5. Search for **@userinfobot**, tap **Start**. It replies with your **Id**, a number. Copy it.
 6. On GitHub, open your repository > **Settings** > **Secrets and variables** > **Actions** > **New repository secret**. Add `TELEGRAM_BOT_TOKEN` with the token, then `TELEGRAM_CHAT_ID` with your Id.
 7. The next run picks them up (within about 5.5 hours, or right away if you click **Run workflow** after cancelling the running one).
+
+**Public channel (optional).** To also post the daily recap to a public channel (trade alerts stay private to you):
+
+1. In Telegram, tap the pencil / new message button > **New Channel**, name it (e.g. *Daily Crypto Moves*), choose **Public** and pick a link such as `t.me/dailycryptomoves`.
+2. Open the channel > its name > **Administrators** > **Add Admin**, search for your bot's username, and allow **Post Messages**.
+3. Add a third repository secret, `TELEGRAM_CHANNEL_ID`, with the channel's username including the `@`, e.g. `@dailycryptomoves`.
+
+The channel post shows prices, 24-hour moves and the top 5 of the paper test, and always says the results are simulated and not financial advice.
 
 Optional, in the same page under the **Variables** tab: `RECAP_TIME` (default `09:00`), `RECAP_TZ` (default `Europe/Berlin`), and `TELEGRAM_ALERTS` set to `off` if you only want the daily recap.
 
