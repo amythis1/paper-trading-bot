@@ -140,7 +140,8 @@ if __name__ == "__main__":
         msg = ("✅ Your paper-trading bot is connected to Telegram.\n"
                "You'll get a message when strategies trade, and a daily recap. "
                "Fake money only, not financial advice.")
-        if CHAT_ID:
-            send(msg)
+        if CHAT_ID and not send(msg):
+            raise SystemExit("Telegram test message failed: check the token, the chat id, "
+                             "and that you pressed Start in your bot's chat.")
         if CHANNEL_ID:
             print("Channel is set too; it will get the daily recap.")
