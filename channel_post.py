@@ -237,6 +237,11 @@ def post(token, chat_id, leaderboard, when=None):
     if mid:
         print("Channel post sent.")
         save_post_id(mid, when)
+        try:
+            import candles
+            candles.post(token, chat_id, when)
+        except Exception as e:
+            print(f"Candle charts skipped: {type(e).__name__}")
         send_poll(token, chat_id, when)
         return True
     return None  # caller falls back to a plain text message

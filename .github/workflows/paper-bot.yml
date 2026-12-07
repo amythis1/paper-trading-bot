@@ -12,6 +12,10 @@ on:
         description: "Send a Telegram test message first"
         type: boolean
         default: false
+      candles_now:
+        description: "Post the candle charts to the channel right away"
+        type: boolean
+        default: false
       recap_now:
         description: "Post a recap to the public channel right away"
         type: boolean
@@ -65,6 +69,13 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
         run: python community.py --photo assets/channel-photo.png
+      - name: Post candle charts to the channel now
+        if: ${{ inputs.candles_now }}
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: python candles.py
       - name: Paper trade every 15 minutes for about 5.5 hours (fake money only)
         env:
           # Optional Telegram messages. Add these two as repository secrets to turn them on.
