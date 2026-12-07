@@ -460,7 +460,9 @@ def maybe_update_welcome():
     markup = welcome_buttons()
     if not markup:
         return
-    if (pinned.get("text") or "").startswith("👋 Welcome to Daily Crypto Moves"):
+    if (pinned.get("text") or "").strip() == WELCOME_POST.strip():
+        ok = True  # already up to date
+    elif (pinned.get("text") or "").startswith("👋 Welcome to Daily Crypto Moves"):
         ok = api("editMessageText", chat_id=CHANNEL_ID, message_id=pinned["message_id"], text=WELCOME_POST,
                  reply_markup=markup, disable_web_page_preview="true")
         print("Welcome post updated." if ok else "Could not update the welcome post.")
