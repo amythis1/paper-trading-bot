@@ -26,6 +26,14 @@ jobs:
         with:
           python-version: "3.12"
       - name: Paper trade every 15 minutes for about 5.5 hours (fake money only)
+        env:
+          # Optional Telegram messages. Add these two as repository secrets to turn them on.
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          # Optional repository variables: "off" to stop trade alerts, recap time and time zone.
+          TELEGRAM_ALERTS: ${{ vars.TELEGRAM_ALERTS }}
+          RECAP_TIME: ${{ vars.RECAP_TIME }}
+          RECAP_TZ: ${{ vars.RECAP_TZ }}
         run: |
           git config user.name "paper-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

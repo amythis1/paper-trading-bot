@@ -62,6 +62,20 @@ To stop it: **Actions** tab > **Paper-trading bot** > the **...** button > **Dis
 
 Notes: keep the repository **public**. Public repositories get unlimited free GitHub Actions minutes, while this runs around the clock and would use up a private repository's 2,000 free minutes in about two days. There is nothing secret in it, only fake trades. GitHub's computers are in the US, where Binance blocks access, so the bot automatically uses Coinbase or Kraken there. Each round catches up on every minute since the last one, so small delays don't change the results.
 
+## Telegram alerts (optional)
+
+The cloud bot can message you on Telegram: one message for each 15-minute round that had trades, and a daily recap with prices, 24-hour moves and the leaderboard. The messages only go *to* you; nothing can be ordered through them.
+
+1. In Telegram, search for **@BotFather** (blue tick), open it and tap **Start**.
+2. Send `/newbot`. Give it any name (e.g. `My Paper Bot`), then a username that ends in `bot` (e.g. `angelos_paper_bot`).
+3. BotFather replies with a **token**, a long code like `123456789:ABC...`. Copy it. Keep it private.
+4. Tap the link BotFather gives you (t.me/your_bot_name) and press **Start**. Your bot can only message you after this.
+5. Search for **@userinfobot**, tap **Start**. It replies with your **Id**, a number. Copy it.
+6. On GitHub, open your repository > **Settings** > **Secrets and variables** > **Actions** > **New repository secret**. Add `TELEGRAM_BOT_TOKEN` with the token, then `TELEGRAM_CHAT_ID` with your Id.
+7. The next run picks them up (within about 5.5 hours, or right away if you click **Run workflow** after cancelling the running one).
+
+Optional, in the same page under the **Variables** tab: `RECAP_TIME` (default `09:00`), `RECAP_TZ` (default `Europe/Berlin`), and `TELEGRAM_ALERTS` set to `off` if you only want the daily recap.
+
 ## Where the results go
 
 A `logs` folder appears next to the script, with two files per run:

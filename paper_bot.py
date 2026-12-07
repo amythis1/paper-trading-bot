@@ -382,6 +382,9 @@ def cloud_step(key, wallet, track, closes, t, folder):
         _append_csv(os.path.join(folder, f"equity_{key}.csv"), CLOUD_EQUITY_FIELDS,
                     [ts(t), f"{price:.2f}", "BTC" if wallet.btc > 0 else "cash",
                      f"{eq:.4f}", f"{pnl:.4f}", f"{pct:.4f}"])
+    if action:
+        return {"key": key, "action": action, "price": price, "profit": profit, "time": t}
+    return None
 
 
 def ranking_rows(wallets, tracks, price):
@@ -401,6 +404,11 @@ def ranking_rows(wallets, tracks, price):
 COINS = ["BTC", "ETH", "SOL", "XRP"]
 
 
+def new_round(cs, t):  # noqa: ARG001
+    """Only alert on trades from the last hour, so a long catch-up doesn't flood Telegram."""
+    return t >= time.time() - 3600
+
+
 def run_cloud(args):
     os.makedirs(args.logs, exist_ok=True)
     state_path = os.path.join(args.logs, "state.json")
@@ -410,7 +418,7 @@ def run_cloud(args):
             state = json.load(f)
     if state.get("version") != 3:
         state = {"version": 3, "started": ts(time.time()), "coins": {}}
-    results, problems = {}, []
+    results, problems, events = {}, [], []
     for coin in COINS:
         try:
             source, candles = get_candles(1000, args.source, coin)
@@ -437,7 +445,9 @@ def run_cloud(args):
             closes.append(c)
             if t > last_t:
                 for key in STRATEGIES:
-                    cloud_step(key, wallets[key], tracks[key], closes, t, folder)
+                    ev = cloud_step(key, wallets[key], tracks[key], closes, t, folder)
+                    if ev and new_round(cs, t):
+                        events.append(dict(ev, coin=coin))
                 last_t, new = t, new + 1
         print(f"{coin}: processed {new} new one-minute candles from {source}.")
         cs.update(last_t=last_t, source=source, last_price=closes[-1])
@@ -445,9 +455,13 @@ def run_cloud(args):
                                 "track": tracks[k]} for k, w in wallets.items()}
         state["coins"][coin] = cs
         results[coin] = (ranking_rows(wallets, tracks, closes[-1]), cs)
+    write_summary(args, state, results, problems)
+    import telegram_alerts
+    if telegram_alerts.enabled():
+        telegram_alerts.trade_alert(events)
+        telegram_alerts.maybe_recap(state, results, args.logs)
     with open(state_path, "w") as f:
         json.dump(state, f, indent=2)
-    write_summary(args, state, results, problems)
     if problems and not results:
         raise RuntimeError("\n".join(problems))
 
