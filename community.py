@@ -11,8 +11,8 @@ Nothing about the people who write in is saved or printed: this repository and
 its Actions logs are public. Only the week of the last poll is stored.
 
 Optional repository variables:
-  COMMUNITY_POLLS  "off" stops the weekly poll
-  POLL_DAY         weekday of the poll, 0 = Monday ... 6 = Sunday (default 6)
+  COMMUNITY_POLLS  "off" stops the weekly quiz
+  POLL_DAY         weekday of the quiz, 0 = Monday ... 6 = Sunday (default 6)
   POLL_TIME        time of the poll, e.g. "18:00" (default), in RECAP_TZ
 """
 import argparse
@@ -76,6 +76,9 @@ COINS = {
     "ETH": "Ethereum (ETH) runs smart contracts and apps. It's the second largest coin and often moves with BTC, but more strongly.",
     "SOL": "Solana (SOL) is a fast, low-fee network popular for apps and trading. It usually swings more than BTC and ETH.",
     "XRP": "XRP is built for fast money transfers between banks and payment firms. It's known for sudden big moves on news.",
+    "BNB": "BNB is the coin of the Binance exchange and its BNB Chain. It's used for trading fees and apps on that network.",
+    "DOGE": "Dogecoin (DOGE) started as a joke and became one of the most traded coins. It moves a lot on hype and social media.",
+    "ADA": "Cardano (ADA) is a smart-contract network built with a slow, research-first approach. It tends to follow the wider market.",
 }
 
 TIPS = {
@@ -109,7 +112,7 @@ GLOSSARY = (
 
 ABOUT = (
     "ℹ️ About Daily Crypto Moves\n\n"
-    "A free channel with a short daily update on BTC, ETH, SOL and XRP: prices, 24h moves, what popular "
+    "A free channel with a short daily update on BTC, ETH, SOL, XRP, BNB, DOGE and ADA: prices, 24h moves, what popular "
     "indicators show, and how five classic trading strategies are doing with a simulated $1,000 each, fees included.\n\n"
     "No paid signals, no profit promises. Wins and losses are shown alike.\n\n" + DISCLAIMER
 )
@@ -118,62 +121,58 @@ HELP = (
     "Here's what I can help with:\n"
     "/start  personal starter guide (2 quick questions)\n"
     "/glossary  crypto terms in plain words\n"
-    "/coins  the four coins we follow\n"
+    "/coins  the coins we follow\n"
     "/about  what the channel is and how results work\n\n"
     f"The daily updates are in the channel: {CHANNEL_URL}"
 )
 
 WELCOME_POST = (
     "👋 Welcome to Daily Crypto Moves!\n\n"
-    "Every day you get a short, clear update on Bitcoin, Ethereum, Solana and XRP:\n"
+    "Every day you get a short, clear update on 7 major coins, from Bitcoin to Cardano:\n"
     "📊 Prices and 24h moves\n"
     "📈 What the popular indicators are showing\n"
     "🏁 How 5 classic trading strategies are doing with a simulated $1,000 each, fees included\n"
-    "🗳 A weekly poll or quiz\n\n"
+    "🗳 A daily poll and a weekly quiz to test your knowledge\n\n"
     "New to crypto? Tap \"Start here\" below. Answer 2 quick questions and get a personal starter guide "
     "with the key terms explained.\n\n"
     "Free. No paid signals, no profit promises. Wins and losses are shown alike.\n\n"
     + DISCLAIMER + " Crypto is risky: never invest money you can't afford to lose."
 )
 
-# Alternates opinion polls and quizzes, one per week, picked by week number.
+# Weekly quiz, picked by week number. (Daily opinion polls come from channel_post.py.)
 POLLS = [
-    {"q": "Which coin do you think will move the most this week?",
-     "o": ["Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)", "XRP"]},
     {"q": "Quiz: What does an RSI under 30 usually mean?",
      "o": ["The coin is overbought", "The price fell fast recently (oversold)", "Trading volume is low"],
      "a": 1, "e": "RSI scores recent price moves from 0 to 100. Under 30 is often called oversold, over 70 overbought."},
-    {"q": "How long do you usually keep a coin?",
-     "o": ["Minutes to hours", "Days to weeks", "Months or more", "I don't own any yet"]},
     {"q": "Quiz: A 0.1% fee on a $1,000 trade costs...",
      "o": ["$0.10", "$1", "$10"],
      "a": 1, "e": "0.1% of $1,000 is $1. Buying and selling costs it twice, and many trades add up fast."},
-    {"q": "What would you like to see more of here?",
-     "o": ["Beginner lessons", "Charts and indicators", "Strategy results", "Market news"]},
     {"q": "Quiz: What is 'buy and hold'?",
      "o": ["Buying and selling every day", "Buying once and keeping it", "Only buying after a big drop"],
      "a": 1, "e": "Buy and hold means buying once and keeping it. Any active strategy has to beat it after fees to be worth it."},
-    {"q": "Which do you trust more?",
-     "o": ["Charts and indicators", "News and fundamentals", "A mix of both", "Neither, I just hold"]},
     {"q": "Quiz: What is a stop-loss for?",
      "o": ["Selling automatically to limit a loss", "Stopping the exchange from charging fees", "Buying more when the price falls"],
      "a": 0, "e": "A stop-loss sells automatically if the price falls to a level you chose, so one bad trade can't grow too big."},
+    {"q": "Quiz: What does 'volatility' mean?",
+     "o": ["How much the price swings", "How many people own a coin", "How fast a network is"],
+     "a": 0, "e": "Volatility is how much the price swings. More volatility means bigger possible gains and bigger possible losses."},
 ]
 
 
 # ---------------------------------------------------------------- Onboarding
 
 def coin_keyboard(level):
-    return buttons([[("BTC", f"c:{level}:BTC"), ("ETH", f"c:{level}:ETH"),
-                     ("SOL", f"c:{level}:SOL"), ("XRP", f"c:{level}:XRP")],
-                    [("All four", f"c:{level}:ALL")]])
+    names = list(COINS)
+    return buttons([[(c, f"c:{level}:{c}") for c in names[:4]],
+                    [(c, f"c:{level}:{c}") for c in names[4:]],
+                    [("All of them", f"c:{level}:ALL")]])
 
 
 def guide_text(level, coin):
     picked = list(COINS) if coin == "ALL" else [coin]
     coins = "\n".join("• " + COINS[c] for c in picked)
     return (f"✅ Here's your starter guide\n\n{TIPS[level]}\n\n"
-            f"About {'the four coins' if coin == 'ALL' else coin}:\n{coins}\n\n"
+            f"About {'the coins we follow' if coin == 'ALL' else coin}:\n{coins}\n\n"
             "Type /help any time to see what else I can do.\n\n" + DISCLAIMER)
 
 
@@ -223,12 +222,12 @@ def setup_profile():
     api("setMyCommands", commands=[
         {"command": "start", "description": "Personal starter guide"},
         {"command": "glossary", "description": "Crypto terms in plain words"},
-        {"command": "coins", "description": "The four coins we follow"},
+        {"command": "coins", "description": "The coins we follow"},
         {"command": "about", "description": "What Daily Crypto Moves is"},
         {"command": "help", "description": "What I can help with"},
     ])
     api("setMyShortDescription", short_description=(
-        "Daily BTC, ETH, SOL and XRP updates, made simple. Free. Not financial advice."))
+        "Daily crypto updates on 7 major coins, made simple. Free. Not financial advice."))
     api("setMyDescription", description=(
         "Welcome to Daily Crypto Moves 👋\n\nPress Start, answer 2 quick questions and get a personal "
         "starter guide: key crypto terms explained, the coins we follow, and how to read the daily updates.\n\n"
