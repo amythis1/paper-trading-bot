@@ -80,12 +80,17 @@ jobs:
           COMMUNITY_POLLS: ${{ vars.COMMUNITY_POLLS }}
           POLL_DAY: ${{ vars.POLL_DAY }}
           POLL_TIME: ${{ vars.POLL_TIME }}
+          # Free beginner course (lessons.py), Mon/Wed/Fri 18:00 by default. "off" stops it.
+          LESSONS: ${{ vars.LESSONS }}
+          LESSON_DAYS: ${{ vars.LESSON_DAYS }}
+          LESSON_TIME: ${{ vars.LESSON_TIME }}
+          SHARE_POSTS: ${{ vars.SHARE_POSTS }}
         run: |
           git config user.name "paper-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           end=$((SECONDS + 19800))
           while true; do
-            git pull --rebase -q || true
+            git pull --rebase --autostash -q || true
             python paper_bot.py --cloud || echo "This round failed, trying again in 15 minutes."
             git add logs
             if ! git diff --cached --quiet; then
