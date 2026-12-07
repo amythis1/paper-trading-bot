@@ -120,6 +120,7 @@ ABOUT = (
 HELP = (
     "Here's what I can help with:\n"
     "/start  personal starter guide (2 quick questions)\n"
+    "/lessons  the free beginner course\n"
     "/glossary  crypto terms in plain words\n"
     "/coins  the coins we follow\n"
     "/about  what the channel is and how results work\n\n"
@@ -173,6 +174,7 @@ def guide_text(level, coin):
     coins = "\n".join("• " + COINS[c] for c in picked)
     return (f"✅ Here's your starter guide\n\n{TIPS[level]}\n\n"
             f"About {'the coins we follow' if coin == 'ALL' else coin}:\n{coins}\n\n"
+            "📚 Free beginner course: type /lessons. New lessons Mon, Wed and Fri in the channel.\n"
             "Type /help any time to see what else I can do.\n\n" + DISCLAIMER)
 
 
@@ -183,12 +185,16 @@ def on_message(msg):
     text = (msg.get("text") or "").strip()
     cmd = text.split()[0].split("@")[0].lower() if text.startswith("/") else ""
     cid = chat["id"]
-    if cmd == "/start":
+    if cmd == "/start" and text.split()[-1] == "lessons":
+        api("sendMessage", chat_id=cid, text=lessons_list(), disable_web_page_preview="true")
+    elif cmd == "/start":
         api("sendMessage", chat_id=cid, text=(
             "👋 Welcome to Daily Crypto Moves!\n\n"
             "Two quick questions so I can point you to what's most useful.\n\n"
             "1/2: How much experience do you have with crypto?"),
             reply_markup=buttons([[(label, f"x:{key}")] for key, label in LEVELS.items()]))
+    elif cmd == "/lessons":
+        api("sendMessage", chat_id=cid, text=lessons_list(), disable_web_page_preview="true")
     elif cmd == "/glossary":
         api("sendMessage", chat_id=cid, text=GLOSSARY)
     elif cmd == "/coins":
@@ -221,6 +227,7 @@ def setup_profile():
     """Command menu and the texts people see before pressing Start. Safe to repeat."""
     api("setMyCommands", commands=[
         {"command": "start", "description": "Personal starter guide"},
+        {"command": "lessons", "description": "Free beginner trading course"},
         {"command": "glossary", "description": "Crypto terms in plain words"},
         {"command": "coins", "description": "The coins we follow"},
         {"command": "about", "description": "What Daily Crypto Moves is"},
@@ -241,6 +248,102 @@ def load_state():
         return json.load(open(STATE))
     except Exception:
         return {}
+
+
+def local_now():
+    try:
+        return datetime.now(ZoneInfo(os.environ.get("RECAP_TZ") or "Europe/Berlin"))
+    except Exception:
+        return datetime.now()
+
+
+def save_state(state):
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    json.dump(state, open(STATE, "w"), indent=1)
+
+
+def due(now, days, at):
+    hh, mm = at.split(":")
+    return now.weekday() in days and (now.hour, now.minute) >= (int(hh), int(mm))
+
+
+def maybe_lesson():
+    """Free beginner course: next lesson on LESSON_DAYS (default Mon, Wed, Fri) after LESSON_TIME."""
+    if not CHANNEL_ID or os.environ.get("LESSONS", "").lower() == "off":
+        return
+    from lessons import LESSONS
+    now = local_now()
+    days = [int(d) for d in (os.environ.get("LESSON_DAYS") or "0,2,4").split(",")]
+    state = load_state()
+    today = now.strftime("%Y-%m-%d")
+    if state.get("last_lesson_date") == today or not due(now, days, os.environ.get("LESSON_TIME") or "18:00"):
+        return
+    i = state.get("lesson_next", 0) % len(LESSONS)
+    title, body = LESSONS[i]
+    text = (f"📚 Free crypto course · Lesson {i + 1} of {len(LESSONS)}\n{title}\n\n{body}\n\n"
+            f"#CryptoLesson #Lesson{i + 1} #LearnCrypto\nNot financial advice.")
+    msg = api("sendMessage", chat_id=CHANNEL_ID, text=text, disable_web_page_preview="true")
+    if msg:
+        print(f"Lesson {i + 1} posted.")
+        state.update(last_lesson_date=today, lesson_next=i + 1)
+        state.setdefault("lesson_posts", {})[str(i + 1)] = msg["message_id"]
+        save_state(state)
+
+
+SHARE_POSTS = [
+    "🤝 Know someone who's curious about crypto?\n\nDaily Crypto Moves is free: daily market updates on 7 major coins, "
+    "a free beginner course 3 times a week, and a weekly quiz.\n\nShare this link with them: {url}",
+    "📚 New here? The free beginner course covers exchanges, fees, order types, risk, charts, indicators and scams, "
+    "in plain words.\n\nType /lessons in a private chat with me to see every lesson so far: {start}\n\n"
+    "Enjoying it? Forward this post to a friend: {url}",
+]
+
+
+def maybe_share_post():
+    """Every Saturday at noon, a short invite post people can forward."""
+    if not CHANNEL_ID or os.environ.get("SHARE_POSTS", "").lower() == "off":
+        return
+    now = local_now()
+    state = load_state()
+    year, week, _ = now.isocalendar()
+    week_id = f"{year}-W{week:02d}"
+    if state.get("last_share_week") == week_id or not due(now, [5], "12:00"):
+        return
+    me = api("getMe") or {}
+    start = f"https://t.me/{me['username']}?start=lessons" if me.get("username") else CHANNEL_URL
+    text = SHARE_POSTS[week % len(SHARE_POSTS)].format(url=CHANNEL_URL, start=start)
+    if api("sendMessage", chat_id=CHANNEL_ID, text=text, disable_web_page_preview="true"):
+        print("Share post sent.")
+        state["last_share_week"] = week_id
+        save_state(state)
+
+
+CHANNEL_DESCRIPTION = (
+    "Daily crypto market updates on Bitcoin, Ethereum, Solana, XRP, BNB, Dogecoin and Cardano: charts, "
+    "indicators, a free beginner trading course and weekly quizzes. Free. Not financial advice."
+)
+
+
+def maybe_channel_description():
+    state = load_state()
+    if not CHANNEL_ID or state.get("description") == CHANNEL_DESCRIPTION:
+        return
+    if api("setChatDescription", chat_id=CHANNEL_ID, description=CHANNEL_DESCRIPTION) is not None:
+        print("Channel description updated.")
+        state["description"] = CHANNEL_DESCRIPTION
+        save_state(state)
+
+
+def lessons_list():
+    from lessons import LESSONS
+    posted = load_state().get("lesson_posts", {})
+    lines = ["📚 Free crypto course", ""]
+    for n, (title, _) in enumerate(LESSONS, 1):
+        mid = posted.get(str(n))
+        handle = CHANNEL_URL.rsplit("/", 1)[-1]
+        lines.append(f"{n}. {title}" + (f": https://t.me/{handle}/{mid}" if mid else " (coming soon)"))
+    lines += ["", "New lessons: Monday, Wednesday and Friday evenings in the channel."]
+    return "\n".join(lines)
 
 
 def maybe_weekly_poll():
@@ -275,7 +378,11 @@ def listen(seconds):
     if not TOKEN:
         time.sleep(max(0, end - time.time()))
         return
-    maybe_weekly_poll()
+    for job in (maybe_weekly_poll, maybe_lesson, maybe_share_post, maybe_channel_description):
+        try:
+            job()
+        except Exception as e:
+            print(f"{job.__name__} failed: {type(e).__name__}")
     setup_profile()
     offset, handled = None, 0
     while (left := end - time.time()) > 1:
