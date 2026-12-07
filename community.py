@@ -34,7 +34,7 @@ CHANNEL_ID = os.environ.get("TELEGRAM_CHANNEL_ID", "").strip()
 CHANNEL_URL = ("https://t.me/" + CHANNEL_ID.lstrip("@")) if CHANNEL_ID.startswith("@") \
     else "https://t.me/dailycryptomoves"
 STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs", "community.json")
-DISCLAIMER = "⚠️ Simulated results, not real trades. Not financial advice."
+DISCLAIMER = "⚠️ Not financial advice."
 
 
 # ---------------------------------------------------------------- Telegram API
@@ -85,17 +85,16 @@ TIPS = {
     "new": ("Good place to start:\n"
             "• Read the daily post just for the prices and the 24h move at first.\n"
             "• Type /glossary any time to see what RSI, moving averages and the other terms mean.\n"
-            "• Notice how often strategies lose money too. That's normal, and it's why fees and patience matter.\n"
+            "• Follow the free course (/lessons): short lessons on Monday, Wednesday and Friday evenings.\n"
             "• Never put in money you can't afford to lose."),
     "mid": ("You'll get the most out of:\n"
-            "• The strategy leaderboard: it shows which classic rules beat simply buying and holding, after fees.\n"
+            "• The chart and per-coin overview in the daily post, to spot which coins are moving.\n"
             "• The indicator signals in the daily post: they show what popular indicators say, not what you should do.\n"
             "• /glossary if you want a quick refresher on any term."),
     "pro": ("What's useful for you:\n"
-            "• Five classic strategies (MA 9/21, MA 50/200, RSI 30/70, 60h breakout, buy and hold) run side by side "
-            "on 1-minute data with a 0.1% fee per trade, each with a simulated $1,000.\n"
-            "• The results update every 15 minutes, and the daily post shows the leaderboard.\n"
-            "• Take it as a public experiment, not as trade signals."),
+            "• The daily post shows RSI and moving-average readings for 7 coins at a glance.\n"
+            "• Lessons later in the course cover volume, chart patterns, leverage and taking profits.\n"
+            "• Treat the signals as market context, not as trade calls."),
 }
 
 GLOSSARY = (
@@ -113,8 +112,8 @@ GLOSSARY = (
 ABOUT = (
     "ℹ️ About Daily Crypto Moves\n\n"
     "A free channel with a short daily update on BTC, ETH, SOL, XRP, BNB, DOGE and ADA: prices, 24h moves, what popular "
-    "indicators show, and how five classic trading strategies are doing with a simulated $1,000 each, fees included.\n\n"
-    "No paid signals, no profit promises. Wins and losses are shown alike.\n\n" + DISCLAIMER
+    "indicators show, plus a free beginner course, coin spotlights and quizzes.\n\n"
+    "No paid signals, no profit promises.\n\n" + DISCLAIMER
 )
 
 HELP = (
@@ -132,11 +131,12 @@ WELCOME_POST = (
     "Every day you get a short, clear update on 7 major coins, from Bitcoin to Cardano:\n"
     "📊 Prices and 24h moves\n"
     "📈 What the popular indicators are showing\n"
-    "🏁 How 5 classic trading strategies are doing with a simulated $1,000 each, fees included\n"
+    "📚 A free beginner course: new lessons Mon, Wed and Fri\n"
+    "🪙 Coin spotlights and myth-or-fact posts\n"
     "🗳 A daily poll and a weekly quiz to test your knowledge\n\n"
     "New to crypto? Tap \"Start here\" below. Answer 2 quick questions and get a personal starter guide "
     "with the key terms explained.\n\n"
-    "Free. No paid signals, no profit promises. Wins and losses are shown alike.\n\n"
+    "Free. No paid signals, no profit promises.\n\n"
     + DISCLAIMER + " Crypto is risky: never invest money you can't afford to lose."
 )
 
@@ -390,7 +390,7 @@ def listen(seconds):
     if not TOKEN:
         time.sleep(max(0, end - time.time()))
         return
-    for job in (maybe_weekly_poll, maybe_lesson, maybe_share_post, maybe_channel_description):
+    for job in (maybe_update_welcome, maybe_weekly_poll, maybe_lesson, maybe_share_post, maybe_channel_description):
         try:
             job()
         except Exception as e:
@@ -439,14 +439,48 @@ def set_photo(path):
           "Channel photo NOT updated: give the admin the 'Change channel info' right, or set it by hand.")
 
 
+WELCOME_VERSION = 2
+
+
+def welcome_buttons():
+    me = api("getMe") or {}
+    u = me.get("username")
+    if not u:
+        return None
+    return buttons([[("🚀 Start here", f"https://t.me/{u}?start=welcome")],
+                    [("📚 Free course", f"https://t.me/{u}?start=lessons")]])
+
+
+def maybe_update_welcome():
+    """Bring the pinned welcome post up to date (text and buttons), once per WELCOME_VERSION."""
+    state = load_state()
+    if not CHANNEL_ID or state.get("welcome_version") == WELCOME_VERSION:
+        return
+    pinned = (api("getChat", chat_id=CHANNEL_ID) or {}).get("pinned_message") or {}
+    markup = welcome_buttons()
+    if not markup:
+        return
+    if (pinned.get("text") or "").startswith("👋 Welcome to Daily Crypto Moves"):
+        ok = api("editMessageText", chat_id=CHANNEL_ID, message_id=pinned["message_id"], text=WELCOME_POST,
+                 reply_markup=markup, disable_web_page_preview="true")
+        print("Welcome post updated." if ok else "Could not update the welcome post.")
+    else:
+        msg = api("sendMessage", chat_id=CHANNEL_ID, text=WELCOME_POST, reply_markup=markup,
+                  disable_web_page_preview="true")
+        ok = bool(msg)
+        if msg:
+            print("Welcome post sent.")
+            api("pinChatMessage", chat_id=CHANNEL_ID, message_id=msg["message_id"])
+    if ok:
+        state["welcome_version"] = WELCOME_VERSION
+        save_state(state)
+
+
 def welcome():
     if not (TOKEN and CHANNEL_ID):
         sys.exit("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHANNEL_ID secret.")
-    me = api("getMe") or {}
-    rows = [[("📈 Read the latest update", CHANNEL_URL)]]
-    if me.get("username"):
-        rows.insert(0, [("🚀 Start here", f"https://t.me/{me['username']}?start=welcome")])
-    msg = api("sendMessage", chat_id=CHANNEL_ID, text=WELCOME_POST, reply_markup=buttons(rows),
+    rows = welcome_buttons() or buttons([[("📚 Daily Crypto Moves", CHANNEL_URL)]])
+    msg = api("sendMessage", chat_id=CHANNEL_ID, text=WELCOME_POST, reply_markup=rows,
               disable_web_page_preview="true")
     if not msg:
         sys.exit("The welcome post was not sent. Check that the channel admin rights include Post messages.")
