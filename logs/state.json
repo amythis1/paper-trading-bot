@@ -5,7 +5,7 @@
     "BTC": {
       "started": "2026-12-06 06:06",
       "first_price": 43997.88,
-      "last_t": 1796614980,
+      "last_t": 1796615700,
       "strategies": {
         "ma_9_21": {
           "wallet": {
@@ -94,24 +94,24 @@
         }
       },
       "source": "Binance (data mirror)",
-      "last_price": 47071.66
+      "last_price": 47166.87
     },
     "ETH": {
       "started": "2026-12-06 06:06",
       "first_price": 1390.27,
-      "last_t": 1796614980,
+      "last_t": 1796615700,
       "strategies": {
         "ma_9_21": {
           "wallet": {
             "start": 1000.0,
-            "cash": 961.4098073227154,
-            "btc": 0.0,
+            "cash": 0.0,
+            "btc": 0.6549702656269726,
             "fee_rate": 0.001,
-            "fees_paid": 70.80966913225683,
-            "trades": 72,
+            "fees_paid": 71.77107893957954,
+            "trades": 73,
             "wins": 10,
             "losses": 26,
-            "entry_cost": 964.9022353436945
+            "entry_cost": 961.4098073227154
           },
           "track": {
             "peak": 1016.9194352533899,
@@ -138,13 +138,13 @@
         "rsi_dip": {
           "wallet": {
             "start": 1000.0,
-            "cash": 0.0,
-            "btc": 0.6809356107912775,
+            "cash": 998.5798504311948,
+            "btc": 0.0,
             "fee_rate": 0.001,
-            "fees_paid": 33.06051399937426,
-            "trades": 33,
+            "fees_paid": 34.060093429235316,
+            "trades": 34,
             "wins": 9,
-            "losses": 7,
+            "losses": 8,
             "entry_cost": 998.6374007710716
           },
           "track": {
@@ -188,24 +188,24 @@
         }
       },
       "source": "Binance (data mirror)",
-      "last_price": 1466.65
+      "last_price": 1468.29
     },
     "SOL": {
       "started": "2026-12-06 06:06",
       "first_price": 58.89,
-      "last_t": 1796614980,
+      "last_t": 1796615700,
       "strategies": {
         "ma_9_21": {
           "wallet": {
             "start": 1000.0,
-            "cash": 941.5267373486497,
-            "btc": 0.0,
+            "cash": 0.0,
+            "btc": 15.326465872760323,
             "fee_rate": 0.001,
-            "fees_paid": 68.72149261739109,
-            "trades": 70,
+            "fees_paid": 69.66301935473975,
+            "trades": 71,
             "wins": 8,
             "losses": 27,
-            "entry_cost": 944.026820098321
+            "entry_cost": 941.5267373486497
           },
           "track": {
             "peak": 1014.2123792376663,
@@ -232,13 +232,13 @@
         "rsi_dip": {
           "wallet": {
             "start": 1000.0,
-            "cash": 0.0,
-            "btc": 16.263114637189606,
+            "cash": 998.8564316065225,
+            "btc": 0.0,
             "fee_rate": 0.001,
-            "fees_paid": 35.24118697147229,
-            "trades": 35,
+            "fees_paid": 36.241043259366705,
+            "trades": 36,
             "wins": 11,
-            "losses": 6,
+            "losses": 7,
             "entry_cost": 1000.3687632185199
           },
           "track": {
@@ -287,7 +287,7 @@
     "XRP": {
       "started": "2026-12-06 06:06",
       "first_price": 0.7419,
-      "last_t": 1796614980,
+      "last_t": 1796615700,
       "strategies": {
         "ma_9_21": {
           "wallet": {
@@ -326,13 +326,13 @@
         "rsi_dip": {
           "wallet": {
             "start": 1000.0,
-            "cash": 0.0,
-            "btc": 1271.1242798066105,
+            "cash": 988.1997256309588,
+            "btc": 0.0,
             "fee_rate": 0.001,
-            "fees_paid": 32.916722373144026,
-            "trades": 33,
+            "fees_paid": 33.90591128768953,
+            "trades": 34,
             "wins": 9,
-            "losses": 7,
+            "losses": 8,
             "entry_cost": 988.779457295012
           },
           "track": {
@@ -376,7 +376,7 @@
         }
       },
       "source": "Binance (data mirror)",
-      "last_price": 0.7774
+      "last_price": 0.7778
     }
   }
 }
