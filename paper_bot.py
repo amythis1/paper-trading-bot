@@ -369,7 +369,7 @@ def _append_csv(path, fields, row):
         w.writerow(row)
 
 
-def cloud_step(key, wallet, track, closes, t, folder, hourly=None):
+def cloud_step(key, wallet, track, closes, t, folder, hourly=None, mood=None):
     """Run one strategy on one new candle. track holds peak value and worst drawdown,
     plus the entry price and best price since entry for strategies with stops."""
     price = closes[-1]
@@ -380,7 +380,7 @@ def cloud_step(key, wallet, track, closes, t, folder, hourly=None):
             track["pos_peak"] = max(track.get("pos_peak", price), price)
         ctx = {"hourly": (hourly or []) + [price], "holding": holding, "t": t,
                "entry": track.get("entry_price", price), "peak": track.get("pos_peak", price),
-               "cash": wallet.cash, "start": wallet.start}
+               "cash": wallet.cash, "start": wallet.start, "market": mood or {}}
         sig = spec[1](closes, ctx)
     else:
         sig = spec[1](closes)
@@ -451,6 +451,14 @@ def run_cloud(args):
     if state.get("version") != 3:
         state = {"version": 3, "started": ts(time.time()), "coins": {}}
     results, problems, events = {}, [], []
+    try:
+        import market
+        mood = market.fetch()
+    except Exception:
+        mood = {}
+    if any(v is not None for v in mood.values()):
+        state["market"] = dict(mood, time=ts(time.time()))
+        print(f"Market mood: {mood}")
     for coin in COINS:
         try:
             source, candles = get_candles(1000, args.source, coin)
@@ -491,7 +499,7 @@ def run_cloud(args):
             closes.append(c)
             if t > last_t:
                 for key in STRATEGIES:
-                    ev = cloud_step(key, wallets[key], tracks[key], closes, t, folder, cs["hourly"])
+                    ev = cloud_step(key, wallets[key], tracks[key], closes, t, folder, cs["hourly"], mood)
                     if ev and new_round(cs, t):
                         events.append(dict(ev, coin=coin))
                 last_t, new = t, new + 1

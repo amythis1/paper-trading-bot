@@ -146,12 +146,33 @@ def caption(rows, leaderboard, when):
              (f"🚀 Top mover: {best['coin']} {best['d24']:+.1f}%" if best["d24"] >= 0
               else f"🛡️ Held up best: {best['coin']} {best['d24']:+.1f}%")
              + f"   📉 Weakest: {worst['coin']} {worst['d24']:+.1f}%", "",
-             "What the indicators show (1-hour charts):"]
+             ]
+    mood = _market_line()
+    if mood:
+        lines += [mood, ""]
+    lines += ["What the indicators show (1-hour charts):"]
     for r in rows:
         lines.append(f"{r['icon']} {r['coin']} {fmt_price(r['price'])} ({r['d24']:+.1f}%): {r['signal']}")
     lines += ["", "⚠️ Indicators describe the market, they are not buy or sell advice. Not financial advice."]
     text = "\n".join(lines)
     return text if len(text) <= 1024 else text[:1020] + "..."
+
+
+def _market_line():
+    """Fear & Greed and total market change, saved by the bot's last round."""
+    try:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs", "state.json")
+        m = json.load(open(path)).get("market") or {}
+    except Exception:
+        return ""
+    parts = []
+    if m.get("fear_greed") is not None:
+        fg = m["fear_greed"]
+        face = "😱" if fg <= 25 else "😟" if fg < 45 else "😐" if fg <= 55 else "🙂" if fg < 75 else "🤑"
+        parts.append(f"{face} Market mood: {m.get('fear_greed_label') or ''} ({fg}/100)")
+    if m.get("mcap_24h") is not None:
+        parts.append(f"total crypto market {m['mcap_24h']:+.1f}% in 24h")
+    return " · ".join(parts)
 
 
 # ---------------------------------------------------------------- send

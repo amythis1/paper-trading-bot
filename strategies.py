@@ -166,3 +166,48 @@ for _k in ["ma_50_200", "breakout", "trend_1h", "ma_trail", "breakout_stop", "dc
     STRATEGIES["kr_" + _k] = (_spec[0] + " (Kraken fees)", _spec[1],
                               _spec[2] + ", paying Kraken's real 0.8% fee per trade", *_spec[3:])
     FEE_OVERRIDE["kr_" + _k] = KRAKEN_FEE
+
+
+# ---------------------------------------------------------------------------
+# Market-mood strategies (added 7 Dec 2026). They also look at the whole crypto
+# market, fetched once per round (market.py): the total market cap's 24h change
+# (CoinGecko) and the Fear & Greed index (0 = extreme fear, 100 = extreme greed).
+# Both pay Kraken's real 0.8% fee. With no market data they do nothing new.
+# ---------------------------------------------------------------------------
+def regime_trend(closes, ctx):
+    """The 1-hour trend follower, but it only buys when the whole market is calm or
+    rising and not euphoric, and it exits early if the whole market drops hard."""
+    m = ctx.get("market") or {}
+    mc, fg = m.get("mcap_24h"), m.get("fear_greed")
+    if ctx["holding"] and mc is not None and mc < -4:
+        return "SELL"
+    sig = trend_1h(closes, ctx)
+    if sig == "BUY" and (mc is None or fg is None or mc < -1 or fg > 80):
+        return None
+    return sig
+
+
+def fear_dip(closes, ctx):
+    """Buys when the market is fearful (Fear & Greed 25 or lower) and the coin has
+    stopped falling (price back above its 24-hour average). Sells when the mood
+    recovers (55 or higher) or after an 8% drop from its best."""
+    m = ctx.get("market") or {}
+    fg = m.get("fear_greed")
+    h = ctx["hourly"]
+    if fg is None or len(h) < 25:
+        return None
+    price = closes[-1]
+    if not ctx["holding"] and fg <= 25 and price > sma(h, 24):
+        return "BUY"
+    if ctx["holding"] and (fg >= 55 or price < ctx["peak"] * 0.92):
+        return "SELL"
+    return None
+
+
+STRATEGIES.update({
+    "kr_regime_trend": ("Trend follower + market mood filter (Kraken fees)", regime_trend,
+                        "1-hour trend, only when the whole market isn't falling or euphoric; 0.8% fee", "ctx"),
+    "kr_fear_dip": ("Buy the fear (Kraken fees)", fear_dip,
+                    "buys when the market is fearful and the coin stops falling, sells when the mood recovers; 0.8% fee", "ctx"),
+})
+FEE_OVERRIDE.update({"kr_regime_trend": KRAKEN_FEE, "kr_fear_dip": KRAKEN_FEE})
