@@ -177,6 +177,29 @@ def send_photo(token, chat_id, png, text):
         return False
 
 
+POLLS = [
+    ("Where will Bitcoin be 24 hours from now? 🤔", ["📈 Higher", "📉 Lower", "➡️ About the same"]),
+    ("Which coin are you watching most this week? 👀", ["BTC", "ETH", "SOL", "XRP", "Another one"]),
+    ("How do you trade crypto? 💬", ["Long-term holding", "Day trading", "Just learning", "Not trading yet"]),
+    ("Bitcoin today feels... 🌡️", ["🐂 Bullish", "🐻 Bearish", "😐 Unsure"]),
+]
+
+
+def send_poll(token, chat_id, when):
+    """One question a day for followers, rotating through POLLS."""
+    q, options = POLLS[when.toordinal() % len(POLLS)]
+    data = json.dumps({"chat_id": chat_id, "question": q, "is_anonymous": True,
+                       "options": [{"text": o} for o in options]}).encode()
+    req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendPoll", data=data,
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            ok = json.loads(r.read().decode()).get("ok", False)
+        print("Channel poll sent." if ok else "Telegram did not accept the poll.")
+    except Exception as e:
+        print(f"Channel poll failed: {type(e).__name__}")
+
+
 def build(leaderboard, when):
     """Returns (png or None, caption) or None if no prices could be fetched."""
     rows = []
@@ -202,5 +225,6 @@ def post(token, chat_id, leaderboard, when=None):
     png, text = built
     if png and send_photo(token, chat_id, png, text):
         print("Channel post sent.")
+        send_poll(token, chat_id, when)
         return True
     return None  # caller falls back to a plain text message
