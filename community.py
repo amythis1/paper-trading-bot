@@ -300,6 +300,26 @@ def listen(seconds):
     print(f"Answered {handled} chat updates.")
 
 
+def set_photo(path):
+    """Upload a new channel profile picture (needs the "Change channel info" admin right)."""
+    if not (TOKEN and CHANNEL_ID):
+        sys.exit("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHANNEL_ID secret.")
+    boundary = "----dcm" + str(int(time.time()))
+    body = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"chat_id\"\r\n\r\n{CHANNEL_ID}\r\n"
+            f"--{boundary}\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"photo.png\"\r\n"
+            "Content-Type: image/png\r\n\r\n").encode() + open(path, "rb").read() + f"\r\n--{boundary}--\r\n".encode()
+    req = urllib.request.Request(f"https://api.telegram.org/bot{TOKEN}/setChatPhoto", data=body,
+                                 headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            ok = json.loads(r.read().decode()).get("ok")
+    except Exception as e:
+        ok = False
+        print(f"Telegram setChatPhoto failed: {type(e).__name__}")
+    print("Channel photo updated." if ok else
+          "Channel photo NOT updated: give the admin the 'Change channel info' right, or set it by hand.")
+
+
 def welcome():
     if not (TOKEN and CHANNEL_ID):
         sys.exit("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHANNEL_ID secret.")
@@ -322,8 +342,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--listen", type=int, metavar="SECONDS")
     ap.add_argument("--welcome", action="store_true")
+    ap.add_argument("--photo", metavar="PNG")
     args = ap.parse_args()
-    if args.welcome:
+    if args.photo:
+        set_photo(args.photo)
+    elif args.welcome:
         welcome()
     elif args.listen:
         listen(args.listen)
