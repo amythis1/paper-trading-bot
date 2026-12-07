@@ -8,83 +8,83 @@ Running since 2026-12-06 06:06 UTC.
 
 | Coin | Price now | Best strategy | Its profit / loss | Buy and hold did | Last update (UTC) |
 |---|---|---|---|---|---|
-| BTC | $47,053.47 | Moving average 50/200 (slow) | $39.50 (+3.95%) | +6.78% | 2026-12-07 12:32 |
-| ETH | $1,462.43 | Moving average 50/200 (slow) | $40.17 (+4.02%) | +4.91% | 2026-12-07 12:32 |
-| SOL | $61.66 | Moving average 50/200 (slow) | $30.59 (+3.06%) | +4.60% | 2026-12-07 12:32 |
-| XRP | $0.7940 | Moving average 50/200 (slow) | $33.83 (+3.38%) | +6.83% | 2026-12-07 12:32 |
+| BTC | $46,831.31 | Moving average 50/200 (slow) | $39.50 (+3.95%) | +6.27% | 2026-12-07 12:48 |
+| ETH | $1,460.81 | Moving average 50/200 (slow) | $40.17 (+4.02%) | +4.79% | 2026-12-07 12:48 |
+| SOL | $61.44 | Moving average 50/200 (slow) | $30.59 (+3.06%) | +4.23% | 2026-12-07 12:48 |
+| XRP | $0.7878 | Moving average 50/200 (slow) | $33.83 (+3.38%) | +5.99% | 2026-12-07 12:48 |
 
 ## Overall ranking (all coins, all strategies)
 
 | Rank | Coin | Strategy | Value now | Profit / loss | vs buy and hold | Trades | Win rate | Worst drop |
 |---|---|---|---|---|---|---|---|---|
-| 1 | XRP | Buy and hold (benchmark) | $1,068.29 | $68.29 (+6.83%) | - | 1 | - | -2.90% |
-| 2 | BTC | Buy and hold (benchmark) | $1,067.79 | $67.79 (+6.78%) | - | 1 | - | -3.46% |
-| 3 | ETH | Buy and hold (benchmark) | $1,049.07 | $49.07 (+4.91%) | - | 1 | - | -3.62% |
-| 4 | SOL | Buy and hold (benchmark) | $1,045.99 | $45.99 (+4.60%) | - | 1 | - | -4.04% |
-| 5 | ETH | Moving average 50/200 (slow) | $1,040.17 | $40.17 (+4.02%) | -1.07 pts | 10 | 80% of 5 | -2.87% |
-| 6 | BTC | Moving average 50/200 (slow) | $1,039.50 | $39.50 (+3.95%) | -2.89 pts | 10 | 40% of 5 | -5.81% |
-| 7 | XRP | Moving average 50/200 (slow) | $1,033.83 | $33.83 (+3.38%) | -3.53 pts | 10 | 40% of 5 | -4.35% |
-| 8 | SOL | Moving average 50/200 (slow) | $1,030.59 | $30.59 (+3.06%) | -1.54 pts | 10 | 60% of 5 | -4.14% |
-| 9 | XRP | Trend follower (1-hour) | $1,020.99 | $20.99 (+2.10%) | -0.12 pts | 1 | - | -2.84% |
-| 10 | XRP | Breakout 24h + stop-loss | $1,015.76 | $15.76 (+1.58%) | -0.64 pts | 1 | - | -2.84% |
-| 11 | XRP | Trend follower (1-hour) (Kraken fees) | $1,009.42 | $9.42 (+0.94%) | +0.18 pts | 1 | - | -2.84% |
-| 12 | XRP | Breakout 24h + stop-loss (Kraken fees) | $1,005.42 | $5.42 (+0.54%) | -0.22 pts | 1 | - | -2.84% |
-| 13 | XRP | Breakout | $1,005.26 | $5.26 (+0.53%) | -6.39 pts | 28 | 43% of 14 | -4.65% |
-| 14 | SOL | RSI buy the dip | $1,005.24 | $5.24 (+0.52%) | -4.08 pts | 49 | 62% of 24 | -3.03% |
-| 15 | XRP | Trend follower + market mood filter (Kraken fees) | $1,003.76 | $3.76 (+0.38%) | -0.01 pts | 1 | - | -2.84% |
-| 16 | XRP | Buy the fear (Kraken fees) | $1,003.76 | $3.76 (+0.38%) | -0.01 pts | 1 | - | -2.84% |
-| 17 | SOL | Trend follower (1-hour) | $1,002.74 | $2.74 (+0.27%) | -0.25 pts | 1 | - | -2.06% |
-| 18 | BTC | Breakout | $1,001.30 | $1.30 (+0.13%) | -6.71 pts | 28 | 43% of 14 | -5.31% |
-| 19 | XRP | MA 9/21 + trend filter + 2% trailing stop | $1,000.29 | $0.29 (+0.03%) | -2.19 pts | 20 | 40% of 10 | -2.87% |
-| 20 | XRP | Daily DCA | $1,000.23 | $0.23 (+0.02%) | -2.19 pts | 1 | - | -0.21% |
-| 21 | BTC | Moving average 50/200 (slow) (Kraken fees) | $1,000.00 | $0.00 (+0.00%) | +1.82 pts | 0 | - | 0.00% |
-| 22 | ETH | Moving average 50/200 (slow) (Kraken fees) | $1,000.00 | $0.00 (+0.00%) | +2.04 pts | 0 | - | 0.00% |
-| 23 | SOL | Moving average 50/200 (slow) (Kraken fees) | $1,000.00 | $0.00 (+0.00%) | +1.02 pts | 0 | - | 0.00% |
-| 24 | XRP | Moving average 50/200 (slow) (Kraken fees) | $1,000.00 | $0.00 (+0.00%) | -0.76 pts | 0 | - | 0.00% |
-| 25 | XRP | Daily DCA (Kraken fees) | $999.72 | $-0.28 (-0.03%) | -0.79 pts | 1 | - | -0.21% |
-| 26 | SOL | Daily DCA | $999.63 | $-0.37 (-0.04%) | -0.56 pts | 1 | - | -0.15% |
-| 27 | SOL | Daily DCA (Kraken fees) | $999.13 | $-0.87 (-0.09%) | +0.94 pts | 1 | - | -0.15% |
-| 28 | BTC | Daily DCA | $998.38 | $-1.62 (-0.16%) | +0.17 pts | 1 | - | -0.24% |
-| 29 | ETH | Daily DCA | $998.36 | $-1.64 (-0.16%) | +0.29 pts | 1 | - | -0.26% |
-| 30 | BTC | Daily DCA (Kraken fees) | $997.90 | $-2.10 (-0.21%) | +1.61 pts | 1 | - | -0.24% |
-| 31 | ETH | Daily DCA (Kraken fees) | $997.87 | $-2.13 (-0.21%) | +1.83 pts | 1 | - | -0.26% |
-| 32 | SOL | Breakout | $996.53 | $-3.47 (-0.35%) | -4.95 pts | 28 | 36% of 14 | -4.06% |
-| 33 | BTC | Trend follower (1-hour) | $995.86 | $-4.14 (-0.41%) | -0.08 pts | 1 | - | -3.37% |
-| 34 | SOL | Trend follower (1-hour) (Kraken fees) | $995.39 | $-4.61 (-0.46%) | +0.56 pts | 1 | - | -2.06% |
-| 35 | ETH | Trend follower (1-hour) | $994.92 | $-5.08 (-0.51%) | -0.05 pts | 1 | - | -3.62% |
-| 36 | BTC | Breakout 24h + stop-loss | $994.36 | $-5.64 (-0.56%) | -0.23 pts | 1 | - | -3.37% |
-| 37 | ETH | Breakout 24h + stop-loss | $993.13 | $-6.87 (-0.69%) | -0.23 pts | 1 | - | -3.62% |
-| 38 | SOL | Breakout 24h + stop-loss | $985.89 | $-14.11 (-1.41%) | -1.93 pts | 1 | - | -2.06% |
-| 39 | BTC | Trend follower (1-hour) (Kraken fees) | $985.29 | $-14.71 (-1.47%) | +0.35 pts | 1 | - | -3.37% |
-| 40 | BTC | Breakout 24h + stop-loss (Kraken fees) | $985.29 | $-14.71 (-1.47%) | +0.35 pts | 1 | - | -3.37% |
-| 41 | ETH | Trend follower (1-hour) (Kraken fees) | $985.14 | $-14.86 (-1.49%) | +0.56 pts | 1 | - | -3.62% |
-| 42 | ETH | Breakout 24h + stop-loss (Kraken fees) | $985.14 | $-14.86 (-1.49%) | +0.56 pts | 1 | - | -3.62% |
-| 43 | SOL | Trend follower + market mood filter (Kraken fees) | $985.13 | $-14.87 (-1.49%) | -0.32 pts | 1 | - | -2.09% |
-| 44 | SOL | Buy the fear (Kraken fees) | $985.13 | $-14.87 (-1.49%) | -0.32 pts | 1 | - | -2.09% |
-| 45 | XRP | RSI buy the dip | $980.46 | $-19.54 (-1.95%) | -8.87 pts | 45 | 55% of 22 | -2.99% |
-| 46 | SOL | Breakout 24h + stop-loss (Kraken fees) | $978.98 | $-21.02 (-2.10%) | -1.08 pts | 1 | - | -2.10% |
-| 47 | BTC | Trend follower + market mood filter (Kraken fees) | $977.71 | $-22.29 (-2.23%) | -0.01 pts | 1 | - | -3.37% |
-| 48 | BTC | Buy the fear (Kraken fees) | $977.71 | $-22.29 (-2.23%) | -0.01 pts | 1 | - | -3.37% |
-| 49 | ETH | Breakout | $977.35 | $-22.65 (-2.27%) | -7.35 pts | 32 | 38% of 16 | -5.27% |
-| 50 | XRP | Breakout (Kraken fees) | $974.51 | $-25.49 (-2.55%) | -3.31 pts | 6 | 0% of 3 | -3.29% |
-| 51 | ETH | RSI buy the dip | $974.29 | $-25.71 (-2.57%) | -7.66 pts | 41 | 50% of 20 | -3.84% |
-| 52 | SOL | MA 9/21 + trend filter + 2% trailing stop | $972.70 | $-27.30 (-2.73%) | -3.25 pts | 30 | 27% of 15 | -3.80% |
-| 53 | ETH | Trend follower + market mood filter (Kraken fees) | $972.14 | $-27.86 (-2.79%) | -0.37 pts | 1 | - | -3.62% |
-| 54 | ETH | Buy the fear (Kraken fees) | $972.14 | $-27.86 (-2.79%) | -0.37 pts | 1 | - | -3.62% |
-| 55 | BTC | MA 9/21 + trend filter + 2% trailing stop | $967.33 | $-32.67 (-3.27%) | -2.93 pts | 30 | 20% of 15 | -4.39% |
-| 56 | ETH | MA 9/21 + trend filter + 2% trailing stop | $962.92 | $-37.08 (-3.71%) | -3.25 pts | 28 | 36% of 14 | -4.18% |
-| 57 | BTC | RSI buy the dip | $960.94 | $-39.06 (-3.91%) | -10.74 pts | 39 | 53% of 19 | -5.17% |
-| 58 | ETH | Breakout (Kraken fees) | $958.30 | $-41.70 (-4.17%) | -2.13 pts | 6 | 0% of 3 | -4.34% |
-| 59 | XRP | Moving average 9/21 (fast) | $937.26 | $-62.74 (-6.27%) | -13.19 pts | 94 | 21% of 47 | -7.67% |
-| 60 | BTC | Moving average 9/21 (fast) | $932.73 | $-67.27 (-6.73%) | -13.56 pts | 110 | 22% of 55 | -10.25% |
-| 61 | BTC | Breakout (Kraken fees) | $932.71 | $-67.29 (-6.73%) | -4.91 pts | 8 | 0% of 4 | -6.73% |
-| 62 | ETH | Moving average 9/21 (fast) | $924.32 | $-75.68 (-7.57%) | -12.65 pts | 102 | 29% of 51 | -9.11% |
-| 63 | SOL | Moving average 9/21 (fast) | $914.74 | $-85.26 (-8.53%) | -13.13 pts | 102 | 24% of 51 | -9.81% |
-| 64 | SOL | Breakout (Kraken fees) | $914.25 | $-85.75 (-8.57%) | -7.55 pts | 10 | 0% of 5 | -8.57% |
-| 65 | XRP | MA 9/21 + trend filter + 2% trailing stop (Kraken fees) | $879.96 | $-120.04 (-12.00%) | -12.76 pts | 18 | 11% of 9 | -12.00% |
-| 66 | ETH | MA 9/21 + trend filter + 2% trailing stop (Kraken fees) | $802.27 | $-197.73 (-19.77%) | -17.73 pts | 26 | 0% of 13 | -19.77% |
-| 67 | SOL | MA 9/21 + trend filter + 2% trailing stop (Kraken fees) | $799.68 | $-200.32 (-20.03%) | -19.01 pts | 28 | 0% of 14 | -20.05% |
-| 68 | BTC | MA 9/21 + trend filter + 2% trailing stop (Kraken fees) | $792.55 | $-207.45 (-20.75%) | -18.93 pts | 28 | 0% of 14 | -20.75% |
+| 1 | BTC | Buy and hold (benchmark) | $1,062.75 | $62.75 (+6.27%) | - | 1 | - | -3.86% |
+| 2 | XRP | Buy and hold (benchmark) | $1,059.95 | $59.95 (+5.99%) | - | 1 | - | -3.40% |
+| 3 | ETH | Buy and hold (benchmark) | $1,047.91 | $47.91 (+4.79%) | - | 1 | - | -3.73% |
+| 4 | SOL | Buy and hold (benchmark) | $1,042.26 | $42.26 (+4.23%) | - | 1 | - | -4.04% |
+| 5 | ETH | Moving average 50/200 (slow) | $1,040.17 | $40.17 (+4.02%) | -0.95 pts | 10 | 80% of 5 | -2.87% |
+| 6 | BTC | Moving average 50/200 (slow) | $1,039.50 | $39.50 (+3.95%) | -2.38 pts | 10 | 40% of 5 | -5.81% |
+| 7 | XRP | Moving average 50/200 (slow) | $1,033.83 | $33.83 (+3.38%) | -2.70 pts | 10 | 40% of 5 | -4.35% |
+| 8 | SOL | Moving average 50/200 (slow) | $1,030.59 | $30.59 (+3.06%) | -1.17 pts | 10 | 60% of 5 | -4.14% |
+| 9 | XRP | Trend follower (1-hour) | $1,013.02 | $13.02 (+1.30%) | -0.12 pts | 1 | - | -3.40% |
+| 10 | XRP | Breakout 24h + stop-loss | $1,007.83 | $7.83 (+0.78%) | -0.64 pts | 1 | - | -3.40% |
+| 11 | XRP | Breakout | $1,005.26 | $5.26 (+0.53%) | -5.55 pts | 28 | 43% of 14 | -4.65% |
+| 12 | SOL | RSI buy the dip | $1,001.65 | $1.65 (+0.17%) | -4.06 pts | 49 | 62% of 24 | -3.03% |
+| 13 | XRP | Trend follower (1-hour) (Kraken fees) | $1,001.53 | $1.53 (+0.15%) | +0.18 pts | 1 | - | -3.40% |
+| 14 | BTC | Breakout | $1,001.30 | $1.30 (+0.13%) | -6.20 pts | 28 | 43% of 14 | -5.31% |
+| 15 | BTC | Moving average 50/200 (slow) (Kraken fees) | $1,000.00 | $0.00 (+0.00%) | +2.28 pts | 0 | - | 0.00% |
+| 16 | ETH | Moving average 50/200 (slow) (Kraken fees) | $1,000.00 | $0.00 (+0.00%) | +2.15 pts | 0 | - | 0.00% |
+| 17 | SOL | Moving average 50/200 (slow) (Kraken fees) | $1,000.00 | $0.00 (+0.00%) | +1.38 pts | 0 | - | 0.00% |
+| 18 | XRP | Moving average 50/200 (slow) (Kraken fees) | $1,000.00 | $0.00 (+0.00%) | +0.03 pts | 0 | - | 0.00% |
+| 19 | XRP | Daily DCA | $999.67 | $-0.33 (-0.03%) | -1.45 pts | 1 | - | -0.25% |
+| 20 | SOL | Daily DCA | $999.38 | $-0.62 (-0.06%) | -0.22 pts | 1 | - | -0.17% |
+| 21 | XRP | Daily DCA (Kraken fees) | $999.17 | $-0.83 (-0.08%) | -0.06 pts | 1 | - | -0.25% |
+| 22 | SOL | Trend follower (1-hour) | $999.16 | $-0.84 (-0.08%) | -0.24 pts | 1 | - | -2.41% |
+| 23 | SOL | Daily DCA (Kraken fees) | $998.88 | $-1.12 (-0.11%) | +1.27 pts | 1 | - | -0.17% |
+| 24 | ETH | Daily DCA | $998.28 | $-1.72 (-0.17%) | +0.39 pts | 1 | - | -0.27% |
+| 25 | BTC | Daily DCA | $998.06 | $-1.94 (-0.19%) | +0.61 pts | 1 | - | -0.28% |
+| 26 | ETH | Daily DCA (Kraken fees) | $997.79 | $-2.21 (-0.22%) | +1.93 pts | 1 | - | -0.27% |
+| 27 | XRP | Breakout 24h + stop-loss (Kraken fees) | $997.57 | $-2.43 (-0.24%) | -0.22 pts | 1 | - | -3.40% |
+| 28 | BTC | Daily DCA (Kraken fees) | $997.57 | $-2.43 (-0.24%) | +2.04 pts | 1 | - | -0.28% |
+| 29 | SOL | Breakout | $996.53 | $-3.47 (-0.35%) | -4.57 pts | 28 | 36% of 14 | -4.06% |
+| 30 | XRP | Trend follower + market mood filter (Kraken fees) | $995.92 | $-4.08 (-0.41%) | -0.01 pts | 1 | - | -3.40% |
+| 31 | XRP | Buy the fear (Kraken fees) | $995.92 | $-4.08 (-0.41%) | -0.01 pts | 1 | - | -3.40% |
+| 32 | ETH | Trend follower (1-hour) | $993.82 | $-6.18 (-0.62%) | -0.05 pts | 1 | - | -3.73% |
+| 33 | ETH | Breakout 24h + stop-loss | $992.03 | $-7.97 (-0.80%) | -0.23 pts | 1 | - | -3.73% |
+| 34 | SOL | Trend follower (1-hour) (Kraken fees) | $991.84 | $-8.16 (-0.82%) | +0.56 pts | 1 | - | -2.41% |
+| 35 | BTC | Trend follower (1-hour) | $991.16 | $-8.84 (-0.88%) | -0.08 pts | 1 | - | -3.86% |
+| 36 | XRP | MA 9/21 + trend filter + 2% trailing stop | $990.40 | $-9.60 (-0.96%) | -2.38 pts | 22 | 36% of 11 | -3.65% |
+| 37 | BTC | Breakout 24h + stop-loss | $989.66 | $-10.34 (-1.03%) | -0.23 pts | 1 | - | -3.86% |
+| 38 | ETH | Trend follower (1-hour) (Kraken fees) | $984.05 | $-15.95 (-1.59%) | +0.56 pts | 1 | - | -3.73% |
+| 39 | ETH | Breakout 24h + stop-loss (Kraken fees) | $984.05 | $-15.95 (-1.59%) | +0.56 pts | 1 | - | -3.73% |
+| 40 | SOL | Breakout 24h + stop-loss | $982.37 | $-17.63 (-1.76%) | -1.92 pts | 1 | - | -2.41% |
+| 41 | SOL | Trend follower + market mood filter (Kraken fees) | $981.62 | $-18.38 (-1.84%) | -0.32 pts | 1 | - | -2.41% |
+| 42 | SOL | Buy the fear (Kraken fees) | $981.62 | $-18.38 (-1.84%) | -0.32 pts | 1 | - | -2.41% |
+| 43 | BTC | Trend follower (1-hour) (Kraken fees) | $980.64 | $-19.36 (-1.94%) | +0.34 pts | 1 | - | -3.86% |
+| 44 | BTC | Breakout 24h + stop-loss (Kraken fees) | $980.64 | $-19.36 (-1.94%) | +0.34 pts | 1 | - | -3.86% |
+| 45 | ETH | Breakout | $977.35 | $-22.65 (-2.27%) | -7.23 pts | 32 | 38% of 16 | -5.27% |
+| 46 | SOL | Breakout 24h + stop-loss (Kraken fees) | $975.49 | $-24.51 (-2.45%) | -1.07 pts | 1 | - | -2.45% |
+| 47 | XRP | Breakout (Kraken fees) | $974.51 | $-25.49 (-2.55%) | -2.52 pts | 6 | 0% of 3 | -3.29% |
+| 48 | ETH | RSI buy the dip | $973.21 | $-26.79 (-2.68%) | -7.65 pts | 41 | 50% of 20 | -3.94% |
+| 49 | BTC | Trend follower + market mood filter (Kraken fees) | $973.10 | $-26.90 (-2.69%) | -0.01 pts | 1 | - | -3.86% |
+| 50 | BTC | Buy the fear (Kraken fees) | $973.10 | $-26.90 (-2.69%) | -0.01 pts | 1 | - | -3.86% |
+| 51 | XRP | RSI buy the dip | $972.80 | $-27.20 (-2.72%) | -8.80 pts | 45 | 55% of 22 | -3.26% |
+| 52 | ETH | Trend follower + market mood filter (Kraken fees) | $971.06 | $-28.94 (-2.89%) | -0.37 pts | 1 | - | -3.73% |
+| 53 | ETH | Buy the fear (Kraken fees) | $971.06 | $-28.94 (-2.89%) | -0.37 pts | 1 | - | -3.73% |
+| 54 | BTC | MA 9/21 + trend filter + 2% trailing stop | $967.33 | $-32.67 (-3.27%) | -2.46 pts | 30 | 20% of 15 | -4.39% |
+| 55 | SOL | MA 9/21 + trend filter + 2% trailing stop | $965.12 | $-34.88 (-3.49%) | -3.65 pts | 32 | 25% of 16 | -4.55% |
+| 56 | ETH | MA 9/21 + trend filter + 2% trailing stop | $962.92 | $-37.08 (-3.71%) | -3.14 pts | 28 | 36% of 14 | -4.18% |
+| 57 | ETH | Breakout (Kraken fees) | $958.30 | $-41.70 (-4.17%) | -2.02 pts | 6 | 0% of 3 | -4.34% |
+| 58 | BTC | RSI buy the dip | $956.40 | $-43.60 (-4.36%) | -10.69 pts | 39 | 53% of 19 | -5.65% |
+| 59 | BTC | Moving average 9/21 (fast) | $932.73 | $-67.27 (-6.73%) | -13.06 pts | 110 | 22% of 55 | -10.25% |
+| 60 | BTC | Breakout (Kraken fees) | $932.71 | $-67.29 (-6.73%) | -4.45 pts | 8 | 0% of 4 | -6.73% |
+| 61 | XRP | Moving average 9/21 (fast) | $927.99 | $-72.01 (-7.20%) | -13.28 pts | 96 | 21% of 48 | -8.31% |
+| 62 | ETH | Moving average 9/21 (fast) | $924.32 | $-75.68 (-7.57%) | -12.54 pts | 102 | 29% of 51 | -9.11% |
+| 63 | SOL | Breakout (Kraken fees) | $914.25 | $-85.75 (-8.57%) | -7.20 pts | 10 | 0% of 5 | -8.57% |
+| 64 | SOL | Moving average 9/21 (fast) | $907.61 | $-92.39 (-9.24%) | -13.47 pts | 104 | 23% of 52 | -10.51% |
+| 65 | XRP | MA 9/21 + trend filter + 2% trailing stop (Kraken fees) | $859.09 | $-140.91 (-14.09%) | -14.06 pts | 20 | 10% of 10 | -14.09% |
+| 66 | ETH | MA 9/21 + trend filter + 2% trailing stop (Kraken fees) | $802.27 | $-197.73 (-19.77%) | -17.62 pts | 26 | 0% of 13 | -19.77% |
+| 67 | BTC | MA 9/21 + trend filter + 2% trailing stop (Kraken fees) | $792.55 | $-207.45 (-20.75%) | -18.47 pts | 28 | 0% of 14 | -20.75% |
+| 68 | SOL | MA 9/21 + trend filter + 2% trailing stop (Kraken fees) | $782.37 | $-217.63 (-21.76%) | -20.39 pts | 30 | 0% of 15 | -21.78% |
 
 **How to read this:** *vs buy and hold* compares a strategy with simply buying that coin at the start and holding it. *Win rate* is the share of buy-then-sell round trips that made money. *Worst drop* is the biggest fall from a high point, the pain you would have sat through. A strategy is only worth it if it beats buy and hold after fees.
 
