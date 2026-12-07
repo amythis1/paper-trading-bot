@@ -78,7 +78,7 @@ LESSONS = [
      "• Fast MA crosses below slow MA: a 'death cross', often read as bearish\n\n"
      "The catch: moving averages are always late, because they use past prices. In sideways markets they "
      "give many false signals, and each one costs fees.\n\n"
-     "In our daily post you can see how MA strategies are actually doing, losses included."),
+     "In our daily post you can see what the moving averages are showing for each coin."),
 
     ("RSI: overbought and oversold",
      "RSI (Relative Strength Index) scores how strongly the price moved recently, from 0 to 100.\n\n"
@@ -149,7 +149,7 @@ LESSONS = [
      "trend breaks. Works well in strong trends, gets chopped up in sideways markets.\n\n"
      "📉 Mean reversion / buy the dip: buy after a sharp fall (for example RSI under 30), sell when the "
      "price bounces back. Works in ranges, can be painful in a crash.\n\n"
-     "No strategy wins in every market. That's why we track several side by side and always compare them "
+     "No strategy wins in every market. That's why it's worth comparing any strategy "
      "with simply buying and holding.\n\n"
      "Question to ask about any strategy: does it beat buy and hold after fees, over months?"),
 
@@ -164,7 +164,7 @@ LESSONS = [
      "What helps:\n"
      "• A written plan: entry, exit, stop-loss, position size\n"
      "• A trading journal, including the losses\n"
-     "• Testing a strategy with simulated money before using real money\n"
+     "• Practising a strategy with pretend money before using real money\n"
      "• Fewer, better trades\n\n"
      "Being honest about the odds is the first step to beating them."),
 
@@ -333,7 +333,7 @@ MYTHS = [
      "Studies by blockchain analysis firms estimate illicit activity is a small share of all crypto transactions, "
      "around 1% or less in recent years. Still, scams are common, so stay careful."),
     ("More trades = more profit.",
-     "Usually the opposite. Every trade pays fees and spread. Our simulated strategies show how fast fees add up."),
+     "Usually the opposite. Every trade pays fees and spread. Lesson 2 of our free course shows how fast fees add up."),
     ("Losing your password means losing your crypto.",
      "On an exchange you can usually recover your account. In your own wallet, the seed phrase is the backup: "
      "lose that, and nobody can recover the coins."),
