@@ -111,7 +111,7 @@ def maybe_recap(state, results, logs):
         prices.append(f"• {coin} {price(cs['last_price'])}{move}")
         hold = next(r for r in rows if r["key"] == "buy_hold")
         for r in rows:
-            overall.append(dict(r, coin=coin, vs=r["pct"] - hold["pct"]))
+            overall.append(dict(r, coin=coin, vs=r["pct"] - r.get("hold_pct", hold["pct"])))
     overall.sort(key=lambda r: -r["value"])
     board = [f"{i}. {r['coin']} · {r['name']}: ${r['value']:,.2f} ({r['pct']:+.2f}%)"
              for i, r in enumerate(overall[:5], 1)]
@@ -127,12 +127,12 @@ def maybe_recap(state, results, logs):
         holds = [r for r in overall if r["key"] == "buy_hold"]
         total = sum(r["value"] for r in strat)
         start_total = 1000.0 * len(strat)
-        prev = state.get("last_recap_total")
+        prev = state.get("last_recap_total") if state.get("last_recap_n") == len(strat) else None
         day_ch = total - prev if prev else None
         verdict = "🟢 WE ARE UP" if total >= start_total else "🔴 WE ARE DOWN"
         best, worst = strat[0], strat[-1]
-        hold_avg = sum(r["pct"] for r in holds) / len(holds) if holds else 0.0
         strat_avg = (total / start_total - 1) * 100
+        hold_avg = sum(r.get("hold_pct", 0.0) for r in strat) / len(strat)  # holding over each one's own period
         headline = [
             f"{verdict} {'+' if total >= start_total else '-'}${abs(total - start_total):,.2f} "
             f"({strat_avg:+.2f}%) on the fake money in total.",
@@ -143,7 +143,7 @@ def maybe_recap(state, results, logs):
             f"{'LEVEL WITH' if abs(strat_avg - hold_avg) < 0.01 else 'BEATING' if strat_avg > hold_avg else 'LOSING TO'} plain holding.",
             f"({len(strat)} strategy wallets, each started with $1,000 of fake money.)",
         ]
-        state["last_recap_total"] = round(total, 2)
+        state["last_recap_total"], state["last_recap_n"] = round(total, 2), len(strat)
         mine = ([f"📊 Your daily paper-money update, {day} {now.strftime('%H:%M')} ({tz_name})", ""] + headline +
                 ["", f"Running since {state['started']} UTC. Fake money only, not financial advice.", "",
                  "Prices:"] + prices + ["", "Leaderboard (each started with $1,000):"] + board +

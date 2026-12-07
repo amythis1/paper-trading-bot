@@ -164,6 +164,18 @@ class PaperWallet:
         self.trades += 1
         return qty, fee, None
 
+    def buy_usd(self, amount, price):
+        """Buy for a fixed dollar amount (used by DCA)."""
+        amount = min(amount, self.cash)
+        fee = amount * self.fee_rate
+        qty = (amount - fee) / price
+        self.cash -= amount
+        self.btc += qty
+        self.entry_cost += amount
+        self.fees_paid += fee
+        self.trades += 1
+        return qty, fee, None
+
     def sell_all(self, price):
         gross = self.btc * price
         fee = gross * self.fee_rate
@@ -357,17 +369,34 @@ def _append_csv(path, fields, row):
         w.writerow(row)
 
 
-def cloud_step(key, wallet, track, closes, t, folder):
-    """Run one strategy on one new candle. track holds peak value and worst drawdown."""
+def cloud_step(key, wallet, track, closes, t, folder, hourly=None):
+    """Run one strategy on one new candle. track holds peak value and worst drawdown,
+    plus the entry price and best price since entry for strategies with stops."""
     price = closes[-1]
-    sig = STRATEGIES[key][1](closes)
+    spec = STRATEGIES[key]
+    if len(spec) > 3:
+        holding = wallet.btc > 0
+        if holding:
+            track["pos_peak"] = max(track.get("pos_peak", price), price)
+        ctx = {"hourly": (hourly or []) + [price], "holding": holding, "t": t,
+               "entry": track.get("entry_price", price), "peak": track.get("pos_peak", price),
+               "cash": wallet.cash, "start": wallet.start}
+        sig = spec[1](closes, ctx)
+    else:
+        sig = spec[1](closes)
     action = None
-    if sig == "BUY" and wallet.cash > 0:
+    if isinstance(sig, tuple) and sig[0] == "BUY_USD" and wallet.cash > 0:
+        qty, fee, profit = wallet.buy_usd(sig[1], price)
+        action = "BUY"
+    elif sig == "BUY" and wallet.cash > 0:
         qty, fee, profit = wallet.buy_all(price)
         action = "BUY"
+        track["entry_price"], track["pos_peak"] = price, price
     elif sig == "SELL" and wallet.btc > 0:
         qty, fee, profit = wallet.sell_all(price)
         action = "SELL"
+        track.pop("entry_price", None)
+        track.pop("pos_peak", None)
     eq = wallet.equity(price)
     pnl = eq - wallet.start
     pct = pnl / wallet.start * 100
@@ -392,7 +421,10 @@ def ranking_rows(wallets, tracks, price):
     for key, w in wallets.items():
         eq = w.equity(price)
         closed = w.wins + w.losses
+        sp = tracks[key].get("start_price")
         rows.append({
+            "hold_pct": ((price / sp) * (1 - w.fee_rate) - 1) * 100 if sp else 0.0,
+            "since": tracks[key].get("started", ""),
             "key": key, "name": STRATEGIES[key][0], "value": eq,
             "pnl": eq - w.start, "pct": (eq / w.start - 1) * 100, "trades": w.trades,
             "win": f"{w.wins / closed * 100:.0f}% of {closed}" if closed else "-",
@@ -432,9 +464,23 @@ def run_cloud(args):
             print(f"{coin}: first run, every strategy gets a fake {money(args.balance)}.")
         folder = os.path.join(args.logs, coin)
         os.makedirs(folder, exist_ok=True)
+        if "hourly" not in cs:
+            try:
+                from channel_post import hourly_closes
+                cs["hourly"] = (hourly_closes(coin, 200) or [])[-200:]
+            except Exception:
+                cs["hourly"] = []
         wallets, tracks = {}, {}
         for key in STRATEGIES:
             saved = cs["strategies"].get(key, {})
+            if not saved:
+                saved = {"track": {"started": ts(time.time()), "start_price": candles[-1][1]}}
+                if key in ("ma_9_21", "ma_50_200", "rsi_dip", "breakout", "buy_hold") and cs.get("first_price"):
+                    saved = {}
+                else:
+                    print(f"{coin}: new strategy {key} starts now with a fake {money(args.balance)}.")
+            saved.setdefault("track", {}).setdefault("started", cs.get("started", ts(time.time())))
+            saved["track"].setdefault("start_price", cs.get("first_price", candles[-1][1]))
             w = PaperWallet(args.balance, args.fee)
             for k in WALLET_FIELDS:
                 if k in saved.get("wallet", {}):
@@ -445,10 +491,12 @@ def run_cloud(args):
             closes.append(c)
             if t > last_t:
                 for key in STRATEGIES:
-                    ev = cloud_step(key, wallets[key], tracks[key], closes, t, folder)
+                    ev = cloud_step(key, wallets[key], tracks[key], closes, t, folder, cs["hourly"])
                     if ev and new_round(cs, t):
                         events.append(dict(ev, coin=coin))
                 last_t, new = t, new + 1
+                if (t + 60) % 3600 == 0:  # an hour just finished
+                    cs["hourly"] = (cs["hourly"] + [c])[-200:]
         print(f"{coin}: processed {new} new one-minute candles from {source}.")
         cs.update(last_t=last_t, source=source, last_price=closes[-1])
         cs["strategies"] = {k: {"wallet": {f: getattr(w, f) for f in WALLET_FIELDS},
@@ -491,7 +539,7 @@ def write_summary(args, state, results, problems):
         lines.append(f"| {coin} | {_fmt_price(cs['last_price'])} | {best['name']} | "
                      f"{money(best['pnl'])} ({best['pct']:+.2f}%) | {hold['pct']:+.2f}% | {ts(cs['last_t'])} |")
         for r in rows:
-            overall.append(dict(r, coin=coin, vs=r["pct"] - hold["pct"]))
+            overall.append(dict(r, coin=coin, vs=r["pct"] - r["hold_pct"]))
     lines += ["", "## Overall ranking (all coins, all strategies)", "",
               "| Rank | Coin | Strategy | Value now | Profit / loss | vs buy and hold | Trades | Win rate | Worst drop |",
               "|---|---|---|---|---|---|---|---|---|"]

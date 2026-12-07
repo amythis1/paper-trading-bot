@@ -78,3 +78,77 @@ STRATEGIES = {
     "buy_hold": ("Buy and hold (benchmark)", buy_and_hold,
                  "buys once and holds; the others should beat this to be worth it"),
 }
+
+
+# ---------------------------------------------------------------------------
+# Newer strategies (added 7 Dec 2026, each with its own start date).
+# These also get `ctx`: hourly closes, whether we hold, entry price, the highest
+# price since entry, the time, and the cash left. They use longer timeframes,
+# a trend filter, and stop-losses, which usually means fewer, better trades.
+# ---------------------------------------------------------------------------
+def trend_1h(closes, ctx):
+    """Trend follower: hold while the price is above its 50-hour average and the
+    20-hour average is above the 50-hour one. Exit 1% below the 50-hour average,
+    or after a 5% drop from the best price since buying."""
+    h = ctx["hourly"]
+    if len(h) < 50:
+        return None
+    price, s20, s50 = closes[-1], sma(h, 20), sma(h, 50)
+    if not ctx["holding"] and price > s50 and s20 > s50:
+        return "BUY"
+    if ctx["holding"] and (price < s50 * 0.99 or price < ctx["peak"] * 0.95):
+        return "SELL"
+    return None
+
+
+def ma_filter_trail(closes, ctx):
+    """Fast 9/21 crossover, but only buys when the bigger 50-hour trend is up,
+    and sells on a cross down or if the price falls 2% from its best since buying."""
+    h = ctx["hourly"]
+    if len(h) < 50:
+        return None
+    cross = ma_cross(closes, 9, 21)
+    if not ctx["holding"] and cross == "BUY" and closes[-1] > sma(h, 50):
+        return "BUY"
+    if ctx["holding"] and (cross == "SELL" or closes[-1] < ctx["peak"] * 0.98):
+        return "SELL"
+    return None
+
+
+def breakout_stop(closes, ctx):
+    """Buys when the price beats its 24-hour high. Sells at a 3% stop-loss, a 5%
+    trailing stop, or below the 12-hour low."""
+    h = ctx["hourly"][:-1]  # finished hours only (the last entry is the current price)
+    if len(h) < 24:
+        return None
+    price = closes[-1]
+    if not ctx["holding"] and price > max(h[-24:]):
+        return "BUY"
+    if ctx["holding"] and (price < ctx["entry"] * 0.97 or price < ctx["peak"] * 0.95
+                           or price < min(h[-12:])):
+        return "SELL"
+    return None
+
+
+DCA_DAYS = 14
+
+
+def dca_daily(closes, ctx):
+    """Dollar-cost averaging: buys 1/14 of the starting money every day at 08:00 UTC,
+    whatever the price, and never sells."""
+    if ctx["t"] % 86400 == 8 * 3600 and ctx["cash"] > 1:
+        return ("BUY_USD", min(ctx["cash"], ctx["start"] / DCA_DAYS))
+    return None
+
+
+# key: (name, signal function taking (closes, ctx), explanation, "ctx")
+STRATEGIES.update({
+    "trend_1h": ("Trend follower (1-hour)", trend_1h,
+                 "holds while the price is above its 50-hour average and the trend points up, 5% trailing stop", "ctx"),
+    "ma_trail": ("MA 9/21 + trend filter + 2% trailing stop", ma_filter_trail,
+                 "fast crossover, only in an uptrend, with a 2% trailing stop", "ctx"),
+    "breakout_stop": ("Breakout 24h + stop-loss", breakout_stop,
+                      "buys a new 24-hour high, exits at -3% or a 5% drop from its best", "ctx"),
+    "dca_daily": ("Daily DCA", dca_daily,
+                  "buys a fixed slice every day for 14 days and holds", "ctx"),
+})
