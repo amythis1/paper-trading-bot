@@ -96,7 +96,13 @@ def maybe_recap(state, results, logs):
         tz, tz_name = timezone.utc, "UTC"
     hh, mm = (os.environ.get("RECAP_TIME") or "09:00").split(":")
     now = datetime.now(tz)
-    if (now.hour, now.minute) < (int(hh), int(mm)) or state.get("last_recap") == now.strftime("%Y-%m-%d"):
+    # RECAP_NOW=1 (manual run option) posts one recap right away, without
+    # counting as the day's scheduled recap. A marker file stops repeats.
+    marker = "/tmp/paper_bot_recap_now_done"
+    forced = os.environ.get("RECAP_NOW") == "1" and not os.path.exists(marker)
+    if forced:
+        open(marker, "w").close()
+    elif (now.hour, now.minute) < (int(hh), int(mm)) or state.get("last_recap") == now.strftime("%Y-%m-%d"):
         return
     prices, overall = [], []
     for coin, (rows, cs) in results.items():
@@ -116,7 +122,7 @@ def maybe_recap(state, results, logs):
     day = now.strftime("%a %d %b")
 
     sent = False
-    if CHAT_ID:
+    if CHAT_ID and not forced:
         mine = ([f"📊 Daily recap, {day} {now.strftime('%H:%M')} ({tz_name})",
                  f"Paper trading since {state['started']} UTC. Fake money only, not financial advice.", "",
                  "Prices:"] + prices + ["", "Leaderboard (each started with $1,000):"] + board +
@@ -128,7 +134,7 @@ def maybe_recap(state, results, logs):
                   ["", beat_line, "",
                    "⚠️ Simulated results with virtual money, not real trades. Not financial advice."])
         sent = send("\n".join(public), CHANNEL_ID) or sent
-    if sent:
+    if sent and not forced:
         state["last_recap"] = now.strftime("%Y-%m-%d")
 
 

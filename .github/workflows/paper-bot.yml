@@ -12,6 +12,10 @@ on:
         description: "Send a Telegram test message first"
         type: boolean
         default: false
+      recap_now:
+        description: "Post a recap to the public channel right away"
+        type: boolean
+        default: false
 
 permissions:
   contents: write             # lets the job save the logs back into this repo
@@ -47,6 +51,7 @@ jobs:
           TELEGRAM_ALERTS: ${{ vars.TELEGRAM_ALERTS }}
           RECAP_TIME: ${{ vars.RECAP_TIME }}
           RECAP_TZ: ${{ vars.RECAP_TZ }}
+          RECAP_NOW: ${{ inputs.recap_now && '1' || '' }}
         run: |
           git config user.name "paper-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
