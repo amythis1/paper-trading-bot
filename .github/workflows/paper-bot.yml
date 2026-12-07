@@ -16,6 +16,10 @@ on:
         description: "Post a recap to the public channel right away"
         type: boolean
         default: false
+      welcome_post:
+        description: "Post the welcome message to the channel and pin it"
+        type: boolean
+        default: false
 
 permissions:
   contents: write             # lets the job save the logs back into this repo
@@ -43,6 +47,12 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
         run: python telegram_alerts.py
+      - name: Channel welcome post
+        if: ${{ inputs.welcome_post }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: python community.py --welcome
       - name: Paper trade every 15 minutes for about 5.5 hours (fake money only)
         env:
           # Optional Telegram messages. Add these two as repository secrets to turn them on.
@@ -54,6 +64,10 @@ jobs:
           RECAP_TIME: ${{ vars.RECAP_TIME }}
           RECAP_TZ: ${{ vars.RECAP_TZ }}
           RECAP_NOW: ${{ inputs.recap_now && '1' || '' }}
+          # Weekly channel poll (see community.py). "off" stops it.
+          COMMUNITY_POLLS: ${{ vars.COMMUNITY_POLLS }}
+          POLL_DAY: ${{ vars.POLL_DAY }}
+          POLL_TIME: ${{ vars.POLL_TIME }}
         run: |
           git config user.name "paper-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -67,7 +81,8 @@ jobs:
               git pull --rebase -q && git push -q || echo "Could not save logs this round."
             fi
             [ $SECONDS -ge $end ] && break
-            sleep 900
+            # Wait 15 minutes, answering people who message the channel's assistant meanwhile.
+            python community.py --listen 900 || sleep 900
           done
       - name: Start the next run
         if: ${{ !cancelled() }}

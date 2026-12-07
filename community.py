@@ -1,0 +1,332 @@
+"""
+Community features for the public Telegram channel "Daily Crypto Moves".
+
+  python community.py --listen 900   answer private chats for 900 seconds
+                                     (/start onboarding, /help, /glossary, ...)
+                                     and post the weekly poll when it is due
+  python community.py --welcome      post the welcome message to the channel and pin it
+
+Uses the same secrets as telegram_alerts.py (TELEGRAM_BOT_TOKEN, TELEGRAM_CHANNEL_ID).
+Nothing about the people who write in is saved or printed: this repository and
+its Actions logs are public. Only the week of the last poll is stored.
+
+Optional repository variables:
+  COMMUNITY_POLLS  "off" stops the weekly poll
+  POLL_DAY         weekday of the poll, 0 = Monday ... 6 = Sunday (default 6)
+  POLL_TIME        time of the poll, e.g. "18:00" (default), in RECAP_TZ
+"""
+import argparse
+import json
+import os
+import sys
+import time
+import urllib.parse
+import urllib.request
+from datetime import datetime
+
+try:
+    from zoneinfo import ZoneInfo
+except ImportError:  # Python < 3.9
+    ZoneInfo = None
+
+TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+CHANNEL_ID = os.environ.get("TELEGRAM_CHANNEL_ID", "").strip()
+CHANNEL_URL = ("https://t.me/" + CHANNEL_ID.lstrip("@")) if CHANNEL_ID.startswith("@") \
+    else "https://t.me/dailycryptomoves"
+STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs", "community.json")
+DISCLAIMER = "⚠️ Simulated results, not real trades. Not financial advice."
+
+
+# ---------------------------------------------------------------- Telegram API
+
+def api(method, _wait=20, **params):
+    """Call one Telegram method. Returns the result, or None on any error."""
+    if not TOKEN:
+        return None
+    data = {k: (json.dumps(v) if isinstance(v, (dict, list)) else v)
+            for k, v in params.items() if v is not None}
+    req = urllib.request.Request(f"https://api.telegram.org/bot{TOKEN}/{method}",
+                                 data=urllib.parse.urlencode(data).encode())
+    try:
+        with urllib.request.urlopen(req, timeout=_wait) as r:
+            body = json.loads(r.read().decode())
+        return body.get("result") if body.get("ok") else None
+    except Exception as e:  # never print the URL, it contains the token
+        print(f"Telegram {method} failed: {type(e).__name__}")
+        return None
+
+
+def buttons(rows):
+    """rows: list of rows, each a list of (text, callback_data or https URL)."""
+    return {"inline_keyboard": [[
+        {"text": t, "url": d} if d.startswith("https://") else {"text": t, "callback_data": d}
+        for t, d in row] for row in rows]}
+
+
+# ---------------------------------------------------------------- Texts
+
+LEVELS = {
+    "new": "🌱 Brand new",
+    "mid": "📘 I know the basics",
+    "pro": "📈 I already trade",
+}
+
+COINS = {
+    "BTC": "Bitcoin (BTC) is the first and largest cryptocurrency. It often sets the mood for the whole market.",
+    "ETH": "Ethereum (ETH) runs smart contracts and apps. It's the second largest coin and often moves with BTC, but more strongly.",
+    "SOL": "Solana (SOL) is a fast, low-fee network popular for apps and trading. It usually swings more than BTC and ETH.",
+    "XRP": "XRP is built for fast money transfers between banks and payment firms. It's known for sudden big moves on news.",
+}
+
+TIPS = {
+    "new": ("Good place to start:\n"
+            "• Read the daily post just for the prices and the 24h move at first.\n"
+            "• Type /glossary any time to see what RSI, moving averages and the other terms mean.\n"
+            "• Notice how often strategies lose money too. That's normal, and it's why fees and patience matter.\n"
+            "• Never put in money you can't afford to lose."),
+    "mid": ("You'll get the most out of:\n"
+            "• The strategy leaderboard: it shows which classic rules beat simply buying and holding, after fees.\n"
+            "• The indicator signals in the daily post: they show what popular indicators say, not what you should do.\n"
+            "• /glossary if you want a quick refresher on any term."),
+    "pro": ("What's useful for you:\n"
+            "• Five classic strategies (MA 9/21, MA 50/200, RSI 30/70, 60h breakout, buy and hold) run side by side "
+            "on 1-minute data with a 0.1% fee per trade, each with a simulated $1,000.\n"
+            "• The results update every 15 minutes, and the daily post shows the leaderboard.\n"
+            "• Take it as a public experiment, not as trade signals."),
+}
+
+GLOSSARY = (
+    "📖 Quick glossary\n\n"
+    "• Buy and hold: buy once and keep it. The benchmark every strategy must beat.\n"
+    "• Moving average (MA): the average price over the last N hours. MA 9/21 means a fast and a slow average; "
+    "when the fast one crosses above the slow one, many traders see that as a buy signal.\n"
+    "• RSI: a 0 to 100 score of how fast the price moved recently. Under 30 is often called oversold, over 70 overbought.\n"
+    "• Breakout: the price goes above its highest point of a recent period, e.g. the last 60 hours.\n"
+    "• Fee: what the exchange charges per trade. 0.1% of $1,000 is $1, and it adds up quickly with many trades.\n"
+    "• Volatility: how much the price swings. Higher volatility means bigger possible gains and bigger possible losses.\n"
+    "• Stop-loss: an order that sells automatically if the price falls to a level you chose, to limit a loss."
+)
+
+ABOUT = (
+    "ℹ️ About Daily Crypto Moves\n\n"
+    "A free channel with a short daily update on BTC, ETH, SOL and XRP: prices, 24h moves, what popular "
+    "indicators show, and how five classic trading strategies are doing with a simulated $1,000 each, fees included.\n\n"
+    "No paid signals, no profit promises. Wins and losses are shown alike.\n\n" + DISCLAIMER
+)
+
+HELP = (
+    "Here's what I can help with:\n"
+    "/start  personal starter guide (2 quick questions)\n"
+    "/glossary  crypto terms in plain words\n"
+    "/coins  the four coins we follow\n"
+    "/about  what the channel is and how results work\n\n"
+    f"The daily updates are in the channel: {CHANNEL_URL}"
+)
+
+WELCOME_POST = (
+    "👋 Welcome to Daily Crypto Moves!\n\n"
+    "Every day you get a short, clear update on Bitcoin, Ethereum, Solana and XRP:\n"
+    "📊 Prices and 24h moves\n"
+    "📈 What the popular indicators are showing\n"
+    "🏁 How 5 classic trading strategies are doing with a simulated $1,000 each, fees included\n"
+    "🗳 A weekly poll or quiz\n\n"
+    "New to crypto? Tap \"Start here\" below. Answer 2 quick questions and get a personal starter guide "
+    "with the key terms explained.\n\n"
+    "Free. No paid signals, no profit promises. Wins and losses are shown alike.\n\n"
+    + DISCLAIMER + " Crypto is risky: never invest money you can't afford to lose."
+)
+
+# Alternates opinion polls and quizzes, one per week, picked by week number.
+POLLS = [
+    {"q": "Which coin do you think will move the most this week?",
+     "o": ["Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)", "XRP"]},
+    {"q": "Quiz: What does an RSI under 30 usually mean?",
+     "o": ["The coin is overbought", "The price fell fast recently (oversold)", "Trading volume is low"],
+     "a": 1, "e": "RSI scores recent price moves from 0 to 100. Under 30 is often called oversold, over 70 overbought."},
+    {"q": "How long do you usually keep a coin?",
+     "o": ["Minutes to hours", "Days to weeks", "Months or more", "I don't own any yet"]},
+    {"q": "Quiz: A 0.1% fee on a $1,000 trade costs...",
+     "o": ["$0.10", "$1", "$10"],
+     "a": 1, "e": "0.1% of $1,000 is $1. Buying and selling costs it twice, and many trades add up fast."},
+    {"q": "What would you like to see more of here?",
+     "o": ["Beginner lessons", "Charts and indicators", "Strategy results", "Market news"]},
+    {"q": "Quiz: What is 'buy and hold'?",
+     "o": ["Buying and selling every day", "Buying once and keeping it", "Only buying after a big drop"],
+     "a": 1, "e": "Buy and hold means buying once and keeping it. Any active strategy has to beat it after fees to be worth it."},
+    {"q": "Which do you trust more?",
+     "o": ["Charts and indicators", "News and fundamentals", "A mix of both", "Neither, I just hold"]},
+    {"q": "Quiz: What is a stop-loss for?",
+     "o": ["Selling automatically to limit a loss", "Stopping the exchange from charging fees", "Buying more when the price falls"],
+     "a": 0, "e": "A stop-loss sells automatically if the price falls to a level you chose, so one bad trade can't grow too big."},
+]
+
+
+# ---------------------------------------------------------------- Onboarding
+
+def coin_keyboard(level):
+    return buttons([[("BTC", f"c:{level}:BTC"), ("ETH", f"c:{level}:ETH"),
+                     ("SOL", f"c:{level}:SOL"), ("XRP", f"c:{level}:XRP")],
+                    [("All four", f"c:{level}:ALL")]])
+
+
+def guide_text(level, coin):
+    picked = list(COINS) if coin == "ALL" else [coin]
+    coins = "\n".join("• " + COINS[c] for c in picked)
+    return (f"✅ Here's your starter guide\n\n{TIPS[level]}\n\n"
+            f"About {'the four coins' if coin == 'ALL' else coin}:\n{coins}\n\n"
+            "Type /help any time to see what else I can do.\n\n" + DISCLAIMER)
+
+
+def on_message(msg):
+    chat = msg.get("chat", {})
+    if chat.get("type") != "private":
+        return  # only answer people in a private chat
+    text = (msg.get("text") or "").strip()
+    cmd = text.split()[0].split("@")[0].lower() if text.startswith("/") else ""
+    cid = chat["id"]
+    if cmd == "/start":
+        api("sendMessage", chat_id=cid, text=(
+            "👋 Welcome to Daily Crypto Moves!\n\n"
+            "Two quick questions so I can point you to what's most useful.\n\n"
+            "1/2: How much experience do you have with crypto?"),
+            reply_markup=buttons([[(label, f"x:{key}")] for key, label in LEVELS.items()]))
+    elif cmd == "/glossary":
+        api("sendMessage", chat_id=cid, text=GLOSSARY)
+    elif cmd == "/coins":
+        api("sendMessage", chat_id=cid, text="🪙 The coins we follow\n\n" + "\n\n".join(COINS.values()))
+    elif cmd == "/about":
+        api("sendMessage", chat_id=cid, text=ABOUT, disable_web_page_preview="true")
+    else:
+        api("sendMessage", chat_id=cid, text=HELP, disable_web_page_preview="true")
+
+
+def on_callback(cb):
+    data = cb.get("data") or ""
+    msg = cb.get("message") or {}
+    api("answerCallbackQuery", callback_query_id=cb["id"])
+    if not msg:
+        return
+    where = {"chat_id": msg["chat"]["id"], "message_id": msg["message_id"]}
+    parts = data.split(":")
+    if parts[0] == "x" and len(parts) == 2 and parts[1] in LEVELS:
+        api("editMessageText", **where,
+            text=f"Got it: {LEVELS[parts[1]]}.\n\n2/2: Which coin are you most curious about?",
+            reply_markup=coin_keyboard(parts[1]))
+    elif parts[0] == "c" and len(parts) == 3 and parts[1] in LEVELS and (parts[2] in COINS or parts[2] == "ALL"):
+        api("editMessageText", **where, text=guide_text(parts[1], parts[2]),
+            disable_web_page_preview="true",
+            reply_markup=buttons([[("📈 Open the channel", CHANNEL_URL)]]))
+
+
+def setup_profile():
+    """Command menu and the texts people see before pressing Start. Safe to repeat."""
+    api("setMyCommands", commands=[
+        {"command": "start", "description": "Personal starter guide"},
+        {"command": "glossary", "description": "Crypto terms in plain words"},
+        {"command": "coins", "description": "The four coins we follow"},
+        {"command": "about", "description": "What Daily Crypto Moves is"},
+        {"command": "help", "description": "What I can help with"},
+    ])
+    api("setMyShortDescription", short_description=(
+        "Daily BTC, ETH, SOL and XRP updates, made simple. Free. Not financial advice."))
+    api("setMyDescription", description=(
+        "Welcome to Daily Crypto Moves 👋\n\nPress Start, answer 2 quick questions and get a personal "
+        "starter guide: key crypto terms explained, the coins we follow, and how to read the daily updates.\n\n"
+        "Free. No paid signals. Not financial advice."))
+
+
+# ---------------------------------------------------------------- Weekly poll
+
+def load_state():
+    try:
+        return json.load(open(STATE))
+    except Exception:
+        return {}
+
+
+def maybe_weekly_poll():
+    if not CHANNEL_ID or os.environ.get("COMMUNITY_POLLS", "").lower() == "off":
+        return
+    try:
+        tz = ZoneInfo(os.environ.get("RECAP_TZ") or "Europe/Berlin")
+    except Exception:
+        tz = None
+    now = datetime.now(tz)
+    day = int(os.environ.get("POLL_DAY") or 6)
+    hh, mm = (os.environ.get("POLL_TIME") or "18:00").split(":")
+    year, week, _ = now.isocalendar()
+    week_id = f"{year}-W{week:02d}"
+    state = load_state()
+    if state.get("last_poll_week") == week_id or now.weekday() != day \
+            or (now.hour, now.minute) < (int(hh), int(mm)):
+        return
+    p = POLLS[week % len(POLLS)]
+    extra = {"type": "quiz", "correct_option_id": p["a"], "explanation": p["e"]} if "a" in p else {}
+    if api("sendPoll", chat_id=CHANNEL_ID, question=p["q"], options=[{"text": o} for o in p["o"]], is_anonymous="true", **extra):
+        print("Weekly poll posted.")
+        state["last_poll_week"] = week_id
+        os.makedirs(os.path.dirname(STATE), exist_ok=True)
+        json.dump(state, open(STATE, "w"), indent=1)
+
+
+# ---------------------------------------------------------------- Modes
+
+def listen(seconds):
+    end = time.time() + seconds
+    if not TOKEN:
+        time.sleep(max(0, end - time.time()))
+        return
+    maybe_weekly_poll()
+    setup_profile()
+    offset, handled = None, 0
+    while (left := end - time.time()) > 1:
+        wait = int(min(50, left))
+        updates = api("getUpdates", _wait=wait + 10, offset=offset, timeout=wait,
+                      allowed_updates=["message", "callback_query"])
+        if updates is None:
+            time.sleep(min(10, max(0, end - time.time())))
+            continue
+        for u in updates:
+            offset = u["update_id"] + 1
+            try:
+                if "message" in u:
+                    on_message(u["message"])
+                elif "callback_query" in u:
+                    on_callback(u["callback_query"])
+                handled += 1
+            except Exception as e:
+                print(f"Could not answer one update: {type(e).__name__}")
+    if offset is not None:  # tell Telegram these updates are done
+        api("getUpdates", offset=offset, timeout=0)
+    print(f"Answered {handled} chat updates.")
+
+
+def welcome():
+    if not (TOKEN and CHANNEL_ID):
+        sys.exit("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHANNEL_ID secret.")
+    me = api("getMe") or {}
+    rows = [[("📈 Read the latest update", CHANNEL_URL)]]
+    if me.get("username"):
+        rows.insert(0, [("🚀 Start here", f"https://t.me/{me['username']}?start=welcome")])
+    msg = api("sendMessage", chat_id=CHANNEL_ID, text=WELCOME_POST, reply_markup=buttons(rows),
+              disable_web_page_preview="true")
+    if not msg:
+        sys.exit("The welcome post was not sent. Check that the channel admin rights include Post messages.")
+    print("Welcome post sent.")
+    if api("pinChatMessage", chat_id=CHANNEL_ID, message_id=msg["message_id"]) is None:
+        print("Could not pin it: pin it by hand in Telegram (long-press the post, then Pin).")
+    else:
+        print("Welcome post pinned.")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--listen", type=int, metavar="SECONDS")
+    ap.add_argument("--welcome", action="store_true")
+    args = ap.parse_args()
+    if args.welcome:
+        welcome()
+    elif args.listen:
+        listen(args.listen)
+    else:
+        ap.print_help()
