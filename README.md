@@ -64,7 +64,7 @@ Notes: keep the repository **public**. Public repositories get unlimited free Gi
 
 ## Telegram alerts (optional)
 
-The cloud bot can message you on Telegram: one message for each 15-minute round that had trades, and a daily recap with prices, 24-hour moves and the leaderboard. It can also post the recap to a public Telegram channel. The messages only go *to* you; nothing can be ordered through them.
+The cloud bot can message you on Telegram: a daily update that says plainly whether the fake money is up or down, plus a recap with prices, 24-hour moves and the leaderboard. It can also post the recap to a public Telegram channel. The messages only go *to* you; nothing can be ordered through them.
 
 1. In Telegram, search for **@BotFather** (blue tick), open it and tap **Start**.
 2. Send `/newbot`. Give it any name (e.g. `My Paper Bot`), then a username that ends in `bot` (e.g. `angelos_paper_bot`).
@@ -82,7 +82,7 @@ The cloud bot can message you on Telegram: one message for each 15-minute round 
 
 The channel post shows prices, 24-hour moves and the top 5 of the paper test, and always says the results are simulated and not financial advice.
 
-Optional, in the same page under the **Variables** tab: `RECAP_TIME` (default `09:00`), `RECAP_TZ` (default `Europe/Berlin`), and `TELEGRAM_ALERTS` set to `off` if you only want the daily recap.
+Optional, in the same page under the **Variables** tab: `RECAP_TIME` (default `09:00`), `RECAP_TZ` (default `Europe/Berlin`), and `TELEGRAM_ALERTS` set to `trades` if you also want a message for every round with trades.
 
 ## Where the results go
 

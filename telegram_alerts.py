@@ -4,8 +4,8 @@ secrets TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID exist. They only SEND messages
 to you; nothing can be ordered or traded through them.
 
 Settings (GitHub repository variables, all optional):
-  TELEGRAM_ALERTS  "trades" (default): one message per 15-minute round that had trades
-                   "off": no trade alerts, only the daily recap
+  TELEGRAM_ALERTS  "off" (default): no trade alerts, only the daily update
+                   "trades": also one message per 15-minute round that had trades
   RECAP_TIME       time of the daily recap, e.g. "09:00" (default)
   RECAP_TZ         time zone for RECAP_TIME, e.g. "Europe/Berlin" (default)
 """
@@ -58,7 +58,7 @@ def price(p):
 
 def trade_alert(events):
     """events: list of dicts with coin, key, action, price, profit, time."""
-    if not CHAT_ID or not events or os.environ.get("TELEGRAM_ALERTS", "trades").lower() == "off":
+    if not CHAT_ID or not events or (os.environ.get("TELEGRAM_ALERTS") or "off").lower() != "trades":
         return
     events = [e for e in events if e["key"] != "buy_hold"] or events
     lines = [f"🔔 New paper trades ({len(events)}). Fake money only."]
@@ -123,8 +123,29 @@ def maybe_recap(state, results, logs):
 
     sent = False
     if CHAT_ID and not forced:
-        mine = ([f"📊 Daily recap, {day} {now.strftime('%H:%M')} ({tz_name})",
-                 f"Paper trading since {state['started']} UTC. Fake money only, not financial advice.", "",
+        strat = [r for r in overall if r["key"] != "buy_hold"]
+        holds = [r for r in overall if r["key"] == "buy_hold"]
+        total = sum(r["value"] for r in strat)
+        start_total = 1000.0 * len(strat)
+        prev = state.get("last_recap_total")
+        day_ch = total - prev if prev else None
+        verdict = "🟢 WE ARE UP" if total >= start_total else "🔴 WE ARE DOWN"
+        best, worst = strat[0], strat[-1]
+        hold_avg = sum(r["pct"] for r in holds) / len(holds) if holds else 0.0
+        strat_avg = (total / start_total - 1) * 100
+        headline = [
+            f"{verdict} {'+' if total >= start_total else '-'}${abs(total - start_total):,.2f} "
+            f"({strat_avg:+.2f}%) on the fake money in total.",
+            (f"Since yesterday: {'+' if day_ch >= 0 else '-'}${abs(day_ch):,.2f}."
+             if day_ch is not None else "This is the first daily update, so no change since yesterday yet."),
+            f"Best: {best['coin']} {best['name']} {best['pct']:+.2f}%. Worst: {worst['coin']} {worst['name']} {worst['pct']:+.2f}%.",
+            f"Simply holding the coins did {hold_avg:+.2f}% on average, so the strategies are "
+            f"{'LEVEL WITH' if abs(strat_avg - hold_avg) < 0.01 else 'BEATING' if strat_avg > hold_avg else 'LOSING TO'} plain holding.",
+            f"({len(strat)} strategy wallets, each started with $1,000 of fake money.)",
+        ]
+        state["last_recap_total"] = round(total, 2)
+        mine = ([f"📊 Your daily paper-money update, {day} {now.strftime('%H:%M')} ({tz_name})", ""] + headline +
+                ["", f"Running since {state['started']} UTC. Fake money only, not financial advice.", "",
                  "Prices:"] + prices + ["", "Leaderboard (each started with $1,000):"] + board +
                 [f"Last: {w['coin']} · {w['name']}: ${w['value']:,.2f} ({w['pct']:+.2f}%)", "", beat_line, link])
         sent = send("\n".join(mine)) or sent
