@@ -1,7 +1,7 @@
 """
 Free beginner course for the Daily Crypto Moves channel, posted in order by community.py
 (Mon, Wed and Fri evenings by default). Plain language, no promises, no product pushing.
-Each lesson: (title, body). Keep every lesson under ~1,500 characters.
+Each lesson: (title, body). COIN_PROFILES and MYTHS are extra weekly series. Keep every lesson under ~1,500 characters.
 """
 
 LESSONS = [
@@ -190,6 +190,80 @@ LESSONS = [
      "• Most exchanges let you export your trade history\n\n"
      "This is general information, not tax advice. Check your country's rules or ask a tax advisor."),
 
+    ("Dollar-cost averaging (DCA)",
+     "DCA means buying a fixed amount at regular times, for example $25 of BTC every week, no matter the price.\n\n"
+     "Why people like it:\n"
+     "• You don't need to guess the perfect moment\n"
+     "• You buy more coins when the price is low and fewer when it's high\n"
+     "• It removes a lot of stress and emotional decisions\n\n"
+     "The downside: in a long downtrend you keep buying while the price falls, and fees on many small "
+     "buys add up, so check the fee per purchase.\n\n"
+     "DCA is a way of investing over time, not a guarantee of profit."),
+
+    ("Trading volume: is the move real?",
+     "Volume is how much of a coin was traded in a period. It shows how many people are behind a move.\n\n"
+     "• Price up + high volume: many buyers agree, the move is more convincing\n"
+     "• Price up + low volume: fewer participants, the move can fade quickly\n"
+     "• A breakout above resistance on big volume is taken more seriously than one on thin volume\n\n"
+     "Volume spikes often happen at turning points, after big news, or when many stop-losses get hit at once.\n\n"
+     "Tip: most charts show volume as bars under the candles. Get used to glancing at them."),
+
+    ("Chart patterns: triangles and flags",
+     "Some shapes show up again and again on charts:\n\n"
+     "🔺 Triangle: the price swings get smaller, squeezing into a point. Traders wait for a breakout "
+     "up or down, often with a jump in volume.\n\n"
+     "🚩 Flag: after a sharp move, the price drifts slightly against it in a small channel, then often "
+     "continues in the original direction.\n\n"
+     "🔁 Double top / double bottom: the price hits the same level twice and turns back, a possible "
+     "reversal sign.\n\n"
+     "Patterns are probabilities, not rules. Many fail, so traders still use stop-losses."),
+
+    ("Stablecoins: crypto that doesn't move",
+     "A stablecoin tries to stay worth exactly $1 (or €1). Examples: USDT, USDC, and euro coins like EURC.\n\n"
+     "What they're used for:\n"
+     "• Parking money between trades without converting back to the bank\n"
+     "• Trading pairs on exchanges (BTC/USDT)\n"
+     "• Sending money quickly across borders\n\n"
+     "Risks:\n"
+     "• They depend on the company holding real reserves\n"
+     "• Some stablecoins have lost their $1 peg in the past\n"
+     "• In the EU, MiCA rules now set requirements for stablecoin issuers\n\n"
+     "Stable doesn't mean risk-free."),
+
+    ("Leverage and liquidation",
+     "Leverage lets you trade with borrowed money. With 10x leverage, $100 controls a $1,000 position.\n\n"
+     "Sounds great when the price goes your way: a 5% move becomes a 50% gain.\n\n"
+     "But a 10% move against you wipes out your whole $100. The exchange closes your position automatically: "
+     "that's called liquidation. In crypto, 10% moves can happen in hours.\n\n"
+     "Also: leveraged positions pay ongoing 'funding' fees.\n\n"
+     "Most beginners who lose everything quickly do it with leverage. Learn without it first."),
+
+    ("The Bitcoin halving and market cycles",
+     "About every 4 years, the number of new bitcoins created per block is cut in half. This is the 'halving'. "
+     "The last one was in April 2024.\n\n"
+     "Fewer new coins means less new supply. In the past, big bull markets came in the 12 to 18 months after "
+     "halvings, followed by deep drops of 70 to 80%.\n\n"
+     "Careful: only a handful of cycles exist, and markets change. Past cycles are a story many people "
+     "believe, not a law.\n\n"
+     "What it teaches: crypto moves in big waves, and patience through the down part matters."),
+
+    ("Fear and greed",
+     "Markets are driven by emotions as much as by numbers.\n\n"
+     "😨 Fear: after big drops, people sell in panic, often near the bottom.\n"
+     "🤑 Greed: after big rises, people buy because everyone is talking about it, often near the top.\n\n"
+     "Some websites publish a 'Fear & Greed Index' from 0 (extreme fear) to 100 (extreme greed).\n\n"
+     "A famous saying: 'Be fearful when others are greedy, and greedy when others are fearful.'\n\n"
+     "The practical lesson: have a plan before emotions hit, and stick to it."),
+
+    ("Taking profits",
+     "Many people know when to buy but never decide when to sell, and watch gains disappear.\n\n"
+     "Simple approaches:\n"
+     "• Fixed target: sell when the price is up X% (decided before you buy)\n"
+     "• Scaling out: sell part (say a third) at each target\n"
+     "• Trailing stop: a stop-loss that moves up as the price rises, so you keep most of a trend\n"
+     "• Rebalancing: if crypto grows to a bigger share of your savings than planned, sell back to your plan\n\n"
+     "There's no perfect exit. A planned exit beats a hopeful one."),
+
     ("Course recap: 10 rules to remember",
      "1. Only use money you can afford to lose\n"
      "2. Fees matter more the more you trade\n"
@@ -203,4 +277,64 @@ LESSONS = [
      "10. Keep a journal and learn from losses\n\n"
      "That's the end of the beginner course. It starts again from lesson 1 for new members, so feel free to "
      "share the channel with a friend who's starting out."),
+]
+
+
+# Tuesday series: one coin at a time.
+COIN_PROFILES = [
+    ("Bitcoin (BTC)",
+     "Launched: 2009 by the anonymous Satoshi Nakamoto\nMax supply: 21 million coins\n\n"
+     "What it is: digital money with no central bank, secured by 'mining' (proof of work). Often called "
+     "digital gold.\n\nWhy people watch it: it's the biggest coin and usually sets the direction for the rest.\n\n"
+     "Things to know: big swings, the 4-year halving cycle, and growing use by funds (spot ETFs since 2024)."),
+    ("Ethereum (ETH)",
+     "Launched: 2015\nSupply: no fixed maximum, but some ETH is burned with each transaction\n\n"
+     "What it is: a platform for smart contracts, programs that run on the blockchain. Most DeFi apps, "
+     "NFTs and many stablecoins run on it.\n\nThings to know: switched to proof of stake in 2022, using far less energy. "
+     "Often moves like BTC, but stronger in both directions."),
+    ("Solana (SOL)",
+     "Launched: 2020\n\nWhat it is: a fast, low-fee blockchain popular for trading apps, games and meme coins.\n\n"
+     "Things to know: it had several network outages in its early years. It's more volatile than BTC and ETH, "
+     "so it can rise and fall much faster."),
+    ("XRP",
+     "Launched: 2012, closely linked to the company Ripple\n\nWhat it is: a network for fast, cheap transfers, "
+     "aimed at banks and payment firms.\n\nThings to know: its price has reacted strongly to legal news, "
+     "like the long US court case with the SEC. A large share of supply is held by Ripple."),
+    ("BNB",
+     "Launched: 2017 by the exchange Binance\n\nWhat it is: the coin of BNB Chain. It's used to pay fees on "
+     "Binance and on apps on its network.\n\nThings to know: its fate is closely tied to one company, Binance, "
+     "which has faced regulatory action in several countries."),
+    ("Dogecoin (DOGE)",
+     "Launched: 2013 as a joke based on the 'Doge' meme\nSupply: no maximum, about 5 billion new coins a year\n\n"
+     "What it is: a simple payment coin with a huge online community.\n\nThings to know: moves a lot on social media "
+     "and celebrity posts. That makes it exciting and very risky."),
+    ("Cardano (ADA)",
+     "Launched: 2017, founded by Ethereum co-founder Charles Hoskinson\nMax supply: 45 billion ADA\n\n"
+     "What it is: a proof-of-stake smart-contract platform built with a slow, research-first approach.\n\n"
+     "Things to know: fewer apps than Ethereum or Solana so far. Its price tends to follow the wider market."),
+]
+
+# Thursday series: common beliefs, checked.
+MYTHS = [
+    ("You need to buy a whole Bitcoin.",
+     "You can buy a tiny fraction. 1 BTC = 100,000,000 'satoshis', and most exchanges let you start with a few euros."),
+    ("Crypto is anonymous.",
+     "Most blockchains are public: every transaction can be seen forever. EU exchanges must verify your identity (KYC). "
+     "It's pseudonymous at best."),
+    ("A coin under $1 is cheap.",
+     "Price per coin means little on its own. What matters is market cap (price x number of coins). A $0.10 coin "
+     "with 100 billion coins is 'worth' more than a $1,000 coin with 1 million."),
+    ("Indicators predict the future.",
+     "Indicators like RSI and moving averages only summarise past prices. They describe, they don't predict. "
+     "That's why every strategy needs a stop-loss."),
+    ("If it went up 10x before, it will again.",
+     "Past returns don't repeat on schedule. Many coins that went up 10x later fell 90% and never came back."),
+    ("Crypto is only used by criminals.",
+     "Studies by blockchain analysis firms estimate illicit activity is a small share of all crypto transactions, "
+     "around 1% or less in recent years. Still, scams are common, so stay careful."),
+    ("More trades = more profit.",
+     "Usually the opposite. Every trade pays fees and spread. Our simulated strategies show how fast fees add up."),
+    ("Losing your password means losing your crypto.",
+     "On an exchange you can usually recover your account. In your own wallet, the seed phrase is the backup: "
+     "lose that, and nobody can recover the coins."),
 ]

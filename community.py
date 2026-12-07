@@ -267,27 +267,39 @@ def due(now, days, at):
     return now.weekday() in days and (now.hour, now.minute) >= (int(hh), int(mm))
 
 
-def maybe_lesson():
-    """Free beginner course: next lesson on LESSON_DAYS (default Mon, Wed, Fri) after LESSON_TIME."""
-    if not CHANNEL_ID or os.environ.get("LESSONS", "").lower() == "off":
-        return
-    from lessons import LESSONS
+def _series_post(state_key, items, days, at, render, tags):
+    """Post the next item of a series on the given weekdays after `at` (once a day)."""
     now = local_now()
-    days = [int(d) for d in (os.environ.get("LESSON_DAYS") or "0,2,4").split(",")]
     state = load_state()
     today = now.strftime("%Y-%m-%d")
-    if state.get("last_lesson_date") == today or not due(now, days, os.environ.get("LESSON_TIME") or "18:00"):
+    if state.get(f"last_{state_key}_date") == today or not due(now, days, at):
         return
-    i = state.get("lesson_next", 0) % len(LESSONS)
-    title, body = LESSONS[i]
-    text = (f"📚 Free crypto course · Lesson {i + 1} of {len(LESSONS)}\n{title}\n\n{body}\n\n"
-            f"#CryptoLesson #Lesson{i + 1} #LearnCrypto\nNot financial advice.")
+    i = state.get(f"{state_key}_next", 0) % len(items)
+    text = render(i, items[i]) + f"\n\n{tags}\nNot financial advice."
     msg = api("sendMessage", chat_id=CHANNEL_ID, text=text, disable_web_page_preview="true")
     if msg:
-        print(f"Lesson {i + 1} posted.")
-        state.update(last_lesson_date=today, lesson_next=i + 1)
-        state.setdefault("lesson_posts", {})[str(i + 1)] = msg["message_id"]
+        print(f"{state_key} {i + 1} posted.")
+        state[f"last_{state_key}_date"] = today
+        state[f"{state_key}_next"] = i + 1
+        if state_key == "lesson":
+            state.setdefault("lesson_posts", {})[str(i + 1)] = msg["message_id"]
         save_state(state)
+
+
+def maybe_lesson():
+    """Evening content mix (default 18:00): lessons Mon/Wed/Fri, coin profile Tue, myth vs fact Thu."""
+    if not CHANNEL_ID or os.environ.get("LESSONS", "").lower() == "off":
+        return
+    from lessons import LESSONS, COIN_PROFILES, MYTHS
+    at = os.environ.get("LESSON_TIME") or "18:00"
+    days = [int(d) for d in (os.environ.get("LESSON_DAYS") or "0,2,4").split(",")]
+    _series_post("lesson", LESSONS, days, at,
+                 lambda i, x: f"📚 Free crypto course · Lesson {i + 1} of {len(LESSONS)}\n{x[0]}\n\n{x[1]}",
+                 f"#CryptoLesson #LearnCrypto")
+    _series_post("coin", COIN_PROFILES, [1], at,
+                 lambda i, x: f"🪙 Coin spotlight: {x[0]}\n\n{x[1]}", "#CoinSpotlight #LearnCrypto")
+    _series_post("myth", MYTHS, [3], at,
+                 lambda i, x: f"🧐 Myth or fact?\n\n❌ Myth: \"{x[0]}\"\n\n✅ Fact: {x[1]}", "#MythOrFact #LearnCrypto")
 
 
 SHARE_POSTS = [
@@ -342,7 +354,7 @@ def lessons_list():
         mid = posted.get(str(n))
         handle = CHANNEL_URL.rsplit("/", 1)[-1]
         lines.append(f"{n}. {title}" + (f": https://t.me/{handle}/{mid}" if mid else " (coming soon)"))
-    lines += ["", "New lessons: Monday, Wednesday and Friday evenings in the channel."]
+    lines += ["", "New lessons Monday, Wednesday and Friday evenings, coin spotlights on Tuesday, myth or fact on Thursday."]
     return "\n".join(lines)
 
 
