@@ -128,7 +128,16 @@ def maybe_recap(state, results, logs):
                  "Prices:"] + prices + ["", "Leaderboard (each started with $1,000):"] + board +
                 [f"Last: {w['coin']} · {w['name']}: ${w['value']:,.2f} ({w['pct']:+.2f}%)", "", beat_line, link])
         sent = send("\n".join(mine)) or sent
+    ok = False
     if CHANNEL_ID:
+        try:  # chart image + market overview; falls back to the plain text below
+            import channel_post
+            ok = channel_post.post(TOKEN, CHANNEL_ID, [f"{r['coin']} · {r['name']}: ${r['value']:,.2f} ({r['pct']:+.2f}%)"
+                                                      for r in overall[:3]], now)
+        except Exception as e:
+            print(f"Channel post failed: {type(e).__name__}")
+        sent = sent or bool(ok)
+    if CHANNEL_ID and not ok:
         public = ([f"📈 Daily Crypto Moves · {day}", ""] + prices +
                   ["", "Strategy leaderboard ($1,000 start each, 0.1% fees):"] + board +
                   ["", beat_line, "",
