@@ -211,3 +211,24 @@ STRATEGIES.update({
                     "buys when the market is fearful and the coin stops falling, sells when the mood recovers; 0.8% fee", "ctx"),
 })
 FEE_OVERRIDE.update({"kr_regime_trend": KRAKEN_FEE, "kr_fear_dip": KRAKEN_FEE})
+
+
+# ---------------------------------------------------------------------------
+# Revolut X copies (added 8 Dec 2026): the same strategies, but paying Revolut X's
+# fee (0.09% per trade, its taker fee; maker orders are 0%). Revolut X is
+# MiCA-licensed for Germany and was the cheapest exchange with an API we found.
+# Compare each rx_ wallet with its kr_ twin to see how much the fee matters.
+# ---------------------------------------------------------------------------
+REVOLUT_X_FEE = 0.0009
+for _k in ["ma_50_200", "breakout", "trend_1h", "ma_trail", "breakout_stop", "dca_daily"]:
+    _spec = STRATEGIES[_k]
+    STRATEGIES["rx_" + _k] = (_spec[0] + " (Revolut X fees)", _spec[1],
+                              _spec[2] + ", paying Revolut X's real 0.09% fee per trade", *_spec[3:])
+    FEE_OVERRIDE["rx_" + _k] = REVOLUT_X_FEE
+STRATEGIES.update({
+    "rx_regime_trend": ("Trend follower + market mood filter (Revolut X fees)", regime_trend,
+                        "1-hour trend, only when the whole market isn't falling or euphoric; 0.09% fee", "ctx"),
+    "rx_fear_dip": ("Buy the fear (Revolut X fees)", fear_dip,
+                    "buys when the market is fearful and the coin stops falling, sells when the mood recovers; 0.09% fee", "ctx"),
+})
+FEE_OVERRIDE.update({"rx_regime_trend": REVOLUT_X_FEE, "rx_fear_dip": REVOLUT_X_FEE})
