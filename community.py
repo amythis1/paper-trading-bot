@@ -358,6 +358,31 @@ def lessons_list():
     return "\n".join(lines)
 
 
+GROUP_LOCK_VERSION = 1
+
+
+def maybe_lock_group():
+    """Only admins may write in the channel's linked discussion group (Angelos, Dec 8)."""
+    state = load_state()
+    if not CHANNEL_ID or state.get("group_lock") == GROUP_LOCK_VERSION:
+        return
+    group = (api("getChat", chat_id=CHANNEL_ID) or {}).get("linked_chat_id")
+    if not group:
+        return  # no discussion group linked
+    perms = {k: False for k in (
+        "can_send_messages", "can_send_audios", "can_send_documents", "can_send_photos", "can_send_videos",
+        "can_send_video_notes", "can_send_voice_notes", "can_send_polls", "can_send_other_messages",
+        "can_add_web_page_previews", "can_change_info", "can_invite_users", "can_pin_messages",
+        "can_manage_topics")}
+    if api("setChatPermissions", chat_id=group, permissions=perms,
+           use_independent_chat_permissions="true") is not None:
+        print("Discussion group locked: only admins can write.")
+        state["group_lock"] = GROUP_LOCK_VERSION
+        save_state(state)
+    else:
+        print("Could not lock the discussion group: the assistant needs admin rights there (Ban users).")
+
+
 def maybe_weekly_poll():
     if not CHANNEL_ID or os.environ.get("COMMUNITY_POLLS", "").lower() == "off":
         return
@@ -390,7 +415,7 @@ def listen(seconds):
     if not TOKEN:
         time.sleep(max(0, end - time.time()))
         return
-    for job in (maybe_update_welcome, maybe_weekly_poll, maybe_lesson, maybe_share_post, maybe_channel_description):
+    for job in (maybe_lock_group, maybe_update_welcome, maybe_weekly_poll, maybe_lesson, maybe_share_post, maybe_channel_description):
         try:
             job()
         except Exception as e:
