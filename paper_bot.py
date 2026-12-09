@@ -176,6 +176,27 @@ class PaperWallet:
         self.trades += 1
         return qty, fee, None
 
+    def sell_qty(self, qty, price):
+        """Sell part of the coins (used by rebalancing). Counts as a win or loss
+        against the matching share of what the position cost."""
+        qty = min(qty, self.btc)
+        if qty >= self.btc:
+            return self.sell_all(price)
+        cost_share = self.entry_cost * qty / self.btc
+        gross = qty * price
+        fee = gross * self.fee_rate
+        self.btc -= qty
+        self.cash += gross - fee
+        self.entry_cost -= cost_share
+        self.fees_paid += fee
+        self.trades += 1
+        profit = gross - fee - cost_share
+        if profit > 0:
+            self.wins += 1
+        else:
+            self.losses += 1
+        return qty, fee, profit
+
     def sell_all(self, price):
         gross = self.btc * price
         fee = gross * self.fee_rate
@@ -380,7 +401,8 @@ def cloud_step(key, wallet, track, closes, t, folder, hourly=None, mood=None):
             track["pos_peak"] = max(track.get("pos_peak", price), price)
         ctx = {"hourly": (hourly or []) + [price], "holding": holding, "t": t,
                "entry": track.get("entry_price", price), "peak": track.get("pos_peak", price),
-               "cash": wallet.cash, "start": wallet.start, "market": mood or {}}
+               "cash": wallet.cash, "start": wallet.start, "market": mood or {},
+               "coin": wallet.btc, "price": price, "trades": wallet.trades}
         sig = spec[1](closes, ctx)
     else:
         sig = spec[1](closes)
@@ -388,6 +410,12 @@ def cloud_step(key, wallet, track, closes, t, folder, hourly=None, mood=None):
     if isinstance(sig, tuple) and sig[0] == "BUY_USD" and wallet.cash > 0:
         qty, fee, profit = wallet.buy_usd(sig[1], price)
         action = "BUY"
+    elif isinstance(sig, tuple) and sig[0] == "SELL_COIN" and wallet.btc > 0:
+        qty, fee, profit = wallet.sell_qty(sig[1], price)
+        action = "SELL"
+        if wallet.btc <= 0:
+            track.pop("entry_price", None)
+            track.pop("pos_peak", None)
     elif sig == "BUY" and wallet.cash > 0:
         qty, fee, profit = wallet.buy_all(price)
         action = "BUY"

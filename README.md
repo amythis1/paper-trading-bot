@@ -51,6 +51,8 @@ Six of these also run a second copy marked **(Kraken fees)** that pays 0.8% per 
 
 Since 8 Dec 2026 those six, plus the two market-mood strategies, also run a copy marked **(Revolut X fees)** that pays 0.09% per trade (Revolut X's taker fee; its maker fee is 0%). Revolut X was the cheapest MiCA-licensed exchange with a trading API we found for Germany. Compare each Revolut X copy with its Kraken twin to see how much the fee alone changes the result.
 
+Since 9 Dec 2026 four **low-trade strategies** also run at Revolut X fees, because the first week showed fees eat strategies that trade a lot and plain holding was hard to beat: **Hold with 10% safety net** (holds, sells only after a 10% drop from its best, buys back above the 48-hour average), **Smart DCA** (buys daily, 1.5x the slice under the 7-day average, 0.5x above), **50/50 rebalanced** (keeps half in the coin, half in cash, rebalances when it drifts 2.5 points) and **Weekly trend** (holds while above the 7-day average, cash when 2% below).
+
 `logs/SUMMARY.md` shows the best strategy for each coin and a ranking of all 20. To try the same comparison on your own computer on the last ~16 hours of prices, run `python3 paper_bot.py --compare` (add `--coin ETH`, `SOL` or `XRP` for other coins).
 
 ## Run it in the cloud, all the time (free, with GitHub)

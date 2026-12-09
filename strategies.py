@@ -232,3 +232,80 @@ STRATEGIES.update({
                     "buys when the market is fearful and the coin stops falling, sells when the mood recovers; 0.09% fee", "ctx"),
 })
 FEE_OVERRIDE.update({"rx_regime_trend": REVOLUT_X_FEE, "rx_fear_dip": REVOLUT_X_FEE})
+
+
+# ---------------------------------------------------------------------------
+# Low-trade strategies (added 9 Dec 2026). The first week showed that fees eat
+# strategies that trade a lot, and that simply holding was hard to beat. These
+# trade rarely, all at Revolut X's 0.09% fee, and each tries to keep most of
+# holding's gains while cutting the losses in a crash.
+# ---------------------------------------------------------------------------
+def hold_stop(closes, ctx):
+    """Hold with a safety net: buys right away and holds. Sells only after a 10%
+    drop from the best price since buying, then buys back once the price is above
+    its 48-hour average again."""
+    h = ctx["hourly"]
+    if len(h) < 48:
+        return None
+    price = closes[-1]
+    if not ctx["holding"] and (ctx.get("trades", 1) == 0 or price > sma(h, 48)):
+        return "BUY"
+    if ctx["holding"] and price < ctx["peak"] * 0.90:
+        return "SELL"
+    return None
+
+
+def smart_dca(closes, ctx):
+    """Smart DCA: buys once a day at 08:00 UTC like the plain DCA, but buys 1.5x
+    the normal slice when the price is below its 7-day average and 0.5x when it is
+    above. Never sells."""
+    h = ctx["hourly"]
+    if ctx["t"] % 86400 != 8 * 3600 or ctx["cash"] <= 1 or len(h) < 168:
+        return None
+    slice_ = ctx["start"] / DCA_DAYS * (1.5 if closes[-1] < sma(h, 168) else 0.5)
+    return ("BUY_USD", min(ctx["cash"], slice_))
+
+
+REBALANCE_BAND = 2.5  # percentage points either side of 50%
+
+
+def rebalance_50(closes, ctx):
+    """Half and half: keeps 50% in the coin and 50% in cash. When a price move
+    pushes the coin's share above 52.5% it sells some back to 50% (taking profit),
+    and below 47.5% it buys back to 50% (buying the dip)."""
+    price, coin, cash = closes[-1], ctx["coin"], ctx["cash"]
+    value = cash + coin * price
+    share = coin * price / value * 100
+    if coin == 0 or share < 50 - REBALANCE_BAND:
+        return ("BUY_USD", value / 2 - coin * price)
+    if share > 50 + REBALANCE_BAND:
+        return ("SELL_COIN", (coin * price - value / 2) / price)
+    return None
+
+
+def trend_7d(closes, ctx):
+    """Weekly trend: holds while the price is above its 7-day average, and moves
+    to cash when it falls 2% below it. Buys back when it is above the average again."""
+    h = ctx["hourly"]
+    if len(h) < 168:
+        return None
+    price, avg = closes[-1], sma(h, 168)
+    if not ctx["holding"] and price > avg:
+        return "BUY"
+    if ctx["holding"] and price < avg * 0.98:
+        return "SELL"
+    return None
+
+
+STRATEGIES.update({
+    "rx_hold_stop": ("Hold with 10% safety net (Revolut X fees)", hold_stop,
+                     "holds, sells only after a 10% drop from the best price, buys back above the 48-hour average; 0.09% fee", "ctx"),
+    "rx_smart_dca": ("Smart DCA, buys more on dips (Revolut X fees)", smart_dca,
+                     "buys daily, more when the price is under its 7-day average, less when above; 0.09% fee", "ctx"),
+    "rx_rebalance": ("50/50 coin and cash, rebalanced (Revolut X fees)", rebalance_50,
+                     "keeps half in the coin, sells a bit after rises and buys a bit after drops; 0.09% fee", "ctx"),
+    "rx_trend_7d": ("Weekly trend (Revolut X fees)", trend_7d,
+                    "holds while the price is above its 7-day average, cash when 2% below it; 0.09% fee", "ctx"),
+})
+FEE_OVERRIDE.update({k: REVOLUT_X_FEE for k in
+                     ["rx_hold_stop", "rx_smart_dca", "rx_rebalance", "rx_trend_7d"]})
