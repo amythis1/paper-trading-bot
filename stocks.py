@@ -1,9 +1,10 @@
 """
 Stocks, ETFs and currency pairs for the fake-money test (added 10 Dec 2026).
 
-Prices come from Yahoo Finance's public chart data (no account or key needed).
-Stock markets are only open on weekdays (US: 15:30 to 22:00 Berlin time), so
-stock wallets only move then; currency pairs trade 24 hours, Monday to Friday.
+Prices come first from Kraken's public market data (no account or key needed):
+its xStocks (tokenized shares that follow the real stock price and trade 24/7,
+available in the EU) and its EUR/USD and GBP/USD pairs. Yahoo Finance's public
+chart data is the fallback (it often refuses GitHub's servers with "429").
 
 Fees: stocks and ETFs pay 0.15% per trade, the currency-exchange fee a broker
 like Trading 212 charges to buy US shares with euros (commission is 0%).
@@ -12,6 +13,10 @@ Currency pairs pay 0.1%, a typical spread for a plain (no-leverage) exchange.
 import json
 import time
 import urllib.request
+
+# Kraken pair and whether it is an xStock (needs asset_class=tokenized_asset)
+KRAKEN = {"SPY": ("SPYxUSD", True), "QQQ": ("QQQxUSD", True), "NVDA": ("NVDAxUSD", True),
+          "AAPL": ("AAPLxUSD", True), "EURUSD": ("EURUSD", False), "GBPUSD": ("GBPUSD", False)}
 
 # name in reports: (Yahoo symbol, description, fee per trade)
 ASSETS = {
@@ -47,9 +52,43 @@ def _chart(symbol, interval, rng):
     raise RuntimeError(f"Could not get {symbol} prices from Yahoo: " + "; ".join(errors))
 
 
+def _kraken(asset, interval):
+    pair, tokenized = KRAKEN[asset]
+    url = f"https://api.kraken.com/0/public/OHLC?pair={pair}&interval={interval}"
+    if tokenized:
+        url += "&asset_class=tokenized_asset"
+    req = urllib.request.Request(url, headers={"User-Agent": "paper-trading-bot/1.0"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        data = json.loads(r.read().decode("utf-8"))
+    if data.get("error"):
+        raise RuntimeError(f"Kraken {pair}: {data['error']}")
+    key = next(k for k in data["result"] if k != "last")
+    return [(int(row[0]), float(row[4])) for row in data["result"][key]]
+
+
+def _rows(asset, interval_min, yahoo_interval, yahoo_range):
+    """(source, rows) from Kraken, else Yahoo."""
+    errors = []
+    try:
+        rows = _kraken(asset, interval_min)
+        if len(rows) >= 2:
+            return "Kraken", rows
+        errors.append("Kraken: not enough data")
+    except Exception as e:
+        errors.append(f"Kraken: {e}")
+    try:
+        return "Yahoo Finance", _chart(ASSETS[asset][0], yahoo_interval, yahoo_range)
+    except Exception as e:
+        errors.append(str(e))
+    raise RuntimeError(f"Could not get {asset} prices: " + "; ".join(errors))
+
+
+LAST_SOURCE = {}
+
+
 def minute_candles(asset, limit=1000):
     """Finished 1-minute closes, oldest first (the current minute is dropped)."""
-    rows = _chart(ASSETS[asset][0], "1m", "5d")
+    LAST_SOURCE[asset], rows = _rows(asset, 1, "1m", "5d")
     now = int(time.time())
     rows = [(t - t % 60, c) for t, c in rows if t - t % 60 + 60 <= now]
     out = {}
@@ -60,6 +99,6 @@ def minute_candles(asset, limit=1000):
 
 def hourly_closes(asset, n=200):
     """The last n hourly closes (finished hours only)."""
-    rows = _chart(ASSETS[asset][0], "1h", "3mo")
+    _, rows = _rows(asset, 60, "1h", "3mo")
     now = int(time.time())
     return [c for t, c in rows if t + 3600 <= now][-n:]

@@ -493,9 +493,10 @@ def run_cloud(args):
         keys = stocks.STRATEGY_KEYS if other else [k for k in STRATEGIES if k not in NOT_FOR_CRYPTO]
         try:
             if other:
-                source, candles = "Yahoo Finance", stocks.minute_candles(coin, 1000)
+                candles = stocks.minute_candles(coin, 1000)
+                source = stocks.LAST_SOURCE.get(coin, "?")
                 if len(candles) < 2:
-                    raise RuntimeError(f"{coin}: no prices from Yahoo")
+                    raise RuntimeError(f"{coin}: not enough prices")
             else:
                 source, candles = get_candles(1000, args.source, coin)
         except Exception as e:
