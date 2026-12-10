@@ -309,3 +309,16 @@ STRATEGIES.update({
 })
 FEE_OVERRIDE.update({k: REVOLUT_X_FEE for k in
                      ["rx_hold_stop", "rx_smart_dca", "rx_rebalance", "rx_trend_7d"]})
+
+
+# Plain copies for stocks and currencies (added 10 Dec 2026). Their fee is set per
+# asset in stocks.py, so the names carry no exchange. Crypto keeps the rx_ ones.
+STRATEGIES.update({
+    "hold_stop": ("Hold with 10% safety net", hold_stop,
+                  "holds, sells only after a 10% drop from the best price, buys back above the 48-hour average", "ctx"),
+    "trend_7d": ("Long trend (168-hour average)", trend_7d,
+                 "holds while the price is above its last-168-hours average, cash when 2% below it", "ctx"),
+    "rebalance": ("50/50 rebalanced", rebalance_50,
+                  "keeps half in the asset and half in cash, sells a bit after rises and buys a bit after drops", "ctx"),
+})
+NOT_FOR_CRYPTO = {"hold_stop", "trend_7d", "rebalance"}

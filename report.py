@@ -36,7 +36,7 @@ rows = []
 for coin, cs in state["coins"].items():
     end = datetime.strptime(datetime.fromtimestamp(cs["last_t"], timezone.utc).strftime(FMT), FMT)
     cut = end - timedelta(days=days)
-    for key in STRATEGIES:
+    for key in [k for k in STRATEGIES if k in cs["strategies"]]:
         eq = read(os.path.join(logs, coin, f"equity_{key}.csv"))
         tr = read(os.path.join(logs, coin, f"trades_{key}.csv"))
         before = [r for r in eq if datetime.strptime(r["time_utc"], FMT) <= cut]
@@ -48,10 +48,10 @@ for coin, cs in state["coins"].items():
             rows.append((coin, key, p, a))
 
 hold = {(c): (p["pct"], a["pct"]) for c, k, p, a in rows if k == "buy_hold"}
-print(f"{'Coin':5}{'Strategy':31}{'Period':>9}{'vs hold':>9}{'Trades':>7}{'Win rate':>10}{'Worst drop':>11}"
+print(f"{'Coin':7}{'Strategy':31}{'Period':>9}{'vs hold':>9}{'Trades':>7}{'Win rate':>10}{'Worst drop':>11}"
       f"{'Since start':>12}{'Value':>11}")
 for c, k, p, a in sorted(rows, key=lambda r: -r[3]["value"]):
     vs = "" if k == "buy_hold" else f"{p['pct'] - hold.get(c, (0, 0))[0]:+.2f}"
     wr = f"{p['wins']}/{p['rt']}" if p["rt"] else "-"
-    print(f"{c:5}{STRATEGIES[k][0]:31}{p['pct']:>+8.2f}%{vs:>9}{p['trades']:>7}{wr:>10}{p['dd']:>10.2f}%"
+    print(f"{c:7}{STRATEGIES[k][0]:31}{p['pct']:>+8.2f}%{vs:>9}{p['trades']:>7}{wr:>10}{p['dd']:>10.2f}%"
           f"{a['pct']:>+11.2f}%{a['value']:>11,.2f}")

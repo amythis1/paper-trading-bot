@@ -370,7 +370,7 @@ def run_live(args):
 # processes every 1-minute candle it hasn't seen yet, so the results are the
 # same as checking every single minute.
 # ---------------------------------------------------------------------------
-from strategies import STRATEGIES, FEE_OVERRIDE  # noqa: E402
+from strategies import STRATEGIES, FEE_OVERRIDE, NOT_FOR_CRYPTO  # noqa: E402
 
 WALLET_FIELDS = ["start", "cash", "btc", "fee_rate", "fees_paid", "trades",
                  "wins", "losses", "entry_cost"]
@@ -487,10 +487,18 @@ def run_cloud(args):
     if any(v is not None for v in mood.values()):
         state["market"] = dict(mood, time=ts(time.time()))
         print(f"Market mood: {mood}")
-    for coin in COINS:
+    import stocks
+    for coin in COINS + list(stocks.ASSETS):
+        other = coin in stocks.ASSETS
+        keys = stocks.STRATEGY_KEYS if other else [k for k in STRATEGIES if k not in NOT_FOR_CRYPTO]
         try:
-            source, candles = get_candles(1000, args.source, coin)
-        except RuntimeError as e:
+            if other:
+                source, candles = "Yahoo Finance", stocks.minute_candles(coin, 1000)
+                if len(candles) < 2:
+                    raise RuntimeError(f"{coin}: no prices from Yahoo")
+            else:
+                source, candles = get_candles(1000, args.source, coin)
+        except Exception as e:
             problems.append(str(e))
             continue
         cs = state["coins"].get(coin)
@@ -502,22 +510,26 @@ def run_cloud(args):
         os.makedirs(folder, exist_ok=True)
         if "hourly" not in cs:
             try:
-                from channel_post import hourly_closes
-                cs["hourly"] = (hourly_closes(coin, 200) or [])[-200:]
+                if other:
+                    cs["hourly"] = stocks.hourly_closes(coin, 200)
+                else:
+                    from channel_post import hourly_closes
+                    cs["hourly"] = (hourly_closes(coin, 200) or [])[-200:]
             except Exception:
                 cs["hourly"] = []
         wallets, tracks = {}, {}
-        for key in STRATEGIES:
+        for key in keys:
             saved = cs["strategies"].get(key, {})
             if not saved:
                 saved = {"track": {"started": ts(time.time()), "start_price": candles[-1][1]}}
-                if key in ("ma_9_21", "ma_50_200", "rsi_dip", "breakout", "buy_hold") and cs.get("first_price"):
+                if key in ("ma_9_21", "ma_50_200", "rsi_dip", "breakout", "buy_hold") and cs.get("first_price") \
+                    and not other:
                     saved = {}
                 else:
                     print(f"{coin}: new strategy {key} starts now with a fake {money(args.balance)}.")
             saved.setdefault("track", {}).setdefault("started", cs.get("started", ts(time.time())))
             saved["track"].setdefault("start_price", cs.get("first_price", candles[-1][1]))
-            w = PaperWallet(args.balance, FEE_OVERRIDE.get(key, args.fee))
+            w = PaperWallet(args.balance, stocks.ASSETS[coin][2] if other else FEE_OVERRIDE.get(key, args.fee))
             for k in WALLET_FIELDS:
                 if k in saved.get("wallet", {}):
                     setattr(w, k, saved["wallet"][k])
@@ -526,7 +538,7 @@ def run_cloud(args):
         for t, c in candles:
             closes.append(c)
             if t > last_t:
-                for key in STRATEGIES:
+                for key in keys:
                     ev = cloud_step(key, wallets[key], tracks[key], closes, t, folder, cs["hourly"], mood)
                     if ev and new_round(cs, t):
                         events.append(dict(ev, coin=coin))

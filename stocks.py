@@ -1,0 +1,65 @@
+"""
+Stocks, ETFs and currency pairs for the fake-money test (added 10 Dec 2026).
+
+Prices come from Yahoo Finance's public chart data (no account or key needed).
+Stock markets are only open on weekdays (US: 15:30 to 22:00 Berlin time), so
+stock wallets only move then; currency pairs trade 24 hours, Monday to Friday.
+
+Fees: stocks and ETFs pay 0.15% per trade, the currency-exchange fee a broker
+like Trading 212 charges to buy US shares with euros (commission is 0%).
+Currency pairs pay 0.1%, a typical spread for a plain (no-leverage) exchange.
+"""
+import json
+import time
+import urllib.request
+
+# name in reports: (Yahoo symbol, description, fee per trade)
+ASSETS = {
+    "SPY": ("SPY", "S&P 500 ETF (the 500 biggest US companies)", 0.0015),
+    "QQQ": ("QQQ", "Nasdaq 100 ETF (the 100 biggest US tech companies)", 0.0015),
+    "NVDA": ("NVDA", "Nvidia", 0.0015),
+    "AAPL": ("AAPL", "Apple", 0.0015),
+    "EURUSD": ("EURUSD=X", "Euro vs US dollar", 0.001),
+    "GBPUSD": ("GBPUSD=X", "British pound vs US dollar", 0.001),
+}
+
+# Only the slow strategies that trade rarely: the crypto test showed that
+# strategies that trade a lot lose to fees.
+STRATEGY_KEYS = ["buy_hold", "ma_50_200", "hold_stop", "trend_7d", "rebalance"]
+
+HOSTS = ["query1.finance.yahoo.com", "query2.finance.yahoo.com"]
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
+
+
+def _chart(symbol, interval, rng):
+    errors = []
+    for host in HOSTS:
+        url = f"https://{host}/v8/finance/chart/{symbol}?interval={interval}&range={rng}"
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                data = json.loads(r.read().decode("utf-8"))
+            res = data["chart"]["result"][0]
+            closes = res["indicators"]["quote"][0]["close"]
+            return [(int(t), float(c)) for t, c in zip(res["timestamp"], closes) if c is not None]
+        except Exception as e:
+            errors.append(f"{host}: {e}")
+    raise RuntimeError(f"Could not get {symbol} prices from Yahoo: " + "; ".join(errors))
+
+
+def minute_candles(asset, limit=1000):
+    """Finished 1-minute closes, oldest first (the current minute is dropped)."""
+    rows = _chart(ASSETS[asset][0], "1m", "5d")
+    now = int(time.time())
+    rows = [(t - t % 60, c) for t, c in rows if t - t % 60 + 60 <= now]
+    out = {}
+    for t, c in rows:
+        out[t] = c
+    return sorted(out.items())[-limit:]
+
+
+def hourly_closes(asset, n=200):
+    """The last n hourly closes (finished hours only)."""
+    rows = _chart(ASSETS[asset][0], "1h", "3mo")
+    now = int(time.time())
+    return [c for t, c in rows if t + 3600 <= now][-n:]

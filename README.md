@@ -119,3 +119,7 @@ A `logs` folder appears next to the script, with two files per run:
 
 - **"Could not get prices from any source"**: check your internet connection. Some sources are blocked in some countries; the bot tries all four automatically.
 - **Mac error about "certificate verify failed"**: open Finder > Applications > your Python folder and double-click `Install Certificates.command`, then try again.
+
+## Stocks and currencies (since 10 Dec 2026)
+
+The cloud bot also tests **SPY** (S&P 500 ETF), **QQQ** (Nasdaq 100 ETF), **NVDA** (Nvidia), **AAPL** (Apple), **EUR/USD** and **GBP/USD** with fake money (`stocks.py`, prices from Yahoo Finance's public chart data, no key). Only the slow strategies run there: buy and hold, MA 50/200, hold with a 10% safety net, a long trend (above its last-168-hours average) and 50/50 rebalanced. Stocks pay 0.15% per trade (the euro-to-dollar fee a zero-commission broker like Trading 212 charges), currencies 0.1%. Stock markets only open on weekdays, 15:30 to 22:00 Berlin time, and currency pairs trade 24 hours Monday to Friday, so those wallets don't move at weekends.
