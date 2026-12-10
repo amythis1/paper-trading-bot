@@ -16,6 +16,7 @@ Optional repository variables:
   POLL_TIME        time of the poll, e.g. "18:00" (default), in RECAP_TZ
 """
 import argparse
+import html
 import json
 import os
 import sys
@@ -267,16 +268,23 @@ def due(now, days, at):
     return now.weekday() in days and (now.hour, now.minute) >= (int(hh), int(mm))
 
 
-def _series_post(state_key, items, days, at, render, tags):
-    """Post the next item of a series on the given weekdays after `at` (once a day)."""
+def _series_post(state_key, items, days, at, render, tags, silent=False):
+    """Post the next item of a series on the given weekdays after `at` (once a day).
+    render(i, item) returns (headline, body); both are plain text and get HTML-escaped here."""
     now = local_now()
     state = load_state()
     today = now.strftime("%Y-%m-%d")
     if state.get(f"last_{state_key}_date") == today or not due(now, days, at):
         return
     i = state.get(f"{state_key}_next", 0) % len(items)
-    text = render(i, items[i]) + f"\n\n{tags}\nNot financial advice."
-    msg = api("sendMessage", chat_id=CHANNEL_ID, text=text, disable_web_page_preview="true")
+    head, body = render(i, items[i])
+    handle = CHANNEL_URL.rsplit("/", 1)[-1]
+    text = (f"<b>{html.escape(head, quote=False)}</b>\n\n{html.escape(body, quote=False)}\n\n"
+            f"🔁 <i>Know someone learning crypto? Forward this to them.</i>\n"
+            f"📲 @{handle} · {tags}\n"
+            "Not financial advice.")
+    msg = api("sendMessage", chat_id=CHANNEL_ID, text=text, parse_mode="HTML",
+              disable_web_page_preview="true", disable_notification="true" if silent else None)
     if msg:
         print(f"{state_key} {i + 1} posted.")
         state[f"last_{state_key}_date"] = today
@@ -294,12 +302,13 @@ def maybe_lesson():
     at = os.environ.get("LESSON_TIME") or "18:00"
     days = [int(d) for d in (os.environ.get("LESSON_DAYS") or "0,2,4").split(",")]
     _series_post("lesson", LESSONS, days, at,
-                 lambda i, x: f"📚 Free crypto course · Lesson {i + 1} of {len(LESSONS)}\n{x[0]}\n\n{x[1]}",
-                 f"#CryptoLesson #LearnCrypto")
+                 lambda i, x: (f"📚 Lesson {i + 1}/{len(LESSONS)} · {x[0]}", x[1]),
+                 "#CryptoLesson")
     _series_post("coin", COIN_PROFILES, [1], at,
-                 lambda i, x: f"🪙 Coin spotlight: {x[0]}\n\n{x[1]}", "#CoinSpotlight #LearnCrypto")
+                 lambda i, x: (f"🪙 Coin spotlight · {x[0]}", x[1]), "#CoinSpotlight", silent=True)
     _series_post("myth", MYTHS, [3], at,
-                 lambda i, x: f"🧐 Myth or fact?\n\n❌ Myth: \"{x[0]}\"\n\n✅ Fact: {x[1]}", "#MythOrFact #LearnCrypto")
+                 lambda i, x: ("🧐 Myth or fact?", f"❌ Myth: \"{x[0]}\"\n\n✅ Fact: {x[1]}"),
+                 "#MythOrFact", silent=True)
 
 
 SHARE_POSTS = [
@@ -313,7 +322,9 @@ SHARE_POSTS = [
 
 def maybe_share_post():
     """Every Saturday at noon, a short invite post people can forward."""
-    if not CHANNEL_ID or os.environ.get("SHARE_POSTS", "").lower() == "off":
+    # Off by default since Dec 10: subscribers already follow the channel, so the "share" ask
+    # now sits in the footer of every lesson instead. SHARE_POSTS=on brings it back.
+    if not CHANNEL_ID or os.environ.get("SHARE_POSTS", "").lower() != "on":
         return
     now = local_now()
     state = load_state()
@@ -416,7 +427,8 @@ def maybe_weekly_poll():
         return
     p = POLLS[week % len(POLLS)]
     extra = {"type": "quiz", "correct_option_id": p["a"], "explanation": p["e"]} if "a" in p else {}
-    if api("sendPoll", chat_id=CHANNEL_ID, question=p["q"], options=[{"text": o} for o in p["o"]], is_anonymous="true", **extra):
+    if api("sendPoll", chat_id=CHANNEL_ID, question=p["q"], options=[{"text": o} for o in p["o"]], is_anonymous="true",
+           disable_notification="true", **extra):
         print("Weekly poll posted.")
         state["last_poll_week"] = week_id
         os.makedirs(os.path.dirname(STATE), exist_ok=True)
