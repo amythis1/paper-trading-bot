@@ -383,6 +383,21 @@ def maybe_lock_group():
         print("Could not lock the discussion group: the assistant needs admin rights there (Ban users).")
 
 
+def record_members():
+    """Save the channel's subscriber count (a number only) once an hour, to track growth."""
+    state = load_state()
+    hour = local_now().strftime("%Y-%m-%d %H:00")
+    if not CHANNEL_ID or state.get("members_at") == hour:
+        return
+    n = api("getChatMemberCount", chat_id=CHANNEL_ID)
+    if isinstance(n, int):
+        print(f"Channel subscribers: {n}")
+        history = state.setdefault("members_daily", {})
+        history[hour[:10]] = n
+        state.update(members=n, members_at=hour)
+        save_state(state)
+
+
 def maybe_weekly_poll():
     if not CHANNEL_ID or os.environ.get("COMMUNITY_POLLS", "").lower() == "off":
         return
@@ -415,7 +430,7 @@ def listen(seconds):
     if not TOKEN:
         time.sleep(max(0, end - time.time()))
         return
-    for job in (maybe_lock_group, maybe_update_welcome, maybe_weekly_poll, maybe_lesson, maybe_share_post, maybe_channel_description):
+    for job in (record_members, maybe_lock_group, maybe_update_welcome, maybe_weekly_poll, maybe_lesson, maybe_share_post, maybe_channel_description):
         try:
             job()
         except Exception as e:
