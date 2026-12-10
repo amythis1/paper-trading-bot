@@ -206,7 +206,7 @@ POLLS = [
 def send_poll(token, chat_id, when):
     """One question a day for followers, rotating through POLLS."""
     q, options = POLLS[when.toordinal() % len(POLLS)]
-    data = json.dumps({"chat_id": chat_id, "question": q, "is_anonymous": True,
+    data = json.dumps({"chat_id": chat_id, "question": q, "is_anonymous": True, "disable_notification": True,
                        "options": [{"text": o} for o in options]}).encode()
     req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendPoll", data=data,
                                  headers={"Content-Type": "application/json"})

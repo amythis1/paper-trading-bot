@@ -168,6 +168,7 @@ def send_album(token, chat_id, pngs, caption):
     media = [{"type": "photo", "media": f"attach://p{i}"} for i in range(len(pngs))]
     media[0]["caption"] = caption
     parts = [f'--{boundary}\r\nContent-Disposition: form-data; name="chat_id"\r\n\r\n{chat_id}\r\n'.encode(),
+             f'--{boundary}\r\nContent-Disposition: form-data; name="disable_notification"\r\n\r\ntrue\r\n'.encode(),
              f'--{boundary}\r\nContent-Disposition: form-data; name="media"\r\n\r\n'.encode()
              + json.dumps(media).encode() + b"\r\n"]
     for i, png in enumerate(pngs):
