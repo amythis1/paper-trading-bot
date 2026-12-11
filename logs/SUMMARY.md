@@ -14,10 +14,10 @@ Running since 2026-12-06 06:06 UTC.
 | XRP | $0.7746 | Smart DCA, buys more on dips (Revolut X fees) | $-1.79 (-0.18%) | +4.22% | 2026-12-11 13:29 |
 | SPY | $704.49 | Long trend (168-hour average) | $0.00 (+0.00%) | -0.36% | 2026-12-11 13:29 |
 | QQQ | $635.22 | Moving average 50/200 (slow) | $0.91 (+0.09%) | -0.20% | 2026-12-11 13:29 |
-| NVDA | $126.34 | Long trend (168-hour average) | $0.00 (+0.00%) | -0.34% | 2026-12-11 13:29 |
-| AAPL | $340.99 | Long trend (168-hour average) | $0.00 (+0.00%) | -0.78% | 2026-12-11 13:29 |
-| EURUSD | $1.08 | Hold with 10% safety net | $1.79 (+0.18%) | +0.18% | 2026-12-11 13:29 |
-| GBPUSD | $1.30 | Hold with 10% safety net | $1.34 (+0.13%) | +0.13% | 2026-12-11 13:29 |
+| NVDA | $126.34 | Long trend (168-hour average) | $0.00 (+0.00%) | -0.34% | 2026-12-11 13:30 |
+| AAPL | $340.99 | Long trend (168-hour average) | $0.00 (+0.00%) | -0.78% | 2026-12-11 13:30 |
+| EURUSD | $1.08 | Hold with 10% safety net | $1.90 (+0.19%) | +0.19% | 2026-12-11 13:30 |
+| GBPUSD | $1.30 | Hold with 10% safety net | $1.35 (+0.14%) | +0.14% | 2026-12-11 13:30 |
 
 ## Overall ranking (all coins, all strategies)
 
@@ -30,21 +30,21 @@ Running since 2026-12-06 06:06 UTC.
 | 5 | ETH | Breakout 24h + stop-loss (Revolut X fees) | $1,010.58 | $10.58 (+1.06%) | +0.04 pts | 2 | 100% of 1 | -4.67% |
 | 6 | ETH | Breakout 24h + stop-loss | $1,003.64 | $3.64 (+0.36%) | +1.65 pts | 4 | 50% of 2 | -4.67% |
 | 7 | BTC | Moving average 50/200 (slow) | $1,002.69 | $2.69 (+0.27%) | -5.82 pts | 50 | 24% of 25 | -7.70% |
-| 8 | EURUSD | Buy and hold (benchmark) | $1,001.79 | $1.79 (+0.18%) | - | 1 | - | -0.38% |
-| 9 | EURUSD | Hold with 10% safety net | $1,001.79 | $1.79 (+0.18%) | +0.00 pts | 1 | - | -0.38% |
-| 10 | GBPUSD | Buy and hold (benchmark) | $1,001.34 | $1.34 (+0.13%) | - | 1 | - | -0.32% |
-| 11 | GBPUSD | Hold with 10% safety net | $1,001.34 | $1.34 (+0.13%) | +0.00 pts | 1 | - | -0.32% |
-| 12 | EURUSD | Moving average 50/200 (slow) | $1,001.23 | $1.23 (+0.12%) | -0.06 pts | 4 | 50% of 2 | -0.34% |
-| 13 | QQQ | Moving average 50/200 (slow) | $1,000.91 | $0.91 (+0.09%) | +0.29 pts | 4 | 50% of 2 | -0.67% |
-| 14 | EURUSD | 50/50 rebalanced | $1,000.89 | $0.89 (+0.09%) | -0.09 pts | 1 | - | -0.19% |
-| 15 | GBPUSD | 50/50 rebalanced | $1,000.67 | $0.67 (+0.07%) | -0.07 pts | 1 | - | -0.16% |
+| 8 | EURUSD | Buy and hold (benchmark) | $1,001.90 | $1.90 (+0.19%) | - | 1 | - | -0.38% |
+| 9 | EURUSD | Hold with 10% safety net | $1,001.90 | $1.90 (+0.19%) | +0.00 pts | 1 | - | -0.38% |
+| 10 | GBPUSD | Buy and hold (benchmark) | $1,001.35 | $1.35 (+0.14%) | - | 1 | - | -0.32% |
+| 11 | GBPUSD | Hold with 10% safety net | $1,001.35 | $1.35 (+0.14%) | -0.00 pts | 1 | - | -0.32% |
+| 12 | EURUSD | Moving average 50/200 (slow) | $1,001.23 | $1.23 (+0.12%) | -0.07 pts | 4 | 50% of 2 | -0.34% |
+| 13 | EURUSD | 50/50 rebalanced | $1,000.95 | $0.95 (+0.10%) | -0.10 pts | 1 | - | -0.19% |
+| 14 | QQQ | Moving average 50/200 (slow) | $1,000.91 | $0.91 (+0.09%) | +0.29 pts | 4 | 50% of 2 | -0.67% |
+| 15 | GBPUSD | 50/50 rebalanced | $1,000.68 | $0.68 (+0.07%) | -0.07 pts | 1 | - | -0.16% |
 | 16 | ETH | Smart DCA, buys more on dips (Revolut X fees) | $1,000.41 | $0.41 (+0.04%) | +1.84 pts | 2 | - | -0.20% |
 | 17 | ETH | Daily DCA (Revolut X fees) | $1,000.19 | $0.19 (+0.02%) | -1.00 pts | 4 | - | -1.33% |
 | 18 | SPY | Long trend (168-hour average) | $1,000.00 | $0.00 (+0.00%) | +0.36 pts | 0 | - | 0.00% |
 | 19 | QQQ | Long trend (168-hour average) | $1,000.00 | $0.00 (+0.00%) | +0.20 pts | 0 | - | 0.00% |
 | 20 | NVDA | Long trend (168-hour average) | $1,000.00 | $0.00 (+0.00%) | +0.34 pts | 0 | - | 0.00% |
 | 21 | AAPL | Long trend (168-hour average) | $1,000.00 | $0.00 (+0.00%) | +0.78 pts | 0 | - | 0.00% |
-| 22 | GBPUSD | Long trend (168-hour average) | $1,000.00 | $0.00 (+0.00%) | -0.13 pts | 0 | - | 0.00% |
+| 22 | GBPUSD | Long trend (168-hour average) | $1,000.00 | $0.00 (+0.00%) | -0.14 pts | 0 | - | 0.00% |
 | 23 | GBPUSD | Moving average 50/200 (slow) | $999.64 | $-0.36 (-0.04%) | -0.17 pts | 4 | 50% of 2 | -0.36% |
 | 24 | BTC | Smart DCA, buys more on dips (Revolut X fees) | $999.61 | $-0.39 (-0.04%) | +5.79 pts | 2 | - | -0.18% |
 | 25 | QQQ | 50/50 rebalanced | $999.01 | $-0.99 (-0.10%) | +0.10 pts | 1 | - | -0.91% |
@@ -56,7 +56,7 @@ Running since 2026-12-06 06:06 UTC.
 | 31 | ETH | Daily DCA | $997.94 | $-2.06 (-0.21%) | +1.08 pts | 5 | - | -1.84% |
 | 32 | ETH | Buy the fear (Revolut X fees) | $997.78 | $-2.22 (-0.22%) | -1.24 pts | 1 | - | -7.12% |
 | 33 | SPY | Moving average 50/200 (slow) | $997.76 | $-2.24 (-0.22%) | +0.14 pts | 4 | 50% of 2 | -0.53% |
-| 34 | EURUSD | Long trend (168-hour average) | $997.61 | $-2.39 (-0.24%) | -0.42 pts | 1 | - | -0.32% |
+| 34 | EURUSD | Long trend (168-hour average) | $997.72 | $-2.28 (-0.23%) | -0.42 pts | 1 | - | -0.32% |
 | 35 | BTC | Breakout 24h + stop-loss (Revolut X fees) | $996.77 | $-3.23 (-0.32%) | +0.47 pts | 4 | 50% of 2 | -4.03% |
 | 36 | NVDA | Buy and hold (benchmark) | $996.61 | $-3.39 (-0.34%) | - | 1 | - | -3.03% |
 | 37 | NVDA | Hold with 10% safety net | $996.61 | $-3.39 (-0.34%) | +0.00 pts | 1 | - | -3.03% |
