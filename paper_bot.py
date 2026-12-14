@@ -535,7 +535,7 @@ def run_cloud(args):
                     print(f"{coin}: new strategy {key} starts now with a fake {money(args.balance)}.")
             saved.setdefault("track", {}).setdefault("started", cs.get("started", ts(time.time())))
             saved["track"].setdefault("start_price", cs.get("first_price", candles[-1][1]))
-            w = PaperWallet(args.balance, stocks.ASSETS[coin][2] if other else FEE_OVERRIDE.get(key, args.fee))
+            w = PaperWallet(args.balance, FEE_OVERRIDE.get(key, stocks.ASSETS[coin][2] if other else args.fee))
             for k in WALLET_FIELDS:
                 if k in saved.get("wallet", {}):
                     setattr(w, k, saved["wallet"][k])
