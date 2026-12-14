@@ -43,7 +43,7 @@ ASSETS = {
 # strategies that trade a lot lose to fees.
 STRATEGY_KEYS = ["buy_hold", "ma_50_200", "hold_stop", "trend_7d", "rebalance"]
 # Day-trading strategies (stocks only, in cash every night), added 14 Dec 2026.
-DAY_KEYS = ["day_orb", "day_dip", "day_trend"]
+DAY_KEYS = ["day_orb", "day_dip", "day_trend", "day_sr_bounce", "day_sr_breakout"]
 DAY_ASSETS = {"SPY", "QQQ", "NVDA", "AAPL", "MSFT", "TSLA", "AMZN", "META", "GOOGL", "GOLD"}
 FX_DAY_KEYS = ["fx_day_orb", "fx_day_dip", "fx_day_trend"]
 FX_ASSETS = {"EURUSD", "GBPUSD", "USDJPY"}

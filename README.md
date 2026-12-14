@@ -129,3 +129,9 @@ The cloud bot also tests **SPY** (S&P 500 ETF), **QQQ** (Nasdaq 100 ETF), **NVDA
 **More markets (since 14 Dec 2026):** Microsoft, Tesla, Amazon, Meta, Alphabet (Google) and gold (Kraken's PAX Gold token) join the stocks, with the same slow strategies and the three day-trading ones. USD/JPY joins EUR/USD and GBP/USD, and all three currencies get day-trading copies that trade in currency hours (07:00 to 16:00 UTC, London plus the New York overlap) and are in cash by 15:55 UTC.
 
 **Retired (14 Dec 2026):** MA 9/21, RSI buy the dip, Breakout, MA 9/21 + trailing stop, and the Kraken-fee copies of Breakout, MA trail and MA 50/200 stopped trading. They were the clear losers after 8 days (hundreds of trades, losses up to 95%). Their final values stay in `state.json` and the reports.
+
+**Support / resistance + candle patterns (since 14 Dec 2026):** the bot builds 15-minute candles from the 1-minute prices and finds support and resistance like the channel's charts (`candles.levels`). **Support bounce** buys a hammer or bullish engulfing candle at support and sells at resistance (stop 0.5% under support, or -2%); **Resistance breakout** buys a strong 15-minute close above resistance and sells back under it or 2% off its best. They run on BTC, ETH, SOL, XRP at Revolut X fees, and as day trades (US session, out by the close) on the stocks and gold.
+
+## Live adapter (dry run only, since 14 Dec 2026)
+
+`live_adapter.py` follows the strategies listed in `live_plan.json` and writes the real orders it **would** place to `logs/live_orders.csv` (pretend balance in `logs/live_dryrun.json`): crypto on Revolut X, stocks on Trading 212. It applies the go-live safety limits ($100 budget, $50 per trade, 4 trades a day, $15 daily loss stop, $75 total loss kill switch, 3% stop on day trades). It places no orders, has no API keys and talks to no exchange; real trading is not built.

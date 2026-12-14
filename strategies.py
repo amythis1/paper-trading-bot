@@ -456,3 +456,116 @@ NOT_FOR_CRYPTO |= {"day_orb", "day_dip", "day_trend", "fx_day_orb", "fx_day_dip"
 # hundreds of times, and the Kraken-fee copies the 0.8% fee wiped out). They stop
 # trading; their last values stay in state.json and the reports, frozen.
 RETIRED = {"ma_9_21", "rsi_dip", "breakout", "ma_trail", "kr_breakout", "kr_ma_trail", "kr_ma_50_200"}
+
+
+# ---------------------------------------------------------------------------
+# Support / resistance + candle patterns (added 14 Dec 2026). They build
+# 15-minute candles from the 1-minute prices, find support and resistance the
+# same way as the channel's candle charts (candles.levels: swing highs and lows,
+# merged when close together), and only look for entries when a 15-minute candle
+# has just finished. Crypto copies pay Revolut X's 0.09%; stock copies only trade
+# in the US session, max 2 entries a day, and are in cash by the close.
+# ---------------------------------------------------------------------------
+BAR = 15  # minutes per candle
+
+
+def bars_15m(closes, n=64):
+    """15-minute candles (t, open, high, low, close) from the last n*15 one-minute
+    closes, the newest ending at the current minute. t is just an index."""
+    c = closes[-n * BAR:]
+    c = c[len(c) % BAR:]
+    out = []
+    for i in range(0, len(c), BAR):
+        chunk = c[i:i + BAR]
+        out.append((i, chunk[0], max(chunk), min(chunk), chunk[-1]))
+    return out
+
+
+def hammer(b):
+    _, o, h, lo, c = b
+    body = abs(c - o)
+    rng = h - lo
+    return rng > 0 and (min(o, c) - lo) >= 2 * max(body, rng * 0.05) and (h - max(o, c)) <= max(body, rng * 0.15)
+
+
+def bullish_engulfing(prev, b):
+    return prev[4] < prev[1] and b[4] > b[1] and b[4] >= prev[1] and b[1] <= prev[4]
+
+
+def _sr(bars):
+    from candles import levels
+    sup, res = levels(bars, width=3, merge=0.003)
+    return sup[0][0], res[0][0]
+
+
+def sr_bounce(closes, ctx):
+    """Support bounce: when a 15-minute candle finishes within 0.4% of support and
+    it is a hammer or a bullish engulfing candle, buy. Sell at resistance, 0.5%
+    below support (stop), or 2% below the entry."""
+    mem, price = ctx["mem"], closes[-1]
+    if ctx["holding"]:
+        if price >= mem.get("target", 1e18) * 0.998 or price < mem.get("stop", 0) \
+                or price < ctx["entry"] * 0.98:
+            return "SELL"
+        return None
+    if ctx["t"] % (BAR * 60) != (BAR - 1) * 60 or len(closes) < 40 * BAR:
+        return None
+    bars = bars_15m(closes)
+    sup, res = _sr(bars[:-1])
+    b, prev = bars[-1], bars[-2]
+    near = b[3] <= sup * 1.004 and b[4] > sup
+    if near and (hammer(b) or bullish_engulfing(prev, b)) and res > price * 1.004:
+        mem.update(target=res, stop=sup * 0.995)
+        return "BUY"
+    return None
+
+
+def sr_breakout(closes, ctx):
+    """Resistance breakout: when a 15-minute candle closes above resistance with a
+    strong body (closing in the top 30% of its range), buy. Sell if the price falls
+    0.5% back below the broken level, or 2% below its best since buying."""
+    mem, price = ctx["mem"], closes[-1]
+    if ctx["holding"]:
+        if price < mem.get("stop", 0) or price < ctx["peak"] * 0.98:
+            return "SELL"
+        return None
+    if ctx["t"] % (BAR * 60) != (BAR - 1) * 60 or len(closes) < 40 * BAR:
+        return None
+    bars = bars_15m(closes)
+    _, res = _sr(bars[:-1])
+    _, o, h, lo, c = bars[-1]
+    strong = c > o and h > lo and (c - lo) / (h - lo) >= 0.7
+    if strong and o <= res < c:
+        mem.update(stop=res * 0.995)
+        return "BUY"
+    return None
+
+
+def _day_wrap(fn, S=US_SESSION):
+    """Stock version: same signal, but only in the session, max 2 entries a day,
+    and back in cash by the close."""
+    def wrapped(closes, ctx):
+        sec = _session(ctx)
+        if sec is None or _day_exit(ctx, sec, S):
+            return "SELL" if ctx["holding"] else None
+        if not ctx["holding"] and not _entry_ok(ctx, sec, S):
+            return None
+        sig = fn(closes, ctx)
+        if sig == "BUY":
+            ctx["mem"]["entries"] += 1
+        return sig
+    return wrapped
+
+
+STRATEGIES.update({
+    "rx_sr_bounce": ("Support bounce + candle pattern (Revolut X fees)", sr_bounce,
+                     "buys a hammer or bullish engulfing candle at support, sells at resistance or below support; 0.09% fee", "ctx"),
+    "rx_sr_breakout": ("Resistance breakout + strong candle (Revolut X fees)", sr_breakout,
+                       "buys a strong 15-minute close above resistance, sells back below it or 2% off the best; 0.09% fee", "ctx"),
+    "day_sr_bounce": ("Day trade: support bounce + candle pattern", _day_wrap(sr_bounce),
+                      "same support bounce on 15-minute candles, only in the US session, out by the close", "ctx"),
+    "day_sr_breakout": ("Day trade: resistance breakout + strong candle", _day_wrap(sr_breakout),
+                        "same resistance breakout, only in the US session, out by the close", "ctx"),
+})
+FEE_OVERRIDE.update({"rx_sr_bounce": REVOLUT_X_FEE, "rx_sr_breakout": REVOLUT_X_FEE})
+NOT_FOR_CRYPTO |= {"day_sr_bounce", "day_sr_breakout"}
