@@ -322,3 +322,119 @@ STRATEGIES.update({
                   "keeps half in the asset and half in cash, sells a bit after rises and buys a bit after drops", "ctx"),
 })
 NOT_FOR_CRYPTO = {"hold_stop", "trend_7d", "rebalance"}
+
+
+# ---------------------------------------------------------------------------
+# Day-trading strategies for stocks (added 14 Dec 2026). They only trade during
+# the regular US session (14:30 to 21:00 UTC, Monday to Friday, i.e. 15:30 to
+# 22:00 Berlin; this ignores US holidays and summer time, when it is 13:30-20:00)
+# and are always back in cash by 20:55 UTC, so they never hold overnight. Each
+# makes at most 2 entries a day to keep fees down. ctx["mem"] is their notebook
+# for the day (opening range, session average, entries).
+# ---------------------------------------------------------------------------
+OPEN_UTC, OR_END_UTC, LAST_ENTRY_UTC, FLAT_UTC = 14 * 3600 + 1800, 15 * 3600, 20 * 3600, 20 * 3600 + 3300
+MAX_ENTRIES = 2
+
+
+def _session(ctx):
+    """Seconds since midnight UTC if it is a weekday, else None. Resets the
+    day's notebook when a new day starts."""
+    t = ctx["t"]
+    if (t // 86400 + 3) % 7 >= 5:  # 1 Jan 1970 was a Thursday; 5, 6 = Sat, Sun
+        return None
+    mem = ctx["mem"]
+    day = t // 86400
+    if mem.get("day") != day:
+        mem.clear()
+        mem.update(day=day, entries=0, sum=0.0, n=0)
+    return t % 86400
+
+
+def _day_exit(ctx, sec):
+    return ctx["holding"] and not OPEN_UTC <= sec < FLAT_UTC
+
+
+def _entry_ok(ctx, sec):
+    return (not ctx["holding"] and OR_END_UTC <= sec < LAST_ENTRY_UTC
+            and ctx["mem"]["entries"] < MAX_ENTRIES)
+
+
+def _enter(ctx):
+    ctx["mem"]["entries"] += 1
+    return "BUY"
+
+
+def opening_range(closes, ctx):
+    """Opening-range breakout: notes the high and low of the first 30 minutes,
+    buys if the price breaks above that high, sells if it falls back to the
+    middle of the range, a 2% trailing stop, or the close."""
+    sec = _session(ctx)
+    if sec is None:
+        return "SELL" if ctx["holding"] else None
+    mem, price = ctx["mem"], closes[-1]
+    if OPEN_UTC <= sec < OR_END_UTC:
+        mem["hi"] = max(mem.get("hi", price), price)
+        mem["lo"] = min(mem.get("lo", price), price)
+        return None
+    if _day_exit(ctx, sec):
+        return "SELL"
+    if "hi" not in mem:
+        return None
+    if _entry_ok(ctx, sec) and price > mem["hi"]:
+        return _enter(ctx)
+    if ctx["holding"] and (price < (mem["hi"] + mem["lo"]) / 2 or price < ctx["peak"] * 0.98):
+        return "SELL"
+    return None
+
+
+def intraday_dip(closes, ctx):
+    """Intraday buy the dip: buys when the 15-minute RSI-style reading is very low
+    (under 20) during the session, sells when it recovers above 55, at a 1% loss,
+    or at the close."""
+    sec = _session(ctx)
+    if sec is None:
+        return "SELL" if ctx["holding"] else None
+    if _day_exit(ctx, sec):
+        return "SELL"
+    r = rsi(closes, 15)
+    if r is None:
+        return None
+    if _entry_ok(ctx, sec) and r < 20:
+        return _enter(ctx)
+    if ctx["holding"] and (r > 55 or closes[-1] < ctx["entry"] * 0.99):
+        return "SELL"
+    return None
+
+
+def session_trend(closes, ctx):
+    """VWAP-style trend: keeps the average price since the open (without volume,
+    since the free data has none), buys when the price is 0.2% above it after the
+    first 30 minutes, sells when it drops below it or at the close."""
+    sec = _session(ctx)
+    if sec is None:
+        return "SELL" if ctx["holding"] else None
+    mem, price = ctx["mem"], closes[-1]
+    if OPEN_UTC <= sec < FLAT_UTC:
+        mem["sum"] += price
+        mem["n"] += 1
+    if _day_exit(ctx, sec):
+        return "SELL"
+    if mem["n"] < 20:
+        return None
+    avg = mem["sum"] / mem["n"]
+    if _entry_ok(ctx, sec) and price > avg * 1.002:
+        return _enter(ctx)
+    if ctx["holding"] and price < avg:
+        return "SELL"
+    return None
+
+
+STRATEGIES.update({
+    "day_orb": ("Day trade: opening-range breakout", opening_range,
+                "buys a break above the first 30 minutes' high, out by the close, max 2 trades a day", "ctx"),
+    "day_dip": ("Day trade: intraday buy the dip", intraday_dip,
+                "buys sharp intraday drops (RSI under 20), sells on the bounce, 1% stop, out by the close", "ctx"),
+    "day_trend": ("Day trade: session-average trend (VWAP-style)", session_trend,
+                  "holds while the price is above its average since the open, out by the close", "ctx"),
+})
+NOT_FOR_CRYPTO |= {"day_orb", "day_dip", "day_trend"}

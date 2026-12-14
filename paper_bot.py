@@ -402,7 +402,8 @@ def cloud_step(key, wallet, track, closes, t, folder, hourly=None, mood=None):
         ctx = {"hourly": (hourly or []) + [price], "holding": holding, "t": t,
                "entry": track.get("entry_price", price), "peak": track.get("pos_peak", price),
                "cash": wallet.cash, "start": wallet.start, "market": mood or {},
-               "coin": wallet.btc, "price": price, "trades": wallet.trades}
+               "coin": wallet.btc, "price": price, "trades": wallet.trades,
+               "mem": track.setdefault("mem", {})}
         sig = spec[1](closes, ctx)
     else:
         sig = spec[1](closes)
@@ -490,7 +491,7 @@ def run_cloud(args):
     import stocks
     for coin in COINS + list(stocks.ASSETS):
         other = coin in stocks.ASSETS
-        keys = stocks.STRATEGY_KEYS if other else [k for k in STRATEGIES if k not in NOT_FOR_CRYPTO]
+        keys = stocks.keys_for(coin) if other else [k for k in STRATEGIES if k not in NOT_FOR_CRYPTO]
         try:
             if other:
                 candles = stocks.minute_candles(coin, 1000)

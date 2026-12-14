@@ -31,6 +31,13 @@ ASSETS = {
 # Only the slow strategies that trade rarely: the crypto test showed that
 # strategies that trade a lot lose to fees.
 STRATEGY_KEYS = ["buy_hold", "ma_50_200", "hold_stop", "trend_7d", "rebalance"]
+# Day-trading strategies (stocks only, in cash every night), added 14 Dec 2026.
+DAY_KEYS = ["day_orb", "day_dip", "day_trend"]
+DAY_ASSETS = {"SPY", "QQQ", "NVDA", "AAPL"}
+
+
+def keys_for(asset):
+    return STRATEGY_KEYS + (DAY_KEYS if asset in DAY_ASSETS else [])
 
 HOSTS = ["query1.finance.yahoo.com", "query2.finance.yahoo.com"]
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
