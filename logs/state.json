@@ -5,7 +5,7 @@
     "BTC": {
       "started": "2026-12-06 06:06",
       "first_price": 43997.88,
-      "last_t": 1797222300,
+      "last_t": 1797223260,
       "strategies": {
         "ma_9_21": {
           "wallet": {
@@ -635,7 +635,7 @@
         }
       },
       "source": "Binance (data mirror)",
-      "last_price": 47240.34,
+      "last_price": 47215.65,
       "hourly": [
         43668.17,
         42900.0,
@@ -842,7 +842,7 @@
     "ETH": {
       "started": "2026-12-06 06:06",
       "first_price": 1390.27,
-      "last_t": 1797222300,
+      "last_t": 1797223260,
       "strategies": {
         "ma_9_21": {
           "wallet": {
@@ -1478,7 +1478,7 @@
         }
       },
       "source": "Binance (data mirror)",
-      "last_price": 1469.84,
+      "last_price": 1469.85,
       "hourly": [
         1339.88,
         1320.78,
@@ -1685,7 +1685,7 @@
     "SOL": {
       "started": "2026-12-06 06:06",
       "first_price": 58.89,
-      "last_t": 1797222300,
+      "last_t": 1797223260,
       "strategies": {
         "ma_9_21": {
           "wallet": {
@@ -2052,20 +2052,22 @@
         "rx_breakout": {
           "wallet": {
             "start": 1000.0,
-            "cash": 763.4355375108444,
-            "btc": 0.0,
+            "cash": 0.0,
+            "btc": 13.178100302817633,
             "fee_rate": 0.0009,
-            "fees_paid": 122.79760305160704,
-            "trades": 156,
+            "fees_paid": 123.4846950353668,
+            "trades": 157,
             "wins": 12,
             "losses": 66,
-            "entry_cost": 765.3422373663196
+            "entry_cost": 763.4355375108444
           },
           "track": {
             "started": "2026-12-08 02:26",
             "start_price": 59.37,
             "peak": 1003.6756101474857,
-            "max_dd": -23.936027757149457
+            "max_dd": -24.057004692684835,
+            "entry_price": 57.88,
+            "pos_peak": 57.88
           }
         },
         "rx_trend_1h": {
@@ -2091,21 +2093,23 @@
         "rx_ma_trail": {
           "wallet": {
             "start": 1000.0,
-            "cash": 878.2277222291274,
-            "btc": 0.0,
+            "cash": 0.0,
+            "btc": 15.159594286094007,
             "fee_rate": 0.0009,
-            "fees_paid": 139.1334816761953,
-            "trades": 162,
+            "fees_paid": 139.9238866262015,
+            "trades": 163,
             "wins": 17,
             "losses": 64,
-            "entry_cost": 880.4202725755174
+            "entry_cost": 878.2277222291274
           },
           "track": {
             "started": "2026-12-08 02:26",
             "start_price": 59.37,
             "peak": 1020.7358993986506,
-            "max_dd": -13.961317247044958,
-            "mem": {}
+            "max_dd": -14.098158590851206,
+            "mem": {},
+            "entry_price": 57.88,
+            "pos_peak": 57.99
           }
         },
         "rx_breakout_stop": {
@@ -2317,7 +2321,7 @@
         }
       },
       "source": "Binance (data mirror)",
-      "last_price": 57.76,
+      "last_price": 57.87,
       "hourly": [
         57.25,
         56.2,
@@ -2524,7 +2528,7 @@
     "XRP": {
       "started": "2026-12-06 06:06",
       "first_price": 0.7419,
-      "last_t": 1797222300,
+      "last_t": 1797223260,
       "strategies": {
         "ma_9_21": {
           "wallet": {
@@ -2932,21 +2936,23 @@
         "rx_ma_trail": {
           "wallet": {
             "start": 1000.0,
-            "cash": 725.2488045428579,
-            "btc": 0.0,
+            "cash": 0.0,
+            "btc": 923.2875644989415,
             "fee_rate": 0.0009,
-            "fees_paid": 250.03831152695005,
-            "trades": 322,
+            "fees_paid": 250.69103545103863,
+            "trades": 323,
             "wins": 22,
             "losses": 139,
-            "entry_cost": 727.2044794559829
+            "entry_cost": 725.2488045428579
           },
           "track": {
             "started": "2026-12-08 02:26",
             "start_price": 0.7875,
             "peak": 1000.0,
-            "max_dd": -27.47511954571421,
-            "mem": {}
+            "max_dd": -27.61425494328298,
+            "mem": {},
+            "entry_price": 0.7848,
+            "pos_peak": 0.786
           }
         },
         "rx_breakout_stop": {
@@ -3165,7 +3171,7 @@
         }
       },
       "source": "Binance (data mirror)",
-      "last_price": 0.7837,
+      "last_price": 0.7844,
       "hourly": [
         0.7421,
         0.7301,
@@ -3372,7 +3378,7 @@
     "SPY": {
       "started": "2026-12-10 19:03",
       "first_price": 706.0,
-      "last_t": 1797222360,
+      "last_t": 1797223260,
       "strategies": {
         "buy_hold": {
           "wallet": {
@@ -3398,20 +3404,22 @@
         "ma_50_200": {
           "wallet": {
             "start": 1000.0,
-            "cash": 959.8003006245598,
-            "btc": 0.0,
+            "cash": 0.0,
+            "btc": 1.3498797117775971,
             "fee_rate": 0.0015,
-            "fees_paid": 41.37960950379577,
-            "trades": 28,
+            "fees_paid": 42.81930995473261,
+            "trades": 29,
             "wins": 1,
             "losses": 13,
-            "entry_cost": 963.0932142125156
+            "entry_cost": 959.8003006245598
           },
           "track": {
             "started": "2026-12-10 19:03",
             "start_price": 706.0,
             "peak": 1003.0158010610297,
-            "max_dd": -4.30855629500102
+            "max_dd": -4.496505553011653,
+            "entry_price": 709.96,
+            "pos_peak": 709.96
           }
         },
         "hold_stop": {
@@ -3806,12 +3814,12 @@
         709.61
       ],
       "source": "Kraken",
-      "last_price": 709.96
+      "last_price": 709.63
     },
     "QQQ": {
       "started": "2026-12-10 19:03",
       "first_price": 635.52,
-      "last_t": 1797222360,
+      "last_t": 1797223260,
       "strategies": {
         "buy_hold": {
           "wallet": {
@@ -4247,12 +4255,12 @@
         642.9
       ],
       "source": "Kraken",
-      "last_price": 643.01
+      "last_price": 642.49
     },
     "NVDA": {
       "started": "2026-12-10 19:03",
       "first_price": 126.58,
-      "last_t": 1797222360,
+      "last_t": 1797223260,
       "strategies": {
         "buy_hold": {
           "wallet": {
@@ -4291,7 +4299,7 @@
             "started": "2026-12-10 19:03",
             "start_price": 126.58,
             "peak": 1000.0,
-            "max_dd": -8.399384333983406,
+            "max_dd": -8.549842912707406,
             "entry_price": 128.01,
             "pos_peak": 128.01
           }
@@ -4688,12 +4696,12 @@
         127.89
       ],
       "source": "Kraken",
-      "last_price": 127.85
+      "last_price": 127.64
     },
     "AAPL": {
       "started": "2026-12-10 19:03",
       "first_price": 343.14,
-      "last_t": 1797222360,
+      "last_t": 1797223260,
       "strategies": {
         "buy_hold": {
           "wallet": {
@@ -5132,7 +5140,7 @@
     "EURUSD": {
       "started": "2026-12-10 19:03",
       "first_price": 1.07812,
-      "last_t": 1797222360,
+      "last_t": 1797223260,
       "strategies": {
         "buy_hold": {
           "wallet": {
@@ -5520,12 +5528,12 @@
         1.07832
       ],
       "source": "Kraken",
-      "last_price": 1.07867
+      "last_price": 1.07851
     },
     "GBPUSD": {
       "started": "2026-12-10 19:03",
       "first_price": 1.29229,
-      "last_t": 1797222360,
+      "last_t": 1797223260,
       "strategies": {
         "buy_hold": {
           "wallet": {
@@ -5911,12 +5919,12 @@
         1.29138
       ],
       "source": "Kraken",
-      "last_price": 1.29172
+      "last_price": 1.29159
     },
     "MSFT": {
       "started": "2026-12-14 03:26",
       "first_price": 441.93,
-      "last_t": 1797222360,
+      "last_t": 1797223260,
       "strategies": {
         "buy_hold": {
           "wallet": {
@@ -6355,7 +6363,7 @@
     "TSLA": {
       "started": "2026-12-14 03:26",
       "first_price": 353.53,
-      "last_t": 1797222360,
+      "last_t": 1797223260,
       "strategies": {
         "buy_hold": {
           "wallet": {
@@ -6375,7 +6383,7 @@
             "entry_price": 353.15,
             "pos_peak": 353.15,
             "peak": 1003.730709330313,
-            "max_dd": -0.2450704225352096
+            "max_dd": -0.3323943661971862
           }
         },
         "ma_50_200": {
@@ -6416,7 +6424,7 @@
             "entry_price": 353.15,
             "pos_peak": 355.0,
             "peak": 1003.730709330313,
-            "max_dd": -0.2450704225352096
+            "max_dd": -0.3323943661971862
           }
         },
         "trend_7d": {
@@ -6456,7 +6464,7 @@
             "start_price": 353.53,
             "mem": {},
             "peak": 1001.8653546651565,
-            "max_dd": -0.12276335732228638,
+            "max_dd": -0.16650662257504667,
             "pos_peak": 355.0
           }
         },
@@ -6789,12 +6797,12 @@
         354.41
       ],
       "source": "Kraken",
-      "last_price": 354.13
+      "last_price": 353.82
     },
     "AMZN": {
       "started": "2026-12-14 03:26",
       "first_price": 253.57,
-      "last_t": 1797222360,
+      "last_t": 1797223260,
       "strategies": {
         "buy_hold": {
           "wallet": {
@@ -7235,7 +7243,7 @@
     "META": {
       "started": "2026-12-14 03:26",
       "first_price": 689.57,
-      "last_t": 1797222360,
+      "last_t": 1797223260,
       "strategies": {
         "buy_hold": {
           "wallet": {
@@ -7254,27 +7262,29 @@
             "start_price": 689.57,
             "entry_price": 689.57,
             "pos_peak": 689.57,
-            "peak": 1000.0,
+            "peak": 1001.9462491117653,
             "max_dd": -0.14999999999999458
           }
         },
         "ma_50_200": {
           "wallet": {
             "start": 1000.0,
-            "cash": 1000.0,
-            "btc": 0.0,
+            "cash": 0.0,
+            "btc": 1.4430233398366934,
             "fee_rate": 0.0015,
-            "fees_paid": 0.0,
-            "trades": 0,
+            "fees_paid": 1.5,
+            "trades": 1,
             "wins": 0,
             "losses": 0,
-            "entry_cost": 0.0
+            "entry_cost": 1000.0
           },
           "track": {
             "started": "2026-12-14 03:26",
             "start_price": 689.57,
             "peak": 1000.0,
-            "max_dd": 0.0
+            "max_dd": -0.14999999999998348,
+            "entry_price": 691.95,
+            "pos_peak": 691.95
           }
         },
         "hold_stop": {
@@ -7294,8 +7304,8 @@
             "start_price": 689.57,
             "mem": {},
             "entry_price": 689.57,
-            "pos_peak": 689.57,
-            "peak": 1000.0,
+            "pos_peak": 691.95,
+            "peak": 1001.9462491117653,
             "max_dd": -0.14999999999999458
           }
         },
@@ -7316,8 +7326,8 @@
             "start_price": 689.57,
             "mem": {},
             "entry_price": 689.57,
-            "pos_peak": 689.57,
-            "peak": 1000.0,
+            "pos_peak": 691.95,
+            "peak": 1001.9462491117653,
             "max_dd": -0.14999999999999458
           }
         },
@@ -7337,9 +7347,9 @@
             "started": "2026-12-14 03:26",
             "start_price": 689.57,
             "mem": {},
-            "peak": 1000.0,
+            "peak": 1000.9731245558826,
             "max_dd": -0.07500000000000284,
-            "pos_peak": 689.57
+            "pos_peak": 691.95
           }
         },
         "day_orb": {
@@ -7671,12 +7681,12 @@
         689.57
       ],
       "source": "Kraken",
-      "last_price": 689.57
+      "last_price": 691.95
     },
     "GOOGL": {
       "started": "2026-12-14 03:26",
       "first_price": 270.66,
-      "last_t": 1797222360,
+      "last_t": 1797223260,
       "strategies": {
         "buy_hold": {
           "wallet": {
@@ -7702,20 +7712,22 @@
         "ma_50_200": {
           "wallet": {
             "start": 1000.0,
-            "cash": 1000.0,
-            "btc": 0.0,
+            "cash": 0.0,
+            "btc": 3.6864062615373254,
             "fee_rate": 0.0015,
-            "fees_paid": 0.0,
-            "trades": 0,
+            "fees_paid": 1.5,
+            "trades": 1,
             "wins": 0,
             "losses": 0,
-            "entry_cost": 0.0
+            "entry_cost": 1000.0
           },
           "track": {
             "started": "2026-12-14 03:26",
             "start_price": 270.66,
             "peak": 1000.0,
-            "max_dd": 0.0
+            "max_dd": -0.14999999999999458,
+            "entry_price": 270.86,
+            "pos_peak": 270.86
           }
         },
         "hold_stop": {
@@ -8110,12 +8122,12 @@
         270.66
       ],
       "source": "Kraken",
-      "last_price": 270.84
+      "last_price": 270.86
     },
     "USDJPY": {
       "started": "2026-12-14 03:26",
       "first_price": 162.096,
-      "last_t": 1797222360,
+      "last_t": 1797223260,
       "strategies": {
         "buy_hold": {
           "wallet": {
@@ -8506,7 +8518,7 @@
     "GOLD": {
       "started": "2026-12-14 03:26",
       "first_price": 3688.96,
-      "last_t": 1797222360,
+      "last_t": 1797223260,
       "strategies": {
         "buy_hold": {
           "wallet": {
@@ -8940,15 +8952,15 @@
         3683.07
       ],
       "source": "Kraken",
-      "last_price": 3679.82
+      "last_price": 3683.14
     }
   },
   "market": {
-    "mcap_24h": -5.134381836568299,
-    "btc_dominance": 54.992711931403306,
+    "mcap_24h": -5.201715628039282,
+    "btc_dominance": 54.96399564541563,
     "fear_greed": 6,
     "fear_greed_label": "Extreme Fear",
-    "time": "2026-12-14 04:26"
+    "time": "2026-12-14 04:42"
   },
   "last_recap_total": 120434.91,
   "last_recap_n": 136,
