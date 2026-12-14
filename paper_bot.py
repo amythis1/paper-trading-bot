@@ -441,7 +441,11 @@ def cloud_step(key, wallet, track, closes, t, folder, hourly=None, mood=None):
                     [ts(t), f"{price:.2f}", "BTC" if wallet.btc > 0 else "cash",
                      f"{eq:.4f}", f"{pnl:.4f}", f"{pct:.4f}"])
     if action:
-        return {"key": key, "action": action, "price": price, "profit": profit, "time": t}
+        ev = {"key": key, "action": action, "price": price, "profit": profit, "time": t}
+        if isinstance(sig, tuple):  # a partial buy or sell: how much of the fake $1,000
+            ev["usd"] = sig[1] if sig[0] == "BUY_USD" else sig[1] * price
+            ev["partial"] = True
+        return ev
     return None
 
 
@@ -555,6 +559,11 @@ def run_cloud(args):
         state["coins"][coin] = cs
         results[coin] = (ranking_rows(wallets, tracks, closes[-1]), cs)
     write_summary(args, state, results, problems)
+    try:  # dry run only: logs the real orders the bot WOULD place, places none
+        import live_adapter
+        live_adapter.process(events, {c: cs["last_price"] for c, (_, cs) in results.items()}, args.logs)
+    except Exception as e:
+        print(f"Live adapter (dry run) problem: {e}")
     import telegram_alerts
     if telegram_alerts.enabled():
         telegram_alerts.trade_alert(events)

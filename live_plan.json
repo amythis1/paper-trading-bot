@@ -1,0 +1,21 @@
+{
+  "_note": "Which fake-money strategies the bot would copy with real money, and where. DRY RUN ONLY: live_adapter.py logs the orders it would place and places none. The picks below are placeholders until the 2-week test ends (~20 Dec 2026); they will be replaced by the winners.",
+  "mode": "dry_run",
+  "budget_usd": 100,
+  "limits": {
+    "max_per_trade_usd": 50,
+    "max_trades_per_day": 4,
+    "max_daily_loss_usd": 15,
+    "max_total_loss_usd": 75,
+    "stop_loss_pct": 3
+  },
+  "venues": {
+    "revolut_x": {"what": "crypto", "fee": 0.0009, "api": "POST /api/1.0/orders, Ed25519-signed, trade-only key (cannot withdraw)"},
+    "trading212": {"what": "stocks and ETFs", "fee": 0.0015, "api": "POST /api/v0/equity/orders/market (only market orders for real money), API key"}
+  },
+  "follow": [
+    {"asset": "BTC", "strategy": "rx_smart_dca", "venue": "revolut_x", "symbol": "BTC-USD", "style": "long-term", "allocation_usd": 30},
+    {"asset": "QQQ", "strategy": "day_orb", "venue": "trading212", "symbol": "QQQ_US_EQ", "style": "day trade", "allocation_usd": 35},
+    {"asset": "NVDA", "strategy": "day_trend", "venue": "trading212", "symbol": "NVDA_US_EQ", "style": "day trade", "allocation_usd": 35}
+  ]
+}
