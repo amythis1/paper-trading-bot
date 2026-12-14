@@ -16,7 +16,10 @@ import urllib.request
 
 # Kraken pair and whether it is an xStock (needs asset_class=tokenized_asset)
 KRAKEN = {"SPY": ("SPYxUSD", True), "QQQ": ("QQQxUSD", True), "NVDA": ("NVDAxUSD", True),
-          "AAPL": ("AAPLxUSD", True), "EURUSD": ("EURUSD", False), "GBPUSD": ("GBPUSD", False)}
+          "AAPL": ("AAPLxUSD", True), "EURUSD": ("EURUSD", False), "GBPUSD": ("GBPUSD", False),
+          "MSFT": ("MSFTxUSD", True), "TSLA": ("TSLAxUSD", True), "AMZN": ("AMZNxUSD", True),
+          "META": ("METAxUSD", True), "GOOGL": ("GOOGLxUSD", True), "USDJPY": ("USDJPY", False),
+          "GOLD": ("PAXGUSD", False)}
 
 # name in reports: (Yahoo symbol, description, fee per trade)
 ASSETS = {
@@ -26,6 +29,14 @@ ASSETS = {
     "AAPL": ("AAPL", "Apple", 0.0015),
     "EURUSD": ("EURUSD=X", "Euro vs US dollar", 0.001),
     "GBPUSD": ("GBPUSD=X", "British pound vs US dollar", 0.001),
+    # added 14 Dec 2026
+    "MSFT": ("MSFT", "Microsoft", 0.0015),
+    "TSLA": ("TSLA", "Tesla", 0.0015),
+    "AMZN": ("AMZN", "Amazon", 0.0015),
+    "META": ("META", "Meta (Facebook, Instagram)", 0.0015),
+    "GOOGL": ("GOOGL", "Alphabet (Google)", 0.0015),
+    "USDJPY": ("JPY=X", "US dollar vs Japanese yen", 0.001),
+    "GOLD": ("GC=F", "Gold (Kraken's PAX Gold token, 1 token = 1 ounce)", 0.0015),
 }
 
 # Only the slow strategies that trade rarely: the crypto test showed that
@@ -33,10 +44,14 @@ ASSETS = {
 STRATEGY_KEYS = ["buy_hold", "ma_50_200", "hold_stop", "trend_7d", "rebalance"]
 # Day-trading strategies (stocks only, in cash every night), added 14 Dec 2026.
 DAY_KEYS = ["day_orb", "day_dip", "day_trend"]
-DAY_ASSETS = {"SPY", "QQQ", "NVDA", "AAPL"}
+DAY_ASSETS = {"SPY", "QQQ", "NVDA", "AAPL", "MSFT", "TSLA", "AMZN", "META", "GOOGL", "GOLD"}
+FX_DAY_KEYS = ["fx_day_orb", "fx_day_dip", "fx_day_trend"]
+FX_ASSETS = {"EURUSD", "GBPUSD", "USDJPY"}
 
 
 def keys_for(asset):
+    if asset in FX_ASSETS:
+        return STRATEGY_KEYS + FX_DAY_KEYS
     return STRATEGY_KEYS + (DAY_KEYS if asset in DAY_ASSETS else [])
 
 HOSTS = ["query1.finance.yahoo.com", "query2.finance.yahoo.com"]

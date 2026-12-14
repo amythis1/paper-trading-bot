@@ -370,7 +370,7 @@ def run_live(args):
 # processes every 1-minute candle it hasn't seen yet, so the results are the
 # same as checking every single minute.
 # ---------------------------------------------------------------------------
-from strategies import STRATEGIES, FEE_OVERRIDE, NOT_FOR_CRYPTO  # noqa: E402
+from strategies import STRATEGIES, FEE_OVERRIDE, NOT_FOR_CRYPTO, RETIRED  # noqa: E402
 
 WALLET_FIELDS = ["start", "cash", "btc", "fee_rate", "fees_paid", "trades",
                  "wins", "losses", "entry_cost"]
@@ -491,7 +491,7 @@ def run_cloud(args):
     import stocks
     for coin in COINS + list(stocks.ASSETS):
         other = coin in stocks.ASSETS
-        keys = stocks.keys_for(coin) if other else [k for k in STRATEGIES if k not in NOT_FOR_CRYPTO]
+        keys = stocks.keys_for(coin) if other else [k for k in STRATEGIES if k not in NOT_FOR_CRYPTO | RETIRED]
         try:
             if other:
                 candles = stocks.minute_candles(coin, 1000)
@@ -549,8 +549,9 @@ def run_cloud(args):
                     cs["hourly"] = (cs["hourly"] + [c])[-200:]
         print(f"{coin}: processed {new} new one-minute candles from {source}.")
         cs.update(last_t=last_t, source=source, last_price=closes[-1])
-        cs["strategies"] = {k: {"wallet": {f: getattr(w, f) for f in WALLET_FIELDS},
-                                "track": tracks[k]} for k, w in wallets.items()}
+        frozen = {k: v for k, v in cs["strategies"].items() if k in RETIRED}
+        cs["strategies"] = dict(frozen, **{k: {"wallet": {f: getattr(w, f) for f in WALLET_FIELDS},
+                                               "track": tracks[k]} for k, w in wallets.items()})
         state["coins"][coin] = cs
         results[coin] = (ranking_rows(wallets, tracks, closes[-1]), cs)
     write_summary(args, state, results, problems)

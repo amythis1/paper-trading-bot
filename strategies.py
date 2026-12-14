@@ -332,7 +332,10 @@ NOT_FOR_CRYPTO = {"hold_stop", "trend_7d", "rebalance"}
 # makes at most 2 entries a day to keep fees down. ctx["mem"] is their notebook
 # for the day (opening range, session average, entries).
 # ---------------------------------------------------------------------------
-OPEN_UTC, OR_END_UTC, LAST_ENTRY_UTC, FLAT_UTC = 14 * 3600 + 1800, 15 * 3600, 20 * 3600, 20 * 3600 + 3300
+US_SESSION = {"open": 14 * 3600 + 1800, "or_end": 15 * 3600, "last_entry": 20 * 3600, "flat": 20 * 3600 + 3300}
+# Currencies trade 24 hours on weekdays; their busiest hours are London plus the
+# New York overlap, so their day-trading copies use 07:00 to 16:00 UTC.
+FX_SESSION = {"open": 7 * 3600, "or_end": 7 * 3600 + 1800, "last_entry": 15 * 3600, "flat": 15 * 3600 + 3300}
 MAX_ENTRIES = 2
 
 
@@ -350,12 +353,12 @@ def _session(ctx):
     return t % 86400
 
 
-def _day_exit(ctx, sec):
-    return ctx["holding"] and not OPEN_UTC <= sec < FLAT_UTC
+def _day_exit(ctx, sec, S):
+    return ctx["holding"] and not S["open"] <= sec < S["flat"]
 
 
-def _entry_ok(ctx, sec):
-    return (not ctx["holding"] and OR_END_UTC <= sec < LAST_ENTRY_UTC
+def _entry_ok(ctx, sec, S):
+    return (not ctx["holding"] and S["or_end"] <= sec < S["last_entry"]
             and ctx["mem"]["entries"] < MAX_ENTRIES)
 
 
@@ -364,7 +367,7 @@ def _enter(ctx):
     return "BUY"
 
 
-def opening_range(closes, ctx):
+def opening_range(closes, ctx, S=US_SESSION):
     """Opening-range breakout: notes the high and low of the first 30 minutes,
     buys if the price breaks above that high, sells if it falls back to the
     middle of the range, a 2% trailing stop, or the close."""
@@ -372,41 +375,41 @@ def opening_range(closes, ctx):
     if sec is None:
         return "SELL" if ctx["holding"] else None
     mem, price = ctx["mem"], closes[-1]
-    if OPEN_UTC <= sec < OR_END_UTC:
+    if S["open"] <= sec < S["or_end"]:
         mem["hi"] = max(mem.get("hi", price), price)
         mem["lo"] = min(mem.get("lo", price), price)
         return None
-    if _day_exit(ctx, sec):
+    if _day_exit(ctx, sec, S):
         return "SELL"
     if "hi" not in mem:
         return None
-    if _entry_ok(ctx, sec) and price > mem["hi"]:
+    if _entry_ok(ctx, sec, S) and price > mem["hi"]:
         return _enter(ctx)
     if ctx["holding"] and (price < (mem["hi"] + mem["lo"]) / 2 or price < ctx["peak"] * 0.98):
         return "SELL"
     return None
 
 
-def intraday_dip(closes, ctx):
+def intraday_dip(closes, ctx, S=US_SESSION):
     """Intraday buy the dip: buys when the 15-minute RSI-style reading is very low
     (under 20) during the session, sells when it recovers above 55, at a 1% loss,
     or at the close."""
     sec = _session(ctx)
     if sec is None:
         return "SELL" if ctx["holding"] else None
-    if _day_exit(ctx, sec):
+    if _day_exit(ctx, sec, S):
         return "SELL"
     r = rsi(closes, 15)
     if r is None:
         return None
-    if _entry_ok(ctx, sec) and r < 20:
+    if _entry_ok(ctx, sec, S) and r < 20:
         return _enter(ctx)
     if ctx["holding"] and (r > 55 or closes[-1] < ctx["entry"] * 0.99):
         return "SELL"
     return None
 
 
-def session_trend(closes, ctx):
+def session_trend(closes, ctx, S=US_SESSION):
     """VWAP-style trend: keeps the average price since the open (without volume,
     since the free data has none), buys when the price is 0.2% above it after the
     first 30 minutes, sells when it drops below it or at the close."""
@@ -414,15 +417,15 @@ def session_trend(closes, ctx):
     if sec is None:
         return "SELL" if ctx["holding"] else None
     mem, price = ctx["mem"], closes[-1]
-    if OPEN_UTC <= sec < FLAT_UTC:
+    if S["open"] <= sec < S["flat"]:
         mem["sum"] += price
         mem["n"] += 1
-    if _day_exit(ctx, sec):
+    if _day_exit(ctx, sec, S):
         return "SELL"
     if mem["n"] < 20:
         return None
     avg = mem["sum"] / mem["n"]
-    if _entry_ok(ctx, sec) and price > avg * 1.002:
+    if _entry_ok(ctx, sec, S) and price > avg * 1.002:
         return _enter(ctx)
     if ctx["holding"] and price < avg:
         return "SELL"
@@ -436,5 +439,20 @@ STRATEGIES.update({
                 "buys sharp intraday drops (RSI under 20), sells on the bounce, 1% stop, out by the close", "ctx"),
     "day_trend": ("Day trade: session-average trend (VWAP-style)", session_trend,
                   "holds while the price is above its average since the open, out by the close", "ctx"),
+    "fx_day_orb": ("Day trade (FX hours): opening-range breakout",
+                   lambda c, x: opening_range(c, x, FX_SESSION),
+                   "same, in currency hours 07:00-16:00 UTC", "ctx"),
+    "fx_day_dip": ("Day trade (FX hours): intraday buy the dip",
+                   lambda c, x: intraday_dip(c, x, FX_SESSION),
+                   "same, in currency hours 07:00-16:00 UTC", "ctx"),
+    "fx_day_trend": ("Day trade (FX hours): session-average trend",
+                     lambda c, x: session_trend(c, x, FX_SESSION),
+                     "same, in currency hours 07:00-16:00 UTC", "ctx"),
 })
-NOT_FOR_CRYPTO |= {"day_orb", "day_dip", "day_trend"}
+NOT_FOR_CRYPTO |= {"day_orb", "day_dip", "day_trend", "fx_day_orb", "fx_day_dip", "fx_day_trend"}
+
+
+# Retired 14 Dec 2026: clear losers after 8 days (fast strategies that traded
+# hundreds of times, and the Kraken-fee copies the 0.8% fee wiped out). They stop
+# trading; their last values stay in state.json and the reports, frozen.
+RETIRED = {"ma_9_21", "rsi_dip", "breakout", "ma_trail", "kr_breakout", "kr_ma_trail", "kr_ma_50_200"}
