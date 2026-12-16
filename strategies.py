@@ -455,7 +455,8 @@ NOT_FOR_CRYPTO |= {"day_orb", "day_dip", "day_trend", "fx_day_orb", "fx_day_dip"
 # Retired 14 Dec 2026: clear losers after 8 days (fast strategies that traded
 # hundreds of times, and the Kraken-fee copies the 0.8% fee wiped out). They stop
 # trading; their last values stay in state.json and the reports, frozen.
-RETIRED = {"ma_9_21", "rsi_dip", "breakout", "ma_trail", "kr_breakout", "kr_ma_trail", "kr_ma_50_200"}
+RETIRED = {"ma_9_21", "rsi_dip", "breakout", "ma_trail", "kr_breakout", "kr_ma_trail", "kr_ma_50_200",
+           "rx_breakout", "rx_ma_trail"}  # the last two retired 16 Dec 2026 (-30% each)
 
 
 # ---------------------------------------------------------------------------
