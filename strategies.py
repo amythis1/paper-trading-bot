@@ -570,3 +570,22 @@ STRATEGIES.update({
 })
 FEE_OVERRIDE.update({"rx_sr_bounce": REVOLUT_X_FEE, "rx_sr_breakout": REVOLUT_X_FEE})
 NOT_FOR_CRYPTO |= {"day_sr_bounce", "day_sr_breakout"}
+
+
+# ---------------------------------------------------------------------------
+# Platform test for stocks (added 14 Dec 2026). The plain day_* wallets pay
+# 0.15% per trade, which is what Trading 212 costs with a euro account (0%
+# commission + 0.15% currency fee on every buy and sell) and about what
+# Interactive Brokers costs on a $250 order ($0.35 minimum = 0.14%).
+# The kx_ copies run the same day trades at Kraken xStocks cost: 0% trading
+# fee when paying with USD/USDG, plus the bid-ask gap (about 0.01% on SPY,
+# QQQ, NVDA, TSLA on 14 Dec 2026), so 0.05% per trade with room for slippage.
+# Compare each kx_ wallet with its day_ twin to see what the platform costs.
+# ---------------------------------------------------------------------------
+KRAKEN_XSTOCKS_FEE = 0.0005
+for _k in ["day_orb", "day_dip", "day_trend", "day_sr_bounce", "day_sr_breakout"]:
+    _spec = STRATEGIES[_k]
+    STRATEGIES["kx_" + _k] = (_spec[0] + " (Kraken xStocks cost)", _spec[1],
+                              _spec[2] + "; 0.05% per trade (Kraken xStocks, no fee + small spread)", *_spec[3:])
+    FEE_OVERRIDE["kx_" + _k] = KRAKEN_XSTOCKS_FEE
+    NOT_FOR_CRYPTO.add("kx_" + _k)
