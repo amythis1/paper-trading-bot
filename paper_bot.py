@@ -493,7 +493,7 @@ def run_cloud(args):
         state["market"] = dict(mood, time=ts(time.time()))
         print(f"Market mood: {mood}")
     import stocks
-    for coin in COINS + list(stocks.ASSETS):
+    for coin in COINS + [a for a in stocks.ASSETS if a not in stocks.RETIRED_ASSETS]:
         other = coin in stocks.ASSETS
         keys = stocks.keys_for(coin) if other else [k for k in STRATEGIES if k not in NOT_FOR_CRYPTO | RETIRED]
         try:
@@ -553,7 +553,7 @@ def run_cloud(args):
                     cs["hourly"] = (cs["hourly"] + [c])[-200:]
         print(f"{coin}: processed {new} new one-minute candles from {source}.")
         cs.update(last_t=last_t, source=source, last_price=closes[-1])
-        frozen = {k: v for k, v in cs["strategies"].items() if k in RETIRED}
+        frozen = {k: v for k, v in cs["strategies"].items() if k not in keys}  # retired: kept as they were
         cs["strategies"] = dict(frozen, **{k: {"wallet": {f: getattr(w, f) for f in WALLET_FIELDS},
                                                "track": tracks[k]} for k, w in wallets.items()})
         state["coins"][coin] = cs

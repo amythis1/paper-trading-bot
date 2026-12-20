@@ -49,6 +49,14 @@ FX_DAY_KEYS = ["fx_day_orb", "fx_day_dip", "fx_day_trend"]
 FX_ASSETS = {"EURUSD", "GBPUSD", "USDJPY"}
 
 
+# Retired 20 Dec 2026: Kraken's currency pairs trade too thinly, so their 1-minute
+# prices jump around and the results (e.g. USD/JPY MA 50/200 at -23% while the
+# pair moved -1%) say more about the data than the strategies. Their last
+# values stay in state.json, frozen. Stock MA 50/200 (1-minute) is retired too.
+RETIRED_ASSETS = {"EURUSD", "GBPUSD", "USDJPY"}
+STRATEGY_KEYS = [k for k in STRATEGY_KEYS if k != "ma_50_200"]
+
+
 def keys_for(asset):
     if asset in FX_ASSETS:
         return STRATEGY_KEYS + FX_DAY_KEYS
