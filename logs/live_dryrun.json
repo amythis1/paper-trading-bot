@@ -1,5 +1,5 @@
 {
-  "cash": 50.73254611647896,
+  "cash": 25.732546116478957,
   "positions": {
     "BTC": {
       "qty": 0.0005184773930627083,
@@ -12,13 +12,19 @@
       "cost": 25,
       "entry": 682.52,
       "strategy": "day_orb"
+    },
+    "NVDA": {
+      "qty": 0.17491766519515098,
+      "cost": 25,
+      "entry": 142.71,
+      "strategy": "day_trend"
     }
   },
   "day": 20811,
-  "trades_today": 3,
+  "trades_today": 4,
   "day_start_equity": 100.22095762532703,
   "halted": null,
   "halted_day": null,
-  "equity": 101.3173,
-  "updated": "2026-12-24 15:58"
+  "equity": 101.4155,
+  "updated": "2026-12-24 16:13"
 }
