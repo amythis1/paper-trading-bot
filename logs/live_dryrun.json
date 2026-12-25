@@ -1,18 +1,24 @@
 {
-  "cash": 75.84417957302725,
+  "cash": 50.84417957302725,
   "positions": {
     "BTC": {
       "qty": 0.0005184773930627083,
       "cost": 23.571428571428577,
       "entry": 45462.78948092474,
       "strategy": "rx_smart_dca"
+    },
+    "NVDA": {
+      "qty": 0.17853311400371907,
+      "cost": 25,
+      "entry": 139.82,
+      "strategy": "day_trend"
     }
   },
   "day": 20812,
-  "trades_today": 2,
+  "trades_today": 3,
   "day_start_equity": 100.95280625168203,
   "halted": null,
   "halted_day": null,
-  "equity": 101.518,
-  "updated": "2026-12-25 17:04"
+  "equity": 101.3827,
+  "updated": "2026-12-25 17:19"
 }
