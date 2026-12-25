@@ -11,17 +11,17 @@ Running since 2026-12-06 06:06 UTC.
 | BTC | $49,753.54 | Smart DCA, buys more on dips (Revolut X fees) | $85.47 (+8.55%) | +12.91% | 2026-12-25 06:24 |
 | ETH | $1,573.59 | Resistance breakout + strong candle (Revolut X fees) | $126.10 (+12.61%) | +12.88% | 2026-12-25 06:24 |
 | SOL | $61.70 | Resistance breakout + strong candle (Revolut X fees) | $100.31 (+10.03%) | +4.67% | 2026-12-25 06:24 |
-| XRP | $0.8186 | Smart DCA, buys more on dips (Revolut X fees) | $68.35 (+6.84%) | +10.14% | 2026-12-25 06:24 |
-| SPY | $739.34 | Long trend (168-hour average) | $48.24 (+4.82%) | +4.57% | 2026-12-25 06:24 |
-| QQQ | $679.42 | Hold with 10% safety net | $67.47 (+6.75%) | +6.75% | 2026-12-25 06:24 |
-| NVDA | $140.85 | Hold with 10% safety net | $111.07 (+11.11%) | +11.11% | 2026-12-25 06:24 |
-| AAPL | $344.98 | Long trend (168-hour average) | $31.17 (+3.12%) | +0.39% | 2026-12-25 06:24 |
-| MSFT | $465.67 | Long trend (168-hour average) | $57.88 (+5.79%) | +5.21% | 2026-12-25 06:24 |
-| TSLA | $392.45 | Hold with 10% safety net | $109.62 (+10.96%) | +10.96% | 2026-12-25 06:24 |
-| AMZN | $273.66 | Hold with 10% safety net | $77.61 (+7.76%) | +7.76% | 2026-12-25 06:24 |
-| META | $735.32 | Hold with 10% safety net | $64.75 (+6.47%) | +6.47% | 2026-12-25 06:24 |
-| GOOGL | $290.72 | Long trend (168-hour average) | $76.92 (+7.69%) | +7.25% | 2026-12-25 06:24 |
-| GOLD | $3,610.66 | 50/50 rebalanced | $-11.35 (-1.13%) | -2.27% | 2026-12-25 06:24 |
+| XRP | $0.8186 | Smart DCA, buys more on dips (Revolut X fees) | $68.35 (+6.84%) | +10.14% | 2026-12-25 06:25 |
+| SPY | $739.34 | Long trend (168-hour average) | $48.24 (+4.82%) | +4.57% | 2026-12-25 06:25 |
+| QQQ | $679.42 | Hold with 10% safety net | $67.47 (+6.75%) | +6.75% | 2026-12-25 06:25 |
+| NVDA | $140.85 | Hold with 10% safety net | $111.07 (+11.11%) | +11.11% | 2026-12-25 06:25 |
+| AAPL | $344.98 | Long trend (168-hour average) | $31.17 (+3.12%) | +0.39% | 2026-12-25 06:25 |
+| MSFT | $465.67 | Long trend (168-hour average) | $57.88 (+5.79%) | +5.21% | 2026-12-25 06:25 |
+| TSLA | $392.45 | Hold with 10% safety net | $109.62 (+10.96%) | +10.96% | 2026-12-25 06:25 |
+| AMZN | $273.66 | Hold with 10% safety net | $77.61 (+7.76%) | +7.76% | 2026-12-25 06:25 |
+| META | $735.32 | Hold with 10% safety net | $64.75 (+6.47%) | +6.47% | 2026-12-25 06:25 |
+| GOOGL | $290.72 | Long trend (168-hour average) | $76.92 (+7.69%) | +7.25% | 2026-12-25 06:25 |
+| GOLD | $3,610.66 | 50/50 rebalanced | $-11.35 (-1.13%) | -2.27% | 2026-12-25 06:25 |
 
 ## Overall ranking (all coins, all strategies)
 
