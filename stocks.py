@@ -47,6 +47,10 @@ DAY_KEYS = ["day_orb", "day_dip", "day_trend", "day_sr_bounce", "day_sr_breakout
 DAY_ASSETS = {"SPY", "QQQ", "NVDA", "AAPL", "MSFT", "TSLA", "AMZN", "META", "GOOGL", "GOLD"}
 FX_DAY_KEYS = ["fx_day_orb", "fx_day_dip", "fx_day_trend"]
 FX_ASSETS = {"EURUSD", "GBPUSD", "USDJPY"}
+# Platform test (14 Dec 2026): the same day trades at Kraken xStocks cost (0.05%)
+# next to the plain ones (0.15%, Trading 212 / Interactive Brokers cost).
+KX_DAY_KEYS = ["kx_" + k for k in DAY_KEYS]
+KX_DAY_ASSETS = {"SPY", "QQQ", "NVDA", "TSLA"}
 
 
 # Retired 20 Dec 2026: Kraken's currency pairs trade too thinly, so their 1-minute
@@ -60,7 +64,8 @@ STRATEGY_KEYS = [k for k in STRATEGY_KEYS if k != "ma_50_200"]
 def keys_for(asset):
     if asset in FX_ASSETS:
         return STRATEGY_KEYS + FX_DAY_KEYS
-    return STRATEGY_KEYS + (DAY_KEYS if asset in DAY_ASSETS else [])
+    keys = STRATEGY_KEYS + (DAY_KEYS if asset in DAY_ASSETS else [])
+    return keys + (KX_DAY_KEYS if asset in KX_DAY_ASSETS else [])
 
 HOSTS = ["query1.finance.yahoo.com", "query2.finance.yahoo.com"]
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
