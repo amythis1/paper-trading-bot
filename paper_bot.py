@@ -201,10 +201,10 @@ class PaperWallet:
         gross = self.btc * price
         fee = gross * self.fee_rate
         qty = self.btc
-        self.cash, self.btc = gross - fee, 0.0
+        self.cash, self.btc = self.cash + gross - fee, 0.0  # += : a wallet may hold cash too (DCA, 50/50)
         self.fees_paid += fee
         self.trades += 1
-        profit = self.cash - self.entry_cost
+        profit = gross - fee - self.entry_cost
         if profit > 0:
             self.wins += 1
         else:
@@ -466,6 +466,34 @@ def ranking_rows(wallets, tracks, price):
     return sorted(rows, key=lambda r: -r["value"])
 
 
+def retire_frozen(coin, cs, price, t, folder):
+    """Retired wallets stop trading. The first time, any coins they still hold are
+    sold at the current price (with their fee) and logged, so their final value is
+    fixed cash and pruning a loser never looks like a gain. Returns (wallets, tracks)
+    for the reports and the daily total."""
+    wallets, tracks = {}, {}
+    for key, saved in cs["strategies"].items():
+        if key not in STRATEGIES:
+            continue
+        w = PaperWallet(saved["wallet"].get("start", DEFAULT_BALANCE), saved["wallet"].get("fee_rate", FEE_RATE))
+        for f in WALLET_FIELDS:
+            if f in saved["wallet"]:
+                setattr(w, f, saved["wallet"][f])
+        tr = saved.setdefault("track", {})
+        if "retired_at" not in tr:
+            if w.btc > 0:
+                qty, fee, profit = w.sell_all(price)
+                eq = w.equity(price)
+                _append_csv(os.path.join(folder, f"trades_{key}.csv"), CLOUD_TRADE_FIELDS,
+                            [ts(t), "SELL", f"{price:.2f}", f"{qty:.8f}", f"{fee:.4f}", f"{profit:.4f}",
+                             f"{w.cash:.4f}", "0.00000000", f"{eq:.4f}", f"{eq - w.start:.4f}",
+                             f"{(eq / w.start - 1) * 100:.4f}"])
+                saved["wallet"] = {f: getattr(w, f) for f in WALLET_FIELDS}
+            tr["retired_at"] = ts(t)
+        wallets[key], tracks[key] = w, tr
+    return wallets, tracks
+
+
 COINS = ["BTC", "ETH", "SOL", "XRP"]
 
 
@@ -554,10 +582,20 @@ def run_cloud(args):
         print(f"{coin}: processed {new} new one-minute candles from {source}.")
         cs.update(last_t=last_t, source=source, last_price=closes[-1])
         frozen = {k: v for k, v in cs["strategies"].items() if k not in keys}  # retired: kept as they were
+        fw, ft = retire_frozen(coin, {"strategies": frozen}, closes[-1], last_t, folder)
         cs["strategies"] = dict(frozen, **{k: {"wallet": {f: getattr(w, f) for f in WALLET_FIELDS},
                                                "track": tracks[k]} for k, w in wallets.items()})
         state["coins"][coin] = cs
-        results[coin] = (ranking_rows(wallets, tracks, closes[-1]), cs)
+        rows = ranking_rows(wallets, tracks, closes[-1])
+        rows += [dict(r, retired=True) for r in ranking_rows(fw, ft, closes[-1])]
+        results[coin] = (sorted(rows, key=lambda r: -r["value"]), cs)
+    for coin in stocks.RETIRED_ASSETS:  # whole markets that stopped: final values still count
+        cs = state["coins"].get(coin)
+        if cs and cs.get("last_price"):
+            fw, ft = retire_frozen(coin, cs, cs["last_price"], cs["last_t"], os.path.join(args.logs, coin))
+            hold = [dict(r) for r in ranking_rows(fw, ft, cs["last_price"]) if r["key"] == "buy_hold"]
+            rows = hold + [dict(r, retired=True) for r in ranking_rows(fw, ft, cs["last_price"]) if r["key"] != "buy_hold"]
+            results[coin] = (sorted(rows, key=lambda r: -r["value"]), cs)
     write_summary(args, state, results, problems)
     try:  # dry run only: logs the real orders the bot WOULD place, places none
         import live_adapter
@@ -595,9 +633,10 @@ def write_summary(args, state, results, problems):
     overall = []
     for coin, (rows, cs) in results.items():
         hold = next(r for r in rows if r["key"] == "buy_hold")
-        best = next((r for r in rows if r["key"] != "buy_hold"), None)
-        lines.append(f"| {coin} | {_fmt_price(cs['last_price'])} | {best['name']} | "
-                     f"{money(best['pnl'])} ({best['pct']:+.2f}%) | {hold['pct']:+.2f}% | {ts(cs['last_t'])} |")
+        best = next((r for r in rows if r["key"] != "buy_hold" and not r.get("retired")), None)
+        if best is not None:
+            lines.append(f"| {coin} | {_fmt_price(cs['last_price'])} | {best['name']} | "
+                         f"{money(best['pnl'])} ({best['pct']:+.2f}%) | {hold['pct']:+.2f}% | {ts(cs['last_t'])} |")
         for r in rows:
             overall.append(dict(r, coin=coin, vs=r["pct"] - r["hold_pct"]))
     lines += ["", "## Overall ranking (all coins, all strategies)", "",
@@ -605,7 +644,7 @@ def write_summary(args, state, results, problems):
               "|---|---|---|---|---|---|---|---|---|"]
     for i, r in enumerate(sorted(overall, key=lambda r: -r["value"]), 1):
         vs = "-" if r["key"] == "buy_hold" else f"{r['vs']:+.2f} pts"
-        lines.append(f"| {i} | {r['coin']} | {r['name']} | {money(r['value'])} | {money(r['pnl'])} "
+        lines.append(f"| {i} | {r['coin']} | {r['name']}{' (retired)' if r.get('retired') else ''} | {money(r['value'])} | {money(r['pnl'])} "
                      f"({r['pct']:+.2f}%) | {vs} | {r['trades']} | {r['win']} | {r['dd']:.2f}% |")
     if problems:
         lines += ["", "**Price problems this run:** " + "; ".join(p.splitlines()[0] for p in problems)]

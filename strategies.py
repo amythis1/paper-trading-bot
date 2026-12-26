@@ -456,7 +456,10 @@ NOT_FOR_CRYPTO |= {"day_orb", "day_dip", "day_trend", "fx_day_orb", "fx_day_dip"
 # hundreds of times, and the Kraken-fee copies the 0.8% fee wiped out). They stop
 # trading; their last values stay in state.json and the reports, frozen.
 RETIRED = {"ma_9_21", "rsi_dip", "breakout", "ma_trail", "kr_breakout", "kr_ma_trail", "kr_ma_50_200",
-           "rx_breakout", "rx_ma_trail"}  # the last two retired 16 Dec 2026 (-30% each)
+           "rx_breakout", "rx_ma_trail",  # retired 16 Dec 2026 (-30% each)
+           # retired 26 Dec 2026: the last Kraken-fee trading copies (-$2,345 together)
+           # and the two weakest stock day trades (intraday dip -$490, session trend -$255)
+           "kr_trend_1h", "kr_regime_trend", "kr_breakout_stop", "kr_fear_dip", "day_dip", "day_trend"}
 
 
 # ---------------------------------------------------------------------------

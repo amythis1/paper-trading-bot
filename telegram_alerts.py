@@ -137,11 +137,14 @@ def maybe_recap(state, results, logs):
             f"{verdict} {'+' if total >= start_total else '-'}${abs(total - start_total):,.2f} "
             f"({strat_avg:+.2f}%) on the fake money in total.",
             (f"Since yesterday: {'+' if day_ch >= 0 else '-'}${abs(day_ch):,.2f}."
-             if day_ch is not None else "This is the first daily update, so no change since yesterday yet."),
+             if day_ch is not None else ("This is the first daily update, so no change since yesterday yet."
+                                         if state.get("last_recap_total") is None else
+                                         "Since yesterday: not comparable today (the set of wallets changed).")),
             f"Best: {best['coin']} {best['name']} {best['pct']:+.2f}%. Worst: {worst['coin']} {worst['name']} {worst['pct']:+.2f}%.",
             f"Simply holding the coins did {hold_avg:+.2f}% on average, so the strategies are "
             f"{'LEVEL WITH' if abs(strat_avg - hold_avg) < 0.01 else 'BEATING' if strat_avg > hold_avg else 'LOSING TO'} plain holding.",
-            f"({len(strat)} strategy wallets, each started with $1,000 of fake money.)",
+            f"({len(strat)} strategy wallets, each started with $1,000 of fake money; "
+            f"{sum(1 for r in strat if r.get('retired'))} of them are retired losers, kept at their final value.)",
         ]
         state["last_recap_total"], state["last_recap_n"] = round(total, 2), len(strat)
         mine = ([f"📊 Your daily paper-money update, {day} {now.strftime('%H:%M')} ({tz_name})", ""] + headline +

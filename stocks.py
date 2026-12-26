@@ -58,6 +58,11 @@ STRATEGY_KEYS = [k for k in STRATEGY_KEYS if k != "ma_50_200"]
 
 
 def keys_for(asset):
+    from strategies import RETIRED
+    return [k for k in _keys_for(asset) if k not in RETIRED]
+
+
+def _keys_for(asset):
     if asset in FX_ASSETS:
         return STRATEGY_KEYS + FX_DAY_KEYS
     return STRATEGY_KEYS + (DAY_KEYS if asset in DAY_ASSETS else [])
