@@ -1,18 +1,24 @@
 {
-  "cash": 75.71061157867786,
+  "cash": 45.710611578677856,
   "positions": {
     "BTC": {
       "qty": 0.0005184773930627083,
       "cost": 23.571428571428577,
       "entry": 45462.78948092474,
       "strategy": "rx_smart_dca"
+    },
+    "ETH": {
+      "qty": 0.018979743036074997,
+      "cost": 30,
+      "entry": 1579.21,
+      "strategy": "rx_sr_breakout"
     }
   },
   "day": 20813,
-  "trades_today": 0,
+  "trades_today": 1,
   "day_start_equity": 101.56055672511039,
   "halted": null,
   "halted_day": null,
-  "equity": 101.2618,
-  "updated": "2026-12-26 13:08"
+  "equity": 101.296,
+  "updated": "2026-12-26 13:23"
 }
