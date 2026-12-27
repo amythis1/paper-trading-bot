@@ -8,107 +8,107 @@ Running since 2026-12-06 06:06 UTC.
 
 | Coin | Price now | Best strategy | Its profit / loss | Buy and hold did | Last update (UTC) |
 |---|---|---|---|---|---|
-| BTC | $49,229.66 | Smart DCA, buys more on dips (Revolut X fees) | $74.04 (+7.40%) | +11.72% | 2026-12-27 01:01 |
-| ETH | $1,577.75 | Resistance breakout + strong candle (Revolut X fees) | $116.29 (+11.63%) | +13.18% | 2026-12-27 01:01 |
-| SOL | $59.75 | Resistance breakout + strong candle (Revolut X fees) | $82.58 (+8.26%) | +1.36% | 2026-12-27 01:01 |
-| XRP | $0.8009 | Smart DCA, buys more on dips (Revolut X fees) | $45.25 (+4.53%) | +7.76% | 2026-12-27 01:01 |
-| SPY | $738.67 | Long trend (168-hour average) | $47.29 (+4.73%) | +4.47% | 2026-12-27 01:01 |
-| QQQ | $677.99 | Hold with 10% safety net | $65.23 (+6.52%) | +6.52% | 2026-12-27 01:01 |
-| NVDA | $141.19 | Hold with 10% safety net | $113.75 (+11.37%) | +11.37% | 2026-12-27 01:01 |
-| AAPL | $344.05 | Long trend (168-hour average) | $28.39 (+2.84%) | +0.11% | 2026-12-27 01:01 |
-| MSFT | $465.67 | Long trend (168-hour average) | $57.88 (+5.79%) | +5.21% | 2026-12-27 01:01 |
-| TSLA | $392.20 | Hold with 10% safety net | $108.91 (+10.89%) | +10.89% | 2026-12-27 01:01 |
-| AMZN | $272.50 | Hold with 10% safety net | $73.04 (+7.30%) | +7.30% | 2026-12-27 01:01 |
-| META | $735.32 | Hold with 10% safety net | $64.75 (+6.47%) | +6.47% | 2026-12-27 01:01 |
-| GOOGL | $290.26 | Long trend (168-hour average) | $75.22 (+7.52%) | +7.08% | 2026-12-27 01:01 |
-| GOLD | $3,613.39 | 50/50 rebalanced | $-10.98 (-1.10%) | -2.20% | 2026-12-27 01:01 |
+| BTC | $49,229.38 | Smart DCA, buys more on dips (Revolut X fees) | $74.04 (+7.40%) | +11.72% | 2026-12-27 01:16 |
+| ETH | $1,577.83 | Resistance breakout + strong candle (Revolut X fees) | $116.29 (+11.63%) | +13.19% | 2026-12-27 01:16 |
+| SOL | $59.75 | Resistance breakout + strong candle (Revolut X fees) | $82.58 (+8.26%) | +1.36% | 2026-12-27 01:16 |
+| XRP | $0.8009 | Smart DCA, buys more on dips (Revolut X fees) | $45.25 (+4.53%) | +7.76% | 2026-12-27 01:16 |
+| SPY | $738.64 | Long trend (168-hour average) | $47.24 (+4.72%) | +4.47% | 2026-12-27 01:16 |
+| QQQ | $677.99 | Hold with 10% safety net | $65.23 (+6.52%) | +6.52% | 2026-12-27 01:16 |
+| NVDA | $141.04 | Hold with 10% safety net | $112.56 (+11.26%) | +11.26% | 2026-12-27 01:16 |
+| AAPL | $344.03 | Long trend (168-hour average) | $28.33 (+2.83%) | +0.11% | 2026-12-27 01:16 |
+| MSFT | $465.67 | Long trend (168-hour average) | $57.88 (+5.79%) | +5.21% | 2026-12-27 01:16 |
+| TSLA | $392.24 | Hold with 10% safety net | $109.02 (+10.90%) | +10.90% | 2026-12-27 01:16 |
+| AMZN | $272.56 | Hold with 10% safety net | $73.28 (+7.33%) | +7.33% | 2026-12-27 01:16 |
+| META | $735.32 | Hold with 10% safety net | $64.75 (+6.47%) | +6.47% | 2026-12-27 01:16 |
+| GOOGL | $290.30 | Long trend (168-hour average) | $75.36 (+7.54%) | +7.10% | 2026-12-27 01:16 |
+| GOLD | $3,613.70 | 50/50 rebalanced | $-10.94 (-1.09%) | -2.19% | 2026-12-27 01:16 |
 
 ## Overall ranking (all coins, all strategies)
 
 | Rank | Coin | Strategy | Value now | Profit / loss | vs buy and hold | Trades | Win rate | Worst drop |
 |---|---|---|---|---|---|---|---|---|
-| 1 | ETH | Buy and hold (benchmark) | $1,131.80 | $131.80 (+13.18%) | - | 1 | - | -15.19% |
-| 2 | BTC | Buy and hold (benchmark) | $1,117.18 | $117.18 (+11.72%) | - | 1 | - | -16.53% |
-| 3 | ETH | Resistance breakout + strong candle (Revolut X fees) | $1,116.29 | $116.29 (+11.63%) | +4.57 pts | 34 | 29% of 17 | -6.28% |
-| 4 | NVDA | Buy and hold (benchmark) | $1,113.75 | $113.75 (+11.37%) | - | 1 | - | -9.26% |
-| 5 | NVDA | Hold with 10% safety net | $1,113.75 | $113.75 (+11.37%) | +0.00 pts | 1 | - | -9.26% |
-| 6 | TSLA | Buy and hold (benchmark) | $1,108.91 | $108.91 (+10.89%) | - | 1 | - | -5.16% |
-| 7 | TSLA | Hold with 10% safety net | $1,108.91 | $108.91 (+10.89%) | +0.12 pts | 1 | - | -5.16% |
-| 8 | TSLA | Long trend (168-hour average) | $1,100.81 | $100.81 (+10.08%) | -0.69 pts | 1 | - | -5.16% |
-| 9 | ETH | Smart DCA, buys more on dips (Revolut X fees) | $1,087.10 | $87.10 (+8.71%) | +1.88 pts | 16 | - | -6.78% |
+| 1 | ETH | Buy and hold (benchmark) | $1,131.85 | $131.85 (+13.19%) | - | 1 | - | -15.19% |
+| 2 | BTC | Buy and hold (benchmark) | $1,117.17 | $117.17 (+11.72%) | - | 1 | - | -16.53% |
+| 3 | ETH | Resistance breakout + strong candle (Revolut X fees) | $1,116.29 | $116.29 (+11.63%) | +4.56 pts | 34 | 29% of 17 | -6.28% |
+| 4 | NVDA | Buy and hold (benchmark) | $1,112.56 | $112.56 (+11.26%) | - | 1 | - | -9.26% |
+| 5 | NVDA | Hold with 10% safety net | $1,112.56 | $112.56 (+11.26%) | +0.00 pts | 1 | - | -9.26% |
+| 6 | TSLA | Buy and hold (benchmark) | $1,109.02 | $109.02 (+10.90%) | - | 1 | - | -5.16% |
+| 7 | TSLA | Hold with 10% safety net | $1,109.02 | $109.02 (+10.90%) | +0.12 pts | 1 | - | -5.16% |
+| 8 | TSLA | Long trend (168-hour average) | $1,100.92 | $100.92 (+10.09%) | -0.69 pts | 1 | - | -5.16% |
+| 9 | ETH | Smart DCA, buys more on dips (Revolut X fees) | $1,087.16 | $87.16 (+8.72%) | +1.88 pts | 16 | - | -6.78% |
 | 10 | SOL | Resistance breakout + strong candle (Revolut X fees) | $1,082.58 | $82.58 (+8.26%) | +4.46 pts | 42 | 29% of 21 | -6.87% |
-| 11 | ETH | Daily DCA | $1,080.60 | $80.60 (+8.06%) | +0.67 pts | 14 | - | -8.53% |
-| 12 | ETH | Daily DCA (Revolut X fees) | $1,079.44 | $79.44 (+7.94%) | -1.95 pts | 14 | - | -8.28% |
+| 11 | ETH | Daily DCA | $1,080.66 | $80.66 (+8.07%) | +0.67 pts | 14 | - | -8.53% |
+| 12 | ETH | Daily DCA (Revolut X fees) | $1,079.50 | $79.50 (+7.95%) | -1.95 pts | 14 | - | -8.28% |
 | 13 | XRP | Buy and hold (benchmark) | $1,077.57 | $77.57 (+7.76%) | - | 1 | - | -13.87% |
-| 14 | GOOGL | Long trend (168-hour average) | $1,075.22 | $75.22 (+7.52%) | +0.44 pts | 1 | - | -3.22% |
+| 14 | GOOGL | Long trend (168-hour average) | $1,075.36 | $75.36 (+7.54%) | +0.44 pts | 1 | - | -3.22% |
 | 15 | BTC | Smart DCA, buys more on dips (Revolut X fees) | $1,074.04 | $74.04 (+7.40%) | +8.18 pts | 14 | - | -6.21% |
-| 16 | AMZN | Buy and hold (benchmark) | $1,073.04 | $73.04 (+7.30%) | - | 1 | - | -4.73% |
-| 17 | AMZN | Hold with 10% safety net | $1,073.04 | $73.04 (+7.30%) | +0.00 pts | 1 | - | -4.73% |
-| 18 | ETH | Daily DCA (Kraken fees) | $1,073.03 | $73.03 (+7.30%) | +1.62 pts | 14 | - | -8.57% |
-| 19 | GOOGL | Buy and hold (benchmark) | $1,070.81 | $70.81 (+7.08%) | - | 1 | - | -5.64% |
-| 20 | GOOGL | Hold with 10% safety net | $1,070.81 | $70.81 (+7.08%) | +0.00 pts | 1 | - | -5.64% |
+| 16 | AMZN | Buy and hold (benchmark) | $1,073.28 | $73.28 (+7.33%) | - | 1 | - | -4.73% |
+| 17 | AMZN | Hold with 10% safety net | $1,073.28 | $73.28 (+7.33%) | -0.00 pts | 1 | - | -4.73% |
+| 18 | ETH | Daily DCA (Kraken fees) | $1,073.08 | $73.08 (+7.31%) | +1.62 pts | 14 | - | -8.57% |
+| 19 | GOOGL | Buy and hold (benchmark) | $1,070.95 | $70.95 (+7.10%) | - | 1 | - | -5.64% |
+| 20 | GOOGL | Hold with 10% safety net | $1,070.95 | $70.95 (+7.10%) | -0.00 pts | 1 | - | -5.64% |
 | 21 | QQQ | Buy and hold (benchmark) | $1,065.23 | $65.23 (+6.52%) | - | 1 | - | -4.14% |
 | 22 | QQQ | Hold with 10% safety net | $1,065.23 | $65.23 (+6.52%) | -0.00 pts | 1 | - | -4.14% |
 | 23 | META | Buy and hold (benchmark) | $1,064.75 | $64.75 (+6.47%) | - | 1 | - | -5.60% |
 | 24 | META | Hold with 10% safety net | $1,064.75 | $64.75 (+6.47%) | +0.00 pts | 1 | - | -5.60% |
-| 25 | ETH | Weekly trend (Revolut X fees) | $1,057.99 | $57.99 (+5.80%) | -1.04 pts | 3 | 0% of 1 | -8.76% |
+| 25 | ETH | Weekly trend (Revolut X fees) | $1,058.04 | $58.04 (+5.80%) | -1.04 pts | 3 | 0% of 1 | -8.76% |
 | 26 | MSFT | Long trend (168-hour average) | $1,057.88 | $57.88 (+5.79%) | +0.57 pts | 1 | - | -2.19% |
-| 27 | NVDA | 50/50 rebalanced | $1,056.66 | $56.66 (+5.67%) | -5.71 pts | 2 | 100% of 1 | -4.73% |
-| 28 | BTC | Daily DCA (Revolut X fees) | $1,056.54 | $56.54 (+5.65%) | +1.12 pts | 14 | - | -6.86% |
-| 29 | TSLA | 50/50 rebalanced | $1,054.34 | $54.34 (+5.43%) | -5.34 pts | 2 | 100% of 1 | -2.67% |
-| 30 | BTC | Daily DCA | $1,052.99 | $52.99 (+5.30%) | +1.02 pts | 14 | - | -8.07% |
+| 27 | BTC | Daily DCA (Revolut X fees) | $1,056.54 | $56.54 (+5.65%) | +1.12 pts | 14 | - | -6.86% |
+| 28 | NVDA | 50/50 rebalanced | $1,056.10 | $56.10 (+5.61%) | -5.65 pts | 2 | 100% of 1 | -4.73% |
+| 29 | TSLA | 50/50 rebalanced | $1,054.39 | $54.39 (+5.44%) | -5.34 pts | 2 | 100% of 1 | -2.67% |
+| 30 | BTC | Daily DCA | $1,052.98 | $52.98 (+5.30%) | +1.02 pts | 14 | - | -8.07% |
 | 31 | BTC | Resistance breakout + strong candle (Revolut X fees) | $1,052.30 | $52.30 (+5.23%) | +1.48 pts | 30 | 33% of 15 | -7.07% |
 | 32 | MSFT | Buy and hold (benchmark) | $1,052.14 | $52.14 (+5.21%) | - | 1 | - | -5.19% |
 | 33 | MSFT | Hold with 10% safety net | $1,052.14 | $52.14 (+5.21%) | +0.00 pts | 1 | - | -5.19% |
-| 34 | NVDA | Long trend (168-hour average) | $1,051.90 | $51.90 (+5.19%) | -6.18 pts | 5 | 50% of 2 | -9.21% |
-| 35 | NVDA | Day trade: opening-range breakout | $1,048.58 | $48.58 (+4.86%) | -5.67 pts | 10 | 60% of 5 | -2.13% |
-| 36 | SPY | Long trend (168-hour average) | $1,047.29 | $47.29 (+4.73%) | +0.26 pts | 1 | - | -1.15% |
+| 34 | NVDA | Long trend (168-hour average) | $1,050.78 | $50.78 (+5.08%) | -6.18 pts | 5 | 50% of 2 | -9.21% |
+| 35 | NVDA | Day trade: opening-range breakout | $1,048.58 | $48.58 (+4.86%) | -5.55 pts | 10 | 60% of 5 | -2.13% |
+| 36 | SPY | Long trend (168-hour average) | $1,047.24 | $47.24 (+4.72%) | +0.26 pts | 1 | - | -1.15% |
 | 37 | BTC | Daily DCA (Kraken fees) | $1,045.61 | $45.61 (+4.56%) | +1.84 pts | 14 | - | -8.37% |
 | 38 | XRP | Smart DCA, buys more on dips (Revolut X fees) | $1,045.25 | $45.25 (+4.53%) | +5.27 pts | 13 | - | -7.56% |
-| 39 | SPY | Buy and hold (benchmark) | $1,044.71 | $44.71 (+4.47%) | - | 1 | - | -3.99% |
-| 40 | SPY | Hold with 10% safety net | $1,044.71 | $44.71 (+4.47%) | -0.00 pts | 1 | - | -3.99% |
+| 39 | SPY | Buy and hold (benchmark) | $1,044.66 | $44.66 (+4.47%) | - | 1 | - | -3.99% |
+| 40 | SPY | Hold with 10% safety net | $1,044.66 | $44.66 (+4.47%) | +0.00 pts | 1 | - | -3.99% |
 | 41 | SOL | Smart DCA, buys more on dips (Revolut X fees) | $1,044.36 | $44.36 (+4.44%) | +8.17 pts | 10 | - | -8.07% |
-| 42 | AMZN | Long trend (168-hour average) | $1,043.05 | $43.05 (+4.31%) | -3.00 pts | 3 | 0% of 1 | -4.16% |
-| 43 | ETH | Moving average 50/200 (slow) (Revolut X fees) | $1,042.16 | $42.16 (+4.22%) | -5.68 pts | 157 | 28% of 78 | -12.21% |
-| 44 | ETH | Hold with 10% safety net (Revolut X fees) | $1,037.69 | $37.69 (+3.77%) | -3.07 pts | 3 | 0% of 1 | -17.62% |
-| 45 | ETH | 50/50 coin and cash, rebalanced (Revolut X fees) | $1,036.72 | $36.72 (+3.67%) | -3.16 pts | 3 | 100% of 1 | -7.81% |
-| 46 | AMZN | 50/50 rebalanced | $1,036.52 | $36.52 (+3.65%) | -3.65 pts | 1 | - | -2.38% |
+| 42 | AMZN | Long trend (168-hour average) | $1,043.28 | $43.28 (+4.33%) | -3.00 pts | 3 | 0% of 1 | -4.16% |
+| 43 | ETH | Moving average 50/200 (slow) (Revolut X fees) | $1,042.21 | $42.21 (+4.22%) | -5.68 pts | 157 | 28% of 78 | -12.21% |
+| 44 | ETH | Hold with 10% safety net (Revolut X fees) | $1,037.74 | $37.74 (+3.77%) | -3.07 pts | 3 | 0% of 1 | -17.62% |
+| 45 | ETH | 50/50 coin and cash, rebalanced (Revolut X fees) | $1,036.75 | $36.75 (+3.67%) | -3.17 pts | 3 | 100% of 1 | -7.81% |
+| 46 | AMZN | 50/50 rebalanced | $1,036.64 | $36.64 (+3.66%) | -3.66 pts | 1 | - | -2.38% |
 | 47 | META | Long trend (168-hour average) | $1,036.46 | $36.46 (+3.65%) | -2.83 pts | 3 | 0% of 1 | -6.72% |
-| 48 | GOOGL | 50/50 rebalanced | $1,035.40 | $35.40 (+3.54%) | -3.54 pts | 1 | - | -2.84% |
+| 48 | GOOGL | 50/50 rebalanced | $1,035.48 | $35.48 (+3.55%) | -3.55 pts | 1 | - | -2.84% |
 | 49 | QQQ | 50/50 rebalanced | $1,032.61 | $32.61 (+3.26%) | -3.26 pts | 1 | - | -2.09% |
-| 50 | BTC | Breakout 24h + stop-loss (Revolut X fees) | $1,032.38 | $32.38 (+3.24%) | -1.30 pts | 20 | 60% of 10 | -5.49% |
+| 50 | BTC | Breakout 24h + stop-loss (Revolut X fees) | $1,032.38 | $32.38 (+3.24%) | -1.29 pts | 20 | 60% of 10 | -5.49% |
 | 51 | META | 50/50 rebalanced | $1,032.37 | $32.37 (+3.24%) | -3.24 pts | 1 | - | -2.80% |
 | 52 | XRP | Daily DCA (Revolut X fees) | $1,030.32 | $30.32 (+3.03%) | +1.42 pts | 14 | - | -7.86% |
 | 53 | SOL | Daily DCA (Revolut X fees) | $1,029.56 | $29.56 (+2.96%) | +2.41 pts | 14 | - | -7.82% |
-| 54 | AAPL | Long trend (168-hour average) | $1,028.39 | $28.39 (+2.84%) | +2.72 pts | 1 | - | -1.44% |
+| 54 | AAPL | Long trend (168-hour average) | $1,028.33 | $28.33 (+2.83%) | +2.72 pts | 1 | - | -1.44% |
 | 55 | XRP | Daily DCA | $1,028.23 | $28.23 (+2.82%) | -0.28 pts | 14 | - | -8.12% |
 | 56 | XRP | Resistance breakout + strong candle (Revolut X fees) | $1,026.41 | $26.41 (+2.64%) | +0.64 pts | 42 | 24% of 21 | -6.83% |
 | 57 | SOL | Daily DCA | $1,026.18 | $26.18 (+2.62%) | +5.21 pts | 14 | - | -8.07% |
 | 58 | MSFT | 50/50 rebalanced | $1,026.07 | $26.07 (+2.61%) | -2.61 pts | 1 | - | -2.60% |
 | 59 | QQQ | Long trend (168-hour average) | $1,026.03 | $26.03 (+2.60%) | -3.92 pts | 3 | 0% of 1 | -3.70% |
-| 60 | SPY | 50/50 rebalanced | $1,022.35 | $22.35 (+2.24%) | -2.24 pts | 1 | - | -2.00% |
-| 61 | ETH | Moving average 50/200 (slow) | $1,021.43 | $21.43 (+2.14%) | -11.23 pts | 173 | 30% of 86 | -13.46% |
+| 60 | SPY | 50/50 rebalanced | $1,022.33 | $22.33 (+2.23%) | -2.23 pts | 1 | - | -2.00% |
+| 61 | ETH | Moving average 50/200 (slow) | $1,021.48 | $21.48 (+2.15%) | -11.23 pts | 173 | 30% of 86 | -13.46% |
 | 62 | XRP | Daily DCA (Kraken fees) | $1,021.03 | $21.03 (+2.10%) | +0.47 pts | 14 | - | -8.17% |
 | 63 | BTC | Breakout 24h + stop-loss | $1,019.18 | $19.18 (+1.92%) | -2.36 pts | 22 | 55% of 11 | -7.25% |
 | 64 | SOL | Daily DCA (Kraken fees) | $1,018.99 | $18.99 (+1.90%) | +5.99 pts | 14 | - | -8.07% |
 | 65 | XRP | Trend follower (1-hour) | $1,018.07 | $18.07 (+1.81%) | -1.30 pts | 14 | 43% of 7 | -9.75% |
 | 66 | QQQ | Day trade: resistance breakout + strong candle | $1,016.70 | $16.70 (+1.67%) | -3.72 pts | 10 | 80% of 5 | -0.98% |
-| 67 | AMZN | Day trade: opening-range breakout | $1,014.25 | $14.25 (+1.43%) | -5.88 pts | 6 | 67% of 3 | -1.31% |
-| 68 | NVDA | Day trade: resistance breakout + strong candle | $1,013.89 | $13.89 (+1.39%) | -9.14 pts | 14 | 43% of 7 | -2.16% |
+| 67 | AMZN | Day trade: opening-range breakout | $1,014.25 | $14.25 (+1.43%) | -5.90 pts | 6 | 67% of 3 | -1.31% |
+| 68 | NVDA | Day trade: resistance breakout + strong candle | $1,013.89 | $13.89 (+1.39%) | -9.02 pts | 14 | 43% of 7 | -2.16% |
 | 69 | SOL | Buy and hold (benchmark) | $1,013.59 | $13.59 (+1.36%) | - | 1 | - | -16.12% |
 | 70 | XRP | Trend follower (1-hour) (Revolut X fees) | $1,010.99 | $10.99 (+1.10%) | -0.51 pts | 12 | 33% of 6 | -8.73% |
 | 71 | XRP | Support bounce + candle pattern (Revolut X fees) | $1,008.84 | $8.84 (+0.88%) | -1.11 pts | 60 | 67% of 30 | -5.73% |
-| 72 | AMZN | Day trade: support bounce + candle pattern | $1,008.46 | $8.46 (+0.85%) | -6.46 pts | 6 | 100% of 3 | -0.48% |
+| 72 | AMZN | Day trade: support bounce + candle pattern | $1,008.46 | $8.46 (+0.85%) | -6.48 pts | 6 | 100% of 3 | -0.48% |
 | 73 | SPY | Day trade: opening-range breakout | $1,007.56 | $7.56 (+0.76%) | -3.22 pts | 12 | 67% of 6 | -0.93% |
-| 74 | SPY | Day trade: resistance breakout + strong candle | $1,006.30 | $6.30 (+0.63%) | -3.35 pts | 10 | 60% of 5 | -0.75% |
+| 74 | SPY | Day trade: resistance breakout + strong candle | $1,006.30 | $6.30 (+0.63%) | -3.34 pts | 10 | 60% of 5 | -0.75% |
 | 75 | MSFT | Day trade: support bounce + candle pattern | $1,003.14 | $3.14 (+0.31%) | -4.90 pts | 2 | 100% of 1 | -0.15% |
 | 76 | SPY | Day trade: session-average trend (VWAP-style) (retired) | $1,002.79 | $2.79 (+0.28%) | -3.70 pts | 14 | 57% of 7 | -1.48% |
-| 77 | AAPL | Day trade: opening-range breakout | $1,002.52 | $2.52 (+0.25%) | -0.86 pts | 14 | 43% of 7 | -1.45% |
+| 77 | AAPL | Day trade: opening-range breakout | $1,002.52 | $2.52 (+0.25%) | -0.85 pts | 14 | 43% of 7 | -1.45% |
 | 78 | QQQ | Day trade: opening-range breakout | $1,002.42 | $2.42 (+0.24%) | -5.15 pts | 16 | 50% of 8 | -1.29% |
-| 79 | GOOGL | Moving average 50/200 (slow) (retired) | $1,001.24 | $1.24 (+0.12%) | -6.96 pts | 42 | 38% of 21 | -4.38% |
-| 80 | AAPL | Buy and hold (benchmark) | $1,001.15 | $1.15 (+0.11%) | - | 1 | - | -6.06% |
-| 81 | AAPL | Hold with 10% safety net | $1,001.15 | $1.15 (+0.11%) | +0.00 pts | 1 | - | -6.06% |
-| 82 | AAPL | 50/50 rebalanced | $1,000.57 | $0.57 (+0.06%) | -0.06 pts | 1 | - | -3.03% |
+| 79 | GOOGL | Moving average 50/200 (slow) (retired) | $1,001.24 | $1.24 (+0.12%) | -6.97 pts | 42 | 38% of 21 | -4.38% |
+| 80 | AAPL | Buy and hold (benchmark) | $1,001.09 | $1.09 (+0.11%) | - | 1 | - | -6.06% |
+| 81 | AAPL | Hold with 10% safety net | $1,001.09 | $1.09 (+0.11%) | +0.00 pts | 1 | - | -6.06% |
+| 82 | AAPL | 50/50 rebalanced | $1,000.54 | $0.54 (+0.05%) | -0.05 pts | 1 | - | -3.03% |
 | 83 | GBPUSD | Long trend (168-hour average) (retired) | $1,000.00 | $0.00 (+0.00%) | +1.26 pts | 0 | - | 0.00% |
 | 84 | GBPUSD | Day trade (FX hours): session-average trend (retired) | $1,000.00 | $0.00 (+0.00%) | +1.13 pts | 0 | - | 0.00% |
 | 85 | QQQ | Day trade: support bounce + candle pattern | $999.45 | $-0.55 (-0.05%) | -5.44 pts | 8 | 50% of 4 | -0.39% |
@@ -118,26 +118,26 @@ Running since 2026-12-06 06:06 UTC.
 | 89 | SOL | Breakout 24h + stop-loss (Revolut X fees) | $996.68 | $-3.32 (-0.33%) | -0.88 pts | 20 | 50% of 10 | -6.97% |
 | 90 | EURUSD | Day trade (FX hours): session-average trend (retired) | $995.77 | $-4.23 (-0.42%) | +0.75 pts | 2 | 0% of 1 | -0.42% |
 | 91 | XRP | Hold with 10% safety net (Revolut X fees) | $994.60 | $-5.40 (-0.54%) | +0.21 pts | 3 | 0% of 1 | -11.08% |
-| 92 | GOOGL | Day trade: opening-range breakout | $994.44 | $-5.56 (-0.56%) | -7.64 pts | 16 | 38% of 8 | -2.55% |
+| 92 | GOOGL | Day trade: opening-range breakout | $994.44 | $-5.56 (-0.56%) | -7.65 pts | 16 | 38% of 8 | -2.55% |
 | 93 | USDJPY | 50/50 rebalanced (retired) | $993.50 | $-6.50 (-0.65%) | +0.55 pts | 2 | 0% of 1 | -1.63% |
-| 94 | AMZN | Day trade: session-average trend (VWAP-style) (retired) | $993.40 | $-6.60 (-0.66%) | -7.96 pts | 18 | 44% of 9 | -2.15% |
+| 94 | AMZN | Day trade: session-average trend (VWAP-style) (retired) | $993.40 | $-6.60 (-0.66%) | -7.99 pts | 18 | 44% of 9 | -2.15% |
 | 95 | EURUSD | 50/50 rebalanced (retired) | $993.39 | $-6.61 (-0.66%) | +0.56 pts | 2 | 0% of 1 | -0.88% |
-| 96 | NVDA | Day trade: support bounce + candle pattern | $993.27 | $-6.73 (-0.67%) | -11.20 pts | 8 | 50% of 4 | -2.23% |
+| 96 | NVDA | Day trade: support bounce + candle pattern | $993.27 | $-6.73 (-0.67%) | -11.08 pts | 8 | 50% of 4 | -2.23% |
 | 97 | GBPUSD | 50/50 rebalanced (retired) | $993.20 | $-6.80 (-0.68%) | +0.58 pts | 2 | 0% of 1 | -0.96% |
 | 98 | EURUSD | Day trade (FX hours): opening-range breakout (retired) | $992.66 | $-7.34 (-0.73%) | +0.44 pts | 8 | 0% of 4 | -0.81% |
-| 99 | AMZN | Day trade: resistance breakout + strong candle | $992.66 | $-7.34 (-0.73%) | -8.04 pts | 10 | 20% of 5 | -1.36% |
+| 99 | AMZN | Day trade: resistance breakout + strong candle | $992.66 | $-7.34 (-0.73%) | -8.06 pts | 10 | 20% of 5 | -1.36% |
 | 100 | XRP | Trend follower + market mood filter (Revolut X fees) | $990.31 | $-9.69 (-0.97%) | -2.58 pts | 12 | 50% of 6 | -6.10% |
-| 101 | TSLA | Day trade: support bounce + candle pattern | $989.36 | $-10.64 (-1.06%) | -11.84 pts | 8 | 50% of 4 | -2.01% |
-| 102 | AAPL | Day trade: support bounce + candle pattern | $989.04 | $-10.96 (-1.10%) | -2.20 pts | 8 | 25% of 4 | -1.92% |
-| 103 | GOLD | 50/50 rebalanced | $989.02 | $-10.98 (-1.10%) | +1.10 pts | 1 | - | -2.10% |
-| 104 | SPY | Day trade: support bounce + candle pattern | $988.92 | $-11.08 (-1.11%) | -5.09 pts | 6 | 33% of 3 | -1.46% |
+| 101 | TSLA | Day trade: support bounce + candle pattern | $989.36 | $-10.64 (-1.06%) | -11.85 pts | 8 | 50% of 4 | -2.01% |
+| 102 | GOLD | 50/50 rebalanced | $989.06 | $-10.94 (-1.09%) | +1.09 pts | 1 | - | -2.10% |
+| 103 | AAPL | Day trade: support bounce + candle pattern | $989.04 | $-10.96 (-1.10%) | -2.20 pts | 8 | 25% of 4 | -1.92% |
+| 104 | SPY | Day trade: support bounce + candle pattern | $988.92 | $-11.08 (-1.11%) | -5.08 pts | 6 | 33% of 3 | -1.46% |
 | 105 | MSFT | Day trade: resistance breakout + strong candle | $988.56 | $-11.44 (-1.14%) | -6.36 pts | 8 | 25% of 4 | -1.46% |
 | 106 | MSFT | Day trade: session-average trend (VWAP-style) (retired) | $988.35 | $-11.65 (-1.17%) | -6.38 pts | 10 | 20% of 5 | -2.22% |
-| 107 | GOOGL | Day trade: session-average trend (VWAP-style) (retired) | $988.03 | $-11.97 (-1.20%) | -8.28 pts | 22 | 27% of 11 | -3.97% |
-| 108 | GOLD | Day trade: session-average trend (VWAP-style) (retired) | $987.52 | $-12.48 (-1.25%) | +0.95 pts | 18 | 33% of 9 | -1.76% |
+| 107 | GOOGL | Day trade: session-average trend (VWAP-style) (retired) | $988.03 | $-11.97 (-1.20%) | -8.29 pts | 22 | 27% of 11 | -3.97% |
+| 108 | GOLD | Day trade: session-average trend (VWAP-style) (retired) | $987.52 | $-12.48 (-1.25%) | +0.94 pts | 18 | 33% of 9 | -1.76% |
 | 109 | USDJPY | Buy and hold (benchmark) | $987.00 | $-13.00 (-1.30%) | - | 2 | 0% of 1 | -3.24% |
 | 110 | USDJPY | Hold with 10% safety net (retired) | $987.00 | $-13.00 (-1.30%) | -0.10 pts | 2 | 0% of 1 | -3.24% |
-| 111 | GOOGL | Day trade: resistance breakout + strong candle | $986.81 | $-13.19 (-1.32%) | -8.40 pts | 12 | 33% of 6 | -2.73% |
+| 111 | GOOGL | Day trade: resistance breakout + strong candle | $986.81 | $-13.19 (-1.32%) | -8.41 pts | 12 | 33% of 6 | -2.73% |
 | 112 | GOLD | Day trade: support bounce + candle pattern | $986.78 | $-13.22 (-1.32%) | +0.87 pts | 18 | 22% of 9 | -1.45% |
 | 113 | EURUSD | Buy and hold (benchmark) | $986.77 | $-13.23 (-1.32%) | - | 2 | 0% of 1 | -1.75% |
 | 114 | EURUSD | Hold with 10% safety net (retired) | $986.77 | $-13.23 (-1.32%) | -0.10 pts | 2 | 0% of 1 | -1.75% |
@@ -146,96 +146,96 @@ Running since 2026-12-06 06:06 UTC.
 | 117 | GBPUSD | Hold with 10% safety net (retired) | $986.39 | $-13.61 (-1.36%) | -0.10 pts | 2 | 0% of 1 | -1.91% |
 | 118 | GBPUSD | Day trade (FX hours): opening-range breakout (retired) | $986.15 | $-13.85 (-1.39%) | -0.26 pts | 8 | 0% of 4 | -1.39% |
 | 119 | META | Day trade: support bounce + candle pattern | $986.03 | $-13.97 (-1.40%) | -7.87 pts | 2 | 0% of 1 | -1.40% |
-| 120 | GOLD | Day trade: resistance breakout + strong candle | $985.53 | $-14.47 (-1.45%) | +0.75 pts | 6 | 0% of 3 | -1.48% |
+| 120 | GOLD | Day trade: resistance breakout + strong candle | $985.53 | $-14.47 (-1.45%) | +0.74 pts | 6 | 0% of 3 | -1.48% |
 | 121 | EURUSD | Long trend (168-hour average) (retired) | $982.65 | $-17.35 (-1.73%) | -0.51 pts | 2 | 0% of 1 | -1.75% |
 | 122 | SOL | 50/50 coin and cash, rebalanced (Revolut X fees) | $982.17 | $-17.83 (-1.78%) | +1.95 pts | 3 | 100% of 1 | -8.26% |
 | 123 | GBPUSD | Day trade (FX hours): intraday buy the dip (retired) | $981.27 | $-18.73 (-1.87%) | -0.75 pts | 20 | 0% of 10 | -1.87% |
-| 124 | GOLD | Day trade: opening-range breakout | $981.08 | $-18.92 (-1.89%) | +0.30 pts | 16 | 12% of 8 | -2.42% |
+| 124 | GOLD | Day trade: opening-range breakout | $981.08 | $-18.92 (-1.89%) | +0.29 pts | 16 | 12% of 8 | -2.42% |
 | 125 | USDJPY | Day trade (FX hours): intraday buy the dip (retired) | $980.19 | $-19.81 (-1.98%) | -0.78 pts | 20 | 0% of 10 | -1.98% |
 | 126 | EURUSD | Day trade (FX hours): intraday buy the dip (retired) | $979.58 | $-20.42 (-2.04%) | -0.87 pts | 20 | 0% of 10 | -2.04% |
-| 127 | BTC | Moving average 50/200 (slow) | $979.23 | $-20.77 (-2.08%) | -13.86 pts | 177 | 25% of 88 | -14.82% |
+| 127 | BTC | Moving average 50/200 (slow) | $979.22 | $-20.78 (-2.08%) | -13.86 pts | 177 | 25% of 88 | -14.82% |
 | 128 | SOL | Weekly trend (Revolut X fees) | $978.67 | $-21.33 (-2.13%) | +1.60 pts | 5 | 0% of 2 | -8.78% |
 | 129 | MSFT | Moving average 50/200 (slow) (retired) | $978.17 | $-21.83 (-2.18%) | -7.40 pts | 38 | 32% of 19 | -7.25% |
-| 130 | GOLD | Buy and hold (benchmark) | $978.05 | $-21.95 (-2.20%) | - | 1 | - | -4.20% |
-| 131 | GOLD | Hold with 10% safety net | $978.05 | $-21.95 (-2.20%) | +0.00 pts | 1 | - | -4.20% |
-| 132 | ETH | Breakout 24h + stop-loss | $977.94 | $-22.06 (-2.21%) | -9.60 pts | 24 | 42% of 12 | -9.78% |
-| 133 | NVDA | Day trade: intraday buy the dip (retired) | $977.85 | $-22.15 (-2.22%) | -12.74 pts | 40 | 50% of 20 | -3.00% |
+| 130 | GOLD | Buy and hold (benchmark) | $978.13 | $-21.87 (-2.19%) | - | 1 | - | -4.20% |
+| 131 | GOLD | Hold with 10% safety net | $978.13 | $-21.87 (-2.19%) | -0.00 pts | 1 | - | -4.20% |
+| 132 | ETH | Breakout 24h + stop-loss | $977.94 | $-22.06 (-2.21%) | -9.61 pts | 24 | 42% of 12 | -9.78% |
+| 133 | NVDA | Day trade: intraday buy the dip (retired) | $977.85 | $-22.15 (-2.22%) | -12.63 pts | 40 | 50% of 20 | -3.00% |
 | 134 | XRP | Breakout 24h + stop-loss (Revolut X fees) | $975.80 | $-24.20 (-2.42%) | -4.03 pts | 20 | 40% of 10 | -8.01% |
-| 135 | AAPL | Day trade: resistance breakout + strong candle | $975.72 | $-24.28 (-2.43%) | -3.54 pts | 12 | 17% of 6 | -3.05% |
-| 136 | GOOGL | Day trade: support bounce + candle pattern | $975.58 | $-24.42 (-2.44%) | -9.52 pts | 12 | 17% of 6 | -2.80% |
+| 135 | AAPL | Day trade: resistance breakout + strong candle | $975.72 | $-24.28 (-2.43%) | -3.53 pts | 12 | 17% of 6 | -3.05% |
+| 136 | GOOGL | Day trade: support bounce + candle pattern | $975.58 | $-24.42 (-2.44%) | -9.54 pts | 12 | 17% of 6 | -2.80% |
 | 137 | SOL | Breakout 24h + stop-loss | $975.53 | $-24.47 (-2.45%) | +0.15 pts | 22 | 45% of 11 | -7.04% |
-| 138 | BTC | Support bounce + candle pattern (Revolut X fees) | $975.21 | $-24.79 (-2.48%) | -6.23 pts | 51 | 64% of 25 | -5.77% |
-| 139 | ETH | Trend follower (1-hour) (Revolut X fees) | $975.02 | $-24.98 (-2.50%) | -12.39 pts | 19 | 22% of 9 | -9.67% |
+| 138 | BTC | Support bounce + candle pattern (Revolut X fees) | $975.20 | $-24.80 (-2.48%) | -6.23 pts | 51 | 64% of 25 | -5.77% |
+| 139 | ETH | Trend follower (1-hour) (Revolut X fees) | $975.07 | $-24.93 (-2.49%) | -12.39 pts | 19 | 22% of 9 | -9.67% |
 | 140 | QQQ | Day trade: session-average trend (VWAP-style) (retired) | $972.83 | $-27.17 (-2.72%) | -8.11 pts | 24 | 25% of 12 | -2.72% |
 | 141 | META | Day trade: resistance breakout + strong candle | $972.72 | $-27.28 (-2.73%) | -9.20 pts | 10 | 20% of 5 | -3.13% |
 | 142 | MSFT | Day trade: intraday buy the dip (retired) | $971.85 | $-28.15 (-2.81%) | -8.03 pts | 32 | 12% of 16 | -3.61% |
-| 143 | AAPL | Day trade: session-average trend (VWAP-style) (retired) | $971.81 | $-28.19 (-2.82%) | -3.93 pts | 26 | 15% of 13 | -2.90% |
-| 144 | BTC | Moving average 50/200 (slow) (Revolut X fees) | $971.14 | $-28.86 (-2.89%) | -7.42 pts | 161 | 26% of 80 | -13.87% |
-| 145 | SOL | Moving average 50/200 (slow) (Revolut X fees) | $971.13 | $-28.87 (-2.89%) | -3.44 pts | 167 | 31% of 83 | -15.37% |
+| 143 | AAPL | Day trade: session-average trend (VWAP-style) (retired) | $971.81 | $-28.19 (-2.82%) | -3.92 pts | 26 | 15% of 13 | -2.90% |
+| 144 | BTC | Moving average 50/200 (slow) (Revolut X fees) | $971.13 | $-28.87 (-2.89%) | -7.42 pts | 161 | 26% of 80 | -13.87% |
+| 145 | SOL | Moving average 50/200 (slow) (Revolut X fees) | $968.95 | $-31.05 (-3.10%) | -3.65 pts | 168 | 31% of 84 | -15.37% |
 | 146 | SOL | Trend follower (1-hour) (Revolut X fees) | $968.55 | $-31.45 (-3.15%) | -3.69 pts | 14 | 14% of 7 | -12.40% |
 | 147 | META | Moving average 50/200 (slow) (retired) | $968.46 | $-31.54 (-3.15%) | -9.63 pts | 44 | 36% of 22 | -7.92% |
 | 148 | MSFT | Day trade: opening-range breakout | $968.01 | $-31.99 (-3.20%) | -8.41 pts | 12 | 17% of 6 | -3.60% |
-| 149 | TSLA | Day trade: opening-range breakout | $967.19 | $-32.81 (-3.28%) | -14.05 pts | 14 | 43% of 7 | -4.70% |
+| 149 | TSLA | Day trade: opening-range breakout | $967.19 | $-32.81 (-3.28%) | -14.06 pts | 14 | 43% of 7 | -4.70% |
 | 150 | XRP | Breakout 24h + stop-loss | $966.55 | $-33.45 (-3.35%) | -6.45 pts | 22 | 36% of 11 | -11.96% |
 | 151 | XRP | Buy the fear (Revolut X fees) | $962.42 | $-37.58 (-3.76%) | -5.37 pts | 7 | 33% of 3 | -15.63% |
-| 152 | ETH | Buy the fear (Revolut X fees) | $961.26 | $-38.74 (-3.87%) | -13.77 pts | 9 | 25% of 4 | -19.83% |
+| 152 | ETH | Buy the fear (Revolut X fees) | $961.31 | $-38.69 (-3.87%) | -13.77 pts | 9 | 25% of 4 | -19.83% |
 | 153 | SOL | Support bounce + candle pattern (Revolut X fees) | $958.72 | $-41.28 (-4.13%) | -7.93 pts | 49 | 62% of 24 | -5.47% |
 | 154 | BTC | Buy the fear (Kraken fees) (retired) | $958.37 | $-41.63 (-4.16%) | -6.46 pts | 6 | 33% of 3 | -21.72% |
 | 155 | SOL | Buy the fear (Revolut X fees) | $957.71 | $-42.29 (-4.23%) | -4.78 pts | 7 | 33% of 3 | -14.74% |
-| 156 | TSLA | Day trade: session-average trend (VWAP-style) (retired) | $957.47 | $-42.53 (-4.25%) | -15.03 pts | 22 | 18% of 11 | -6.24% |
+| 156 | TSLA | Day trade: session-average trend (VWAP-style) (retired) | $957.47 | $-42.53 (-4.25%) | -15.04 pts | 22 | 18% of 11 | -6.24% |
 | 157 | QQQ | Day trade: intraday buy the dip (retired) | $957.12 | $-42.88 (-4.29%) | -9.68 pts | 40 | 15% of 20 | -4.29% |
-| 158 | GOLD | Day trade: intraday buy the dip (retired) | $954.74 | $-45.26 (-4.53%) | -2.33 pts | 40 | 0% of 20 | -4.53% |
-| 159 | NVDA | Moving average 50/200 (slow) (retired) | $953.32 | $-46.68 (-4.67%) | -16.04 pts | 90 | 18% of 45 | -14.72% |
+| 158 | GOLD | Day trade: intraday buy the dip (retired) | $954.74 | $-45.26 (-4.53%) | -2.34 pts | 40 | 0% of 20 | -4.53% |
+| 159 | NVDA | Moving average 50/200 (slow) (retired) | $953.32 | $-46.68 (-4.67%) | -15.92 pts | 90 | 18% of 45 | -14.72% |
 | 160 | META | Day trade: intraday buy the dip (retired) | $952.26 | $-47.74 (-4.77%) | -11.25 pts | 36 | 11% of 18 | -4.77% |
 | 161 | ETH | Trend follower + market mood filter (Revolut X fees) | $952.07 | $-47.93 (-4.79%) | -14.69 pts | 12 | 33% of 6 | -6.91% |
-| 162 | ETH | Trend follower (1-hour) | $951.21 | $-48.79 (-4.88%) | -12.27 pts | 21 | 20% of 10 | -14.58% |
-| 163 | TSLA | Day trade: resistance breakout + strong candle | $950.42 | $-49.58 (-4.96%) | -15.73 pts | 14 | 14% of 7 | -5.94% |
+| 162 | ETH | Trend follower (1-hour) | $951.26 | $-48.74 (-4.87%) | -12.27 pts | 21 | 20% of 10 | -14.58% |
+| 163 | TSLA | Day trade: resistance breakout + strong candle | $950.42 | $-49.58 (-4.96%) | -15.74 pts | 14 | 14% of 7 | -5.94% |
 | 164 | USDJPY | Long trend (168-hour average) (retired) | $949.13 | $-50.87 (-5.09%) | -3.89 pts | 4 | 0% of 2 | -5.95% |
 | 165 | META | Day trade: opening-range breakout | $947.70 | $-52.30 (-5.23%) | -11.70 pts | 14 | 14% of 7 | -5.25% |
-| 166 | AMZN | Day trade: intraday buy the dip (retired) | $946.08 | $-53.92 (-5.39%) | -12.70 pts | 40 | 5% of 20 | -5.39% |
-| 167 | TSLA | Day trade: intraday buy the dip (retired) | $945.68 | $-54.32 (-5.43%) | -16.20 pts | 40 | 25% of 20 | -5.79% |
-| 168 | SOL | Moving average 50/200 (slow) | $944.45 | $-55.55 (-5.56%) | -6.91 pts | 181 | 32% of 90 | -18.55% |
-| 169 | XRP | Moving average 50/200 (slow) (Revolut X fees) | $943.99 | $-56.01 (-5.60%) | -7.21 pts | 156 | 27% of 78 | -13.03% |
-| 170 | NVDA | Day trade: session-average trend (VWAP-style) (retired) | $942.06 | $-57.94 (-5.79%) | -16.32 pts | 30 | 7% of 15 | -6.86% |
-| 171 | BTC | Hold with 10% safety net (Revolut X fees) | $941.61 | $-58.39 (-5.84%) | -5.06 pts | 5 | 0% of 2 | -18.22% |
-| 172 | SPY | Day trade: intraday buy the dip (retired) | $941.10 | $-58.90 (-5.89%) | -9.87 pts | 40 | 0% of 20 | -5.92% |
+| 166 | AMZN | Day trade: intraday buy the dip (retired) | $946.08 | $-53.92 (-5.39%) | -12.72 pts | 40 | 5% of 20 | -5.39% |
+| 167 | TSLA | Day trade: intraday buy the dip (retired) | $945.68 | $-54.32 (-5.43%) | -16.22 pts | 40 | 25% of 20 | -5.79% |
+| 168 | XRP | Moving average 50/200 (slow) (Revolut X fees) | $943.99 | $-56.01 (-5.60%) | -7.21 pts | 156 | 27% of 78 | -13.03% |
+| 169 | SOL | Moving average 50/200 (slow) | $942.24 | $-57.76 (-5.78%) | -7.14 pts | 182 | 32% of 91 | -18.55% |
+| 170 | NVDA | Day trade: session-average trend (VWAP-style) (retired) | $942.06 | $-57.94 (-5.79%) | -16.20 pts | 30 | 7% of 15 | -6.86% |
+| 171 | BTC | Hold with 10% safety net (Revolut X fees) | $941.60 | $-58.40 (-5.84%) | -5.06 pts | 5 | 0% of 2 | -18.22% |
+| 172 | SPY | Day trade: intraday buy the dip (retired) | $941.10 | $-58.90 (-5.89%) | -9.86 pts | 40 | 0% of 20 | -5.92% |
 | 173 | META | Day trade: session-average trend (VWAP-style) (retired) | $940.51 | $-59.49 (-5.95%) | -12.42 pts | 22 | 9% of 11 | -5.95% |
 | 174 | SPY | Moving average 50/200 (slow) (retired) | $940.11 | $-59.89 (-5.99%) | -10.46 pts | 78 | 23% of 39 | -7.81% |
 | 175 | BTC | Trend follower + market mood filter (Revolut X fees) | $938.69 | $-61.31 (-6.13%) | -10.66 pts | 14 | 29% of 7 | -11.33% |
-| 176 | GOLD | Long trend (168-hour average) | $938.35 | $-61.65 (-6.16%) | -3.97 pts | 5 | 0% of 2 | -6.45% |
-| 177 | AMZN | Moving average 50/200 (slow) (retired) | $935.99 | $-64.01 (-6.40%) | -13.70 pts | 54 | 22% of 27 | -7.62% |
+| 176 | GOLD | Long trend (168-hour average) | $938.43 | $-61.57 (-6.16%) | -3.97 pts | 5 | 0% of 2 | -6.45% |
+| 177 | AMZN | Moving average 50/200 (slow) (retired) | $935.99 | $-64.01 (-6.40%) | -13.73 pts | 54 | 22% of 27 | -7.62% |
 | 178 | SOL | Hold with 10% safety net (Revolut X fees) | $935.44 | $-64.56 (-6.46%) | -2.72 pts | 3 | 0% of 1 | -18.22% |
-| 179 | ETH | Support bounce + candle pattern (Revolut X fees) | $933.75 | $-66.25 (-6.63%) | -13.68 pts | 69 | 62% of 34 | -8.69% |
-| 180 | BTC | Weekly trend (Revolut X fees) | $931.95 | $-68.05 (-6.80%) | -6.03 pts | 9 | 0% of 4 | -17.56% |
-| 181 | GOOGL | Day trade: intraday buy the dip (retired) | $931.89 | $-68.11 (-6.81%) | -13.89 pts | 40 | 5% of 20 | -7.03% |
-| 182 | AAPL | Day trade: intraday buy the dip (retired) | $931.61 | $-68.39 (-6.84%) | -7.95 pts | 40 | 0% of 20 | -6.84% |
+| 179 | ETH | Support bounce + candle pattern (Revolut X fees) | $933.80 | $-66.20 (-6.62%) | -13.69 pts | 69 | 62% of 34 | -8.69% |
+| 180 | BTC | Weekly trend (Revolut X fees) | $931.95 | $-68.05 (-6.81%) | -6.03 pts | 9 | 0% of 4 | -17.56% |
+| 181 | GOOGL | Day trade: intraday buy the dip (retired) | $931.89 | $-68.11 (-6.81%) | -13.91 pts | 40 | 5% of 20 | -7.03% |
+| 182 | AAPL | Day trade: intraday buy the dip (retired) | $931.61 | $-68.39 (-6.84%) | -7.94 pts | 40 | 0% of 20 | -6.84% |
 | 183 | QQQ | Moving average 50/200 (slow) (retired) | $929.89 | $-70.11 (-7.01%) | -13.53 pts | 80 | 20% of 40 | -7.90% |
 | 184 | SOL | Trend follower (1-hour) | $927.96 | $-72.04 (-7.20%) | -4.61 pts | 18 | 11% of 9 | -14.62% |
 | 185 | EURUSD | Moving average 50/200 (slow) (retired) | $925.14 | $-74.86 (-7.49%) | -6.26 pts | 82 | 5% of 41 | -7.76% |
 | 186 | XRP | Weekly trend (Revolut X fees) | $924.38 | $-75.62 (-7.56%) | -6.81 pts | 9 | 0% of 4 | -15.19% |
 | 187 | XRP | Buy the fear (Kraken fees) (retired) | $922.88 | $-77.12 (-7.71%) | -8.97 pts | 8 | 25% of 4 | -19.16% |
 | 188 | XRP | Trend follower (1-hour) (Kraken fees) (retired) | $918.60 | $-81.40 (-8.14%) | -9.78 pts | 14 | 29% of 7 | -15.88% |
-| 189 | BTC | Trend follower (1-hour) (Revolut X fees) | $918.25 | $-81.75 (-8.18%) | -12.71 pts | 27 | 23% of 13 | -15.52% |
+| 189 | BTC | Trend follower (1-hour) (Revolut X fees) | $918.24 | $-81.76 (-8.18%) | -12.71 pts | 27 | 23% of 13 | -15.52% |
 | 190 | USDJPY | Day trade (FX hours): opening-range breakout (retired) | $918.10 | $-81.90 (-8.19%) | -6.99 pts | 12 | 0% of 6 | -8.21% |
 | 191 | XRP | Moving average 50/200 (slow) | $916.99 | $-83.01 (-8.30%) | -16.15 pts | 174 | 26% of 87 | -18.99% |
 | 192 | SOL | Trend follower + market mood filter (Revolut X fees) | $916.63 | $-83.37 (-8.34%) | -8.89 pts | 12 | 17% of 6 | -11.09% |
-| 193 | BTC | Trend follower (1-hour) | $915.07 | $-84.93 (-8.49%) | -12.77 pts | 29 | 29% of 14 | -15.69% |
+| 193 | BTC | Trend follower (1-hour) | $915.06 | $-84.94 (-8.49%) | -12.77 pts | 29 | 29% of 14 | -15.69% |
 | 194 | SOL | RSI buy the dip (retired) | $909.95 | $-90.05 (-9.01%) | -10.36 pts | 282 | 53% of 141 | -14.65% |
-| 195 | TSLA | Moving average 50/200 (slow) (retired) | $908.76 | $-91.24 (-9.12%) | -19.90 pts | 66 | 18% of 33 | -11.66% |
+| 195 | TSLA | Moving average 50/200 (slow) (retired) | $908.76 | $-91.24 (-9.12%) | -19.91 pts | 66 | 18% of 33 | -11.66% |
 | 196 | USDJPY | Day trade (FX hours): session-average trend (retired) | $901.65 | $-98.35 (-9.83%) | -8.63 pts | 14 | 0% of 7 | -9.83% |
 | 197 | XRP | Trend follower + market mood filter (Kraken fees) (retired) | $900.71 | $-99.29 (-9.93%) | -11.19 pts | 16 | 12% of 8 | -13.58% |
-| 198 | GOLD | Moving average 50/200 (slow) (retired) | $894.87 | $-105.13 (-10.51%) | -8.32 pts | 62 | 13% of 31 | -10.60% |
+| 198 | GOLD | Moving average 50/200 (slow) (retired) | $894.87 | $-105.13 (-10.51%) | -8.33 pts | 62 | 13% of 31 | -10.60% |
 | 199 | ETH | RSI buy the dip (retired) | $889.27 | $-110.73 (-11.07%) | -24.45 pts | 260 | 45% of 130 | -18.51% |
 | 200 | SOL | Buy the fear (Kraken fees) (retired) | $882.29 | $-117.71 (-11.77%) | -7.54 pts | 8 | 50% of 4 | -17.14% |
 | 201 | GBPUSD | Moving average 50/200 (slow) (retired) | $881.99 | $-118.01 (-11.80%) | -10.54 pts | 116 | 2% of 58 | -11.87% |
-| 202 | ETH | Buy the fear (Kraken fees) (retired) | $874.04 | $-125.96 (-12.60%) | -17.87 pts | 10 | 40% of 5 | -23.19% |
+| 202 | ETH | Buy the fear (Kraken fees) (retired) | $874.04 | $-125.96 (-12.60%) | -17.88 pts | 10 | 40% of 5 | -23.19% |
 | 203 | BTC | Breakout 24h + stop-loss (Kraken fees) (retired) | $871.25 | $-128.75 (-12.88%) | -15.60 pts | 22 | 36% of 11 | -17.31% |
-| 204 | BTC | RSI buy the dip (retired) | $858.94 | $-141.06 (-14.11%) | -25.89 pts | 252 | 52% of 126 | -18.85% |
+| 204 | BTC | RSI buy the dip (retired) | $858.94 | $-141.06 (-14.11%) | -25.88 pts | 252 | 52% of 126 | -18.85% |
 | 205 | AAPL | Moving average 50/200 (slow) (retired) | $856.90 | $-143.10 (-14.31%) | -14.42 pts | 90 | 7% of 45 | -15.36% |
 | 206 | SOL | MA 9/21 + trend filter + 2% trailing stop (Revolut X fees) (retired) | $848.28 | $-151.72 (-15.17%) | -15.72 pts | 184 | 20% of 92 | -16.90% |
 | 207 | BTC | Breakout (retired) | $840.65 | $-159.35 (-15.94%) | -27.71 pts | 178 | 25% of 89 | -19.99% |
 | 208 | SOL | Breakout 24h + stop-loss (Kraken fees) (retired) | $835.72 | $-164.28 (-16.43%) | -12.34 pts | 22 | 27% of 11 | -16.54% |
-| 209 | ETH | Breakout (retired) | $827.00 | $-173.00 (-17.30%) | -30.67 pts | 176 | 25% of 88 | -18.38% |
+| 209 | ETH | Breakout (retired) | $827.00 | $-173.00 (-17.30%) | -30.68 pts | 176 | 25% of 88 | -18.38% |
 | 210 | BTC | Trend follower + market mood filter (Kraken fees) (retired) | $826.42 | $-173.58 (-17.36%) | -19.66 pts | 18 | 22% of 9 | -19.11% |
 | 211 | XRP | Breakout 24h + stop-loss (Kraken fees) (retired) | $825.37 | $-174.63 (-17.46%) | -19.10 pts | 22 | 18% of 11 | -23.14% |
 | 212 | ETH | Breakout 24h + stop-loss (Kraken fees) (retired) | $825.21 | $-174.79 (-17.48%) | -23.16 pts | 24 | 17% of 12 | -19.77% |
@@ -243,11 +243,11 @@ Running since 2026-12-06 06:06 UTC.
 | 214 | XRP | RSI buy the dip (retired) | $817.89 | $-182.11 (-18.21%) | -26.06 pts | 262 | 42% of 131 | -20.51% |
 | 215 | SOL | MA 9/21 + trend filter + 2% trailing stop (retired) | $817.55 | $-182.45 (-18.24%) | -15.65 pts | 204 | 22% of 102 | -19.14% |
 | 216 | SOL | Trend follower (1-hour) (Kraken fees) (retired) | $817.37 | $-182.63 (-18.26%) | -14.17 pts | 18 | 11% of 9 | -22.62% |
-| 217 | ETH | Trend follower (1-hour) (Kraken fees) (retired) | $815.28 | $-184.72 (-18.47%) | -24.15 pts | 22 | 18% of 11 | -22.59% |
+| 217 | ETH | Trend follower (1-hour) (Kraken fees) (retired) | $815.28 | $-184.72 (-18.47%) | -24.16 pts | 22 | 18% of 11 | -22.59% |
 | 218 | BTC | Breakout (Revolut X fees) (retired) | $803.25 | $-196.75 (-19.67%) | -24.21 pts | 182 | 21% of 91 | -20.15% |
-| 219 | ETH | Breakout (Revolut X fees) (retired) | $795.61 | $-204.39 (-20.44%) | -30.33 pts | 188 | 20% of 94 | -22.64% |
+| 219 | ETH | Breakout (Revolut X fees) (retired) | $795.61 | $-204.39 (-20.44%) | -30.34 pts | 188 | 20% of 94 | -22.64% |
 | 220 | SOL | Trend follower + market mood filter (Kraken fees) (retired) | $794.84 | $-205.16 (-20.52%) | -16.29 pts | 16 | 12% of 8 | -21.15% |
-| 221 | ETH | MA 9/21 + trend filter + 2% trailing stop (Revolut X fees) (retired) | $775.30 | $-224.70 (-22.47%) | -32.36 pts | 292 | 15% of 146 | -24.16% |
+| 221 | ETH | MA 9/21 + trend filter + 2% trailing stop (Revolut X fees) (retired) | $775.30 | $-224.70 (-22.47%) | -32.37 pts | 292 | 15% of 146 | -24.16% |
 | 222 | XRP | Breakout (retired) | $773.97 | $-226.03 (-22.60%) | -30.45 pts | 188 | 17% of 94 | -24.80% |
 | 223 | USDJPY | Moving average 50/200 (slow) (retired) | $771.34 | $-228.66 (-22.87%) | -21.67 pts | 50 | 8% of 25 | -22.88% |
 | 224 | BTC | Trend follower (1-hour) (Kraken fees) (retired) | $742.85 | $-257.15 (-25.71%) | -28.44 pts | 30 | 13% of 15 | -29.71% |
@@ -256,18 +256,18 @@ Running since 2026-12-06 06:06 UTC.
 | 227 | SOL | Breakout (retired) | $732.52 | $-267.48 (-26.75%) | -28.11 pts | 194 | 16% of 97 | -29.48% |
 | 228 | XRP | MA 9/21 + trend filter + 2% trailing stop (Revolut X fees) (retired) | $712.34 | $-287.66 (-28.77%) | -30.38 pts | 336 | 14% of 168 | -28.77% |
 | 229 | SOL | Breakout (Revolut X fees) (retired) | $698.92 | $-301.08 (-30.11%) | -30.66 pts | 206 | 17% of 103 | -30.47% |
-| 230 | ETH | MA 9/21 + trend filter + 2% trailing stop (retired) | $694.64 | $-305.36 (-30.54%) | -37.93 pts | 340 | 16% of 170 | -30.88% |
+| 230 | ETH | MA 9/21 + trend filter + 2% trailing stop (retired) | $694.64 | $-305.36 (-30.54%) | -37.94 pts | 340 | 16% of 170 | -30.88% |
 | 231 | XRP | MA 9/21 + trend filter + 2% trailing stop (retired) | $668.33 | $-331.67 (-33.17%) | -36.27 pts | 386 | 15% of 193 | -34.98% |
-| 232 | ETH | Moving average 50/200 (slow) (Kraken fees) (retired) | $648.97 | $-351.03 (-35.10%) | -40.78 pts | 58 | 10% of 29 | -39.07% |
+| 232 | ETH | Moving average 50/200 (slow) (Kraken fees) (retired) | $648.97 | $-351.03 (-35.10%) | -40.79 pts | 58 | 10% of 29 | -39.07% |
 | 233 | BTC | Moving average 50/200 (slow) (Kraken fees) (retired) | $646.85 | $-353.15 (-35.32%) | -38.04 pts | 62 | 6% of 31 | -38.20% |
 | 234 | BTC | MA 9/21 + trend filter + 2% trailing stop (retired) | $646.43 | $-353.57 (-35.36%) | -39.63 pts | 408 | 14% of 204 | -36.12% |
 | 235 | SOL | Moving average 50/200 (slow) (Kraken fees) (retired) | $589.34 | $-410.66 (-41.07%) | -36.97 pts | 62 | 6% of 31 | -43.20% |
 | 236 | XRP | Moving average 50/200 (slow) (Kraken fees) (retired) | $578.59 | $-421.41 (-42.14%) | -43.78 pts | 64 | 3% of 32 | -43.06% |
-| 237 | ETH | Moving average 9/21 (fast) (retired) | $539.90 | $-460.10 (-46.01%) | -59.38 pts | 632 | 19% of 316 | -47.37% |
+| 237 | ETH | Moving average 9/21 (fast) (retired) | $539.90 | $-460.10 (-46.01%) | -59.39 pts | 632 | 19% of 316 | -47.37% |
 | 238 | BTC | Moving average 9/21 (fast) (retired) | $510.67 | $-489.33 (-48.93%) | -60.71 pts | 666 | 15% of 333 | -51.23% |
 | 239 | SOL | Moving average 9/21 (fast) (retired) | $510.42 | $-489.58 (-48.96%) | -50.32 pts | 638 | 18% of 319 | -50.14% |
 | 240 | XRP | Moving average 9/21 (fast) (retired) | $506.04 | $-493.96 (-49.40%) | -57.24 pts | 654 | 16% of 327 | -50.37% |
-| 241 | ETH | Breakout (Kraken fees) (retired) | $294.58 | $-705.42 (-70.54%) | -76.22 pts | 150 | 3% of 75 | -70.54% |
+| 241 | ETH | Breakout (Kraken fees) (retired) | $294.58 | $-705.42 (-70.54%) | -76.23 pts | 150 | 3% of 75 | -70.54% |
 | 242 | BTC | Breakout (Kraken fees) (retired) | $272.72 | $-727.28 (-72.73%) | -75.45 pts | 158 | 3% of 79 | -72.73% |
 | 243 | XRP | Breakout (Kraken fees) (retired) | $243.57 | $-756.43 (-75.64%) | -77.28 pts | 166 | 0% of 83 | -75.64% |
 | 244 | SOL | Breakout (Kraken fees) (retired) | $209.15 | $-790.85 (-79.08%) | -74.99 pts | 176 | 2% of 88 | -79.08% |
