@@ -1,5 +1,5 @@
 {
-  "cash": 50.01126326963801,
+  "cash": 20.011263269638008,
   "positions": {
     "BTC": {
       "qty": 0.0005184773930627083,
@@ -12,13 +12,19 @@
       "cost": 25,
       "entry": 675.73,
       "strategy": "day_orb"
+    },
+    "ETH": {
+      "qty": 0.019451619183594,
+      "cost": 30,
+      "entry": 1540.9,
+      "strategy": "rx_sr_breakout"
     }
   },
   "day": 20815,
-  "trades_today": 1,
+  "trades_today": 2,
   "day_start_equity": 100.49039338455209,
   "halted": null,
   "halted_day": null,
-  "equity": 100.0391,
-  "updated": "2026-12-28 16:37"
+  "equity": 100.1467,
+  "updated": "2026-12-28 16:52"
 }
