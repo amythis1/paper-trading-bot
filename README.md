@@ -134,6 +134,8 @@ The cloud bot also tests **SPY** (S&P 500 ETF), **QQQ** (Nasdaq 100 ETF), **NVDA
 
 ## Live adapter (dry run only, since 14 Dec 2026)
 
+**Platform test for stocks (since 14 Dec 2026):** the plain day-trade wallets pay 0.15% per trade, the real cost at Trading 212 with a euro account (0% commission + 0.15% currency fee each way) and about the same as Interactive Brokers on a $250 order ($0.35 minimum). The `kx_` copies run the same five day trades on SPY, QQQ, NVDA and TSLA at Kraken xStocks cost (0% fee with USD, ~0.01% spread, modelled as 0.05%). Comparing each `kx_` wallet with its `day_` twin shows how much the platform choice changes the result. Crypto platforms are compared by the `rx_` (Revolut X, 0.09%) and `kr_` (Kraken, 0.8%) copies.
+
 `live_adapter.py` follows the strategies listed in `live_plan.json` and writes the real orders it **would** place to `logs/live_orders.csv` (pretend balance in `logs/live_dryrun.json`): crypto on Revolut X, stocks on Trading 212. It applies the go-live safety limits ($100 budget, $50 per trade, 4 trades a day, $15 daily loss stop, $75 total loss kill switch, 3% stop on day trades). It places no orders, has no API keys and talks to no exchange; real trading is not built.
 
 **Retired (20 Dec 2026):** EUR/USD, GBP/USD and USD/JPY stopped (Kraken's currency pairs trade too thinly, so the 1-minute prices jump and the results reflect the data, not the strategies), and so did the 1-minute MA 50/200 on stocks (-5% to -7% from fees). Their final values stay in `state.json`.
